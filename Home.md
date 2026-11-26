@@ -16,4 +16,8 @@ Quartermaster records nearby Wi-Fi and Bluetooth devices with a GPS position. Yo
 - [[Logs and uploads|Logs-and-uploads]] covers file formats, local backups, phone setup, and sending a log to WiGLE, WDGWars, or Wardrift.
 - [[Troubleshooting]] covers blank displays, missing GPS fixes, empty logs, and USB or upload problems.
 
+## Quartermaster inside RaspyJack
+
+A proposed RaspyJack menu entry opens the installed Quartermaster app on CardputerZero or either Waveshare HAT. On a build containing the change, select **Payload → Reconnaissance → Quartermaster**. Choose **Quit** on Quartermaster’s home screen to return to RaspyJack. Availability in an official RaspyJack release depends on upstream review and packaging. [RaspyJack contribution and release status](https://github.com/7h30th3r0n3/Raspyjack/pull/114)
+
 The latest stable package is for CardputerZero. DIY packages have their own Pi prereleases. [CardputerZero stable release](https://github.com/valleytechsolutions/Quartermaster/releases/latest) · [DIY Pi v1.2.5](https://github.com/valleytechsolutions/Quartermaster/releases/tag/pi-v1.2.5) · [Project README](https://github.com/valleytechsolutions/Quartermaster#readme) · [Credits and license](https://github.com/valleytechsolutions/Quartermaster#credits)

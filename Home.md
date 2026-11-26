@@ -2,11 +2,11 @@ Quartermaster records nearby Wi-Fi and Bluetooth devices with a GPS position. Yo
 
 | What you have | Where to start |
 | --- | --- |
-| A CardputerZero that opens to its home screen | [[Install the CardputerZero app|CardputerZero-installation]] with AppStore code **WARD** or the GitHub package. |
-| A new CardputerZero-Lite, a blank microSD, or a system that needs recovery | [[Write the CardputerZero system image|CardputerZero-installation#write-or-restore-the-system-image]], then install the app. |
-| A Raspberry Pi and the Waveshare 1.44″ or 1.3″ LCD HAT | [[Build a DIY Quartermaster|DIY-Raspberry-Pi]] on Raspberry Pi OS Lite Trixie, 32-bit or 64-bit on compatible models. |
-| A RaspyJack handheld running Raspberry Pi OS Bookworm 32-bit | [[Reuse your existing Pi and SD card|DIY-Raspberry-Pi#reuse-an-existing-raspyjack-card]]. Both apps use the HAT one at a time. |
-| An ESP32-C5 board to use as an extra radio | [[Flash and add a Quartermaster Node|Radios-and-nodes#add-an-esp32-c5-node]]. |
+| A CardputerZero that opens to its home screen | [Install the CardputerZero app](/valleytechsolutions/Quartermaster/wiki/CardputerZero-installation) with AppStore code **WARD** or the GitHub package. |
+| A new CardputerZero-Lite, a blank microSD, or a system that needs recovery | [Write the CardputerZero system image](/valleytechsolutions/Quartermaster/wiki/CardputerZero-installation#write-or-restore-the-system-image), then install the app. |
+| A Raspberry Pi and the Waveshare 1.44″ or 1.3″ LCD HAT | [Build a DIY Quartermaster](/valleytechsolutions/Quartermaster/wiki/DIY-Raspberry-Pi) on Raspberry Pi OS Lite Trixie, 32-bit or 64-bit on compatible models. |
+| A RaspyJack handheld running Raspberry Pi OS Bookworm 32-bit | [Reuse your existing Pi and SD card](/valleytechsolutions/Quartermaster/wiki/DIY-Raspberry-Pi#reuse-an-existing-raspyjack-card). Both apps use the HAT one at a time. |
+| An ESP32-C5 board to use as an extra radio | [Flash and add a Quartermaster Node](/valleytechsolutions/Quartermaster/wiki/Radios-and-nodes#add-an-esp32-c5-node). |
 
 ## Using Quartermaster
 

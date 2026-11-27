@@ -18,6 +18,8 @@ The AppStore lists available updates. Use the update action shown there. Quarter
 
 To stay on Stable, use **Updates** to check for a release containing the fix. To use the fix on the testing channel, choose **Settings → System → Updates → Channel → Edge**. Open **Updates**, install the offered system update, restart if prompted, then repeat the Store steps above. Switching back to Stable keeps the installed Edge versions until Stable catches up. [Gh0st OS releases](https://github.com/therezor/CardPuterZeroOS/releases) · [Update channel behavior](https://github.com/therezor/CardPuterZeroOS/blob/37c9fca2defcac4698ec24545a32758243a66ed0/docs/updates.md#settings)
 
+If an updated Edge device still cannot find **WARD** after a refresh, use the [GitHub install commands below](#install-or-update-from-github) on that device. They install the same CardputerZero package through APT.
+
 Gh0st OS v0.1.0 used M5’s AppStore under the **Store** tile. On that version press **5**, enter **WARD**, press **Enter**, then **7** to install. [M5 AppStore controls](https://github.com/CardputerZero/Store/blob/1ceeaed715766d336b1a885f58d03d5e4c33d6fa/README.md#share-code-flow)
 
 ## Install or update from GitHub

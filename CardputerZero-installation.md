@@ -11,12 +11,25 @@ The AppStore lists available updates. Use the update action shown there. Quarter
 
 ## Install on Gh0st OS
 
+[Download Quartermaster for Gh0st OS (.deb)](https://github.com/valleytechsolutions/Quartermaster/releases/latest/download/quartermaster.deb). This is the CardputerZero app. You can install it directly on Gh0st Stable while its Store is showing an older version.
+
+**Install directly on the handheld.** Connect to Wi-Fi, open **Terminal**, and run the commands below. To paste them from a computer, enable SSH under **Settings → System** and connect to the CardputerZero first.
+
+```sh
+sudo apt update
+curl -fL -o "$HOME/quartermaster.deb" https://github.com/valleytechsolutions/Quartermaster/releases/latest/download/quartermaster.deb && sudo apt install "$HOME/quartermaster.deb"
+```
+
+If you downloaded the file on a computer, copy `quartermaster.deb` to your home folder on the CardputerZero and run `sudo apt install "$HOME/quartermaster.deb"` there. After a first install, restart once so your device permissions take effect. Open **Quartermaster** from Home. You can check the installed version in Terminal with `dpkg-query -W quartermaster`.
+
+**Install from the native Store.**
+
 1. Connect to Wi-Fi and open **Store**. On Gh0st OS v0.2.0 and later, press **R** from the Store home screen to refresh the local catalog. If the screen says **No app list yet**, press **Enter** to fetch it.
 2. Press **S** and search for **WARD** or **Quartermaster**. You can also browse **Radio & Comms**. Press **Enter** to open the listing and **Enter** again to install. The Store may ask for confirmation and your account password. [Gh0st OS Store controls](https://github.com/therezor/CardPuterZeroOS/blob/37c9fca2defcac4698ec24545a32758243a66ed0/docs/store.md#the-app)
 
 **Choose Quartermaster 1.2.5-1 or later.** This CardputerZero package accepts the Wi-Fi firmware installed by Gh0st OS Stable. Stock M5 installations continue to use the standard Realtek, MediaTek and Atheros packages. The Gh0st firmware bundle covers a subset of external adapters. Check **Hardware** if an adapter fails to start. [CardputerZero 1.2.5-1 release](https://github.com/valleytechsolutions/Quartermaster/releases/tag/v1.2.5-1)
 
-**If WARD is missing or still shows 1.2.5**, you can stay on Gh0st OS Stable and use the [GitHub install commands below](#install-or-update-from-github) to install the newer CardputerZero package. Gh0st OS rebuilds its own Store catalog from M5’s. Both the bundled firmware and the full vendor packages are covered in the upstream discussion. [Original report](https://github.com/therezor/CardPuterZeroOS/issues/2) · [Gh0st OS Stable backport](https://github.com/therezor/CardPuterZeroOS/pull/5)
+Gh0st OS rebuilds its Store catalog from M5’s registry. Refreshing the handheld fetches the version Gh0st OS has published. [Store catalog](https://therezor.github.io/CardPuterZeroOS/store/catalog) · [Gh0st OS Stable backport](https://github.com/therezor/CardPuterZeroOS/pull/5)
 
 Gh0st OS v0.1.0 used M5’s AppStore under the **Store** tile. On that version press **5**, enter **WARD**, press **Enter**, then **7** to install. [M5 AppStore controls](https://github.com/CardputerZero/Store/blob/1ceeaed715766d336b1a885f58d03d5e4c33d6fa/README.md#share-code-flow)
 

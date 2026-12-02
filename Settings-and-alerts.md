@@ -1,21 +1,470 @@
-Open **Settings** to change a drive. Start with the defaults, then adjust the setting that matches what you want to record.
+This page lists every setting in Quartermaster 1.4.10 and explains themes, alert tones, Drive Alerts, Recon, the 18+ kind, Flock camera detection, Deep scan and Power guard. It is written for the CardputerZero first. The last part, **On a DIY Pi**, says what is different on a Raspberry Pi with a Waveshare HAT.
 
-| Group | What it changes |
+The defaults work well. You only need to change a setting when you want something different.
+
+## How Settings works
+
+1. On the menu, press **S**.
+2. Move with **F** and **X**. The line at the bottom explains the setting you are on.
+3. Press **Z** or **C** to step through the choices.
+4. Press **OK** to open a list of choices when there are more than two, or to switch between two.
+5. Some settings, such as **Ignored networks**, open their own screen.
+
+Settings are saved at once. The section names show in capitals, such as **SCANNING**.
+
+The settings in **SCANNING**, **DEEP SCAN**, **LOGGING** and **GPS** cannot be changed while a wardrive runs, except **Ignored networks**. The help line then says "Stop the wardrive to change this setting." Stop the wardrive first. All other settings change at once, even during a wardrive.
+
+![Settings, on the SCANNING section](https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/settings.png)
+
+In the tables below, the default is in **bold**.
+
+## Nodes are in the Node menu now
+
+Since 1.4.10, Settings has no **Nodes** section. Everything about nodes is in the **Node** menu: press **N** on the menu, or open **Node**, the last tile.
+
+| In the Node menu | What it does |
 | --- | --- |
-| Scanning | Select onboard, USB, or all Wi-Fi adapters. Set the bands to keep, minimum signal, and pause between sweeps. Enable Bluetooth and choose whether to retain random BLE addresses. |
-| Nodes and country | Add, rename, update, or remove external ESP32-C5 nodes. Set the country so the node channel plan and Cardputer LoRa cap use the appropriate local profiles. |
-| GPS | Select automatic GPS discovery, `gpsd`, or a specific receiver. A stricter accuracy threshold can delay the start of logging. CardputerZero also exposes Cap/Grove receiver options. |
-| Logging | **Closest + furthest** retains the strongest and weakest observations; signal is a proxy for distance. **Full track** logs additional observations using configured signal, movement, and time thresholds. Use **Ignored networks** to leave specified names or addresses out of logs. |
-| Uploads | Choose automatic sending or **Only when asked**. Enter credentials separately under **Keys**. |
-| Screen | Pick which radios appear in the live list, whether a drive starts at launch, and whether the boot animation plays. |
-| Drive alerts and Recon | Select device categories, the required strength of evidence, and banner or tone preferences. These options control notifications. |
+| **My nodes** | ESP32 boards that scan Wi-Fi beside your adapters, on USB or wireless. Add, name, update or remove them here. |
+| **Flash a node** | Puts the node firmware on an ESP32-C5, C3, C6 or S3 board, or updates a node. |
+| **Biscuit node** | Makes Quartermaster the 6 GHz node of a Biscuit, Biscuit Pro or Biscuit Ultra, with a 6 GHz USB adapter. |
+| **JCMK node** | Makes Quartermaster the 6 GHz node of an ESP32 Dual Band Wardriver in Core mode, with a 6 GHz USB adapter. |
 
-## Drive Alerts and Recon
+The old **Settings > Name on the Biscuit** setting is gone too. To change the name, press **N** on the **Biscuit Node** screen while the node is off. Your earlier choice is kept.
 
-Drive Alerts display selected findings from observations a wardrive already received. An alert can be a weak hint, medium evidence, or a stronger signature. Similar products share radio components and names. Open the details to see why the app classified an observation before drawing a conclusion.
+See [[Radios and nodes|Radios-and-nodes]], [[6 GHz node mode|6-GHz-node-mode]], [[Biscuit node|Biscuit-node]] and [[JCMK node|JCMK-node]].
 
-Recon runs as a separate session. It can help you inventory your own wireless devices, review possible trackers and notice anomalous network behavior. Stop a wardrive before entering Recon. Recon and Drive Alerts save findings locally in separate files.
+## SCANNING
 
-**Deep scan** is an optional passive monitoring mode, off by default. A compatible external USB adapter can listen to Wi-Fi management frames to add context such as bursts of disconnect messages or conflicting network advertisements. Ordinary Wi-Fi and Bluetooth logging works with the default scan settings.
+| Setting | Choices | What it does |
+| --- | --- | --- |
+| **Wi-Fi adapters** | **All**, USB only, Built-in only | Which Wi-Fi radios scan. All uses every adapter at once. |
+| **Wi-Fi bands kept** | **All**, 2.4 GHz, 5 GHz, 6 GHz, 5 + 6 GHz | Networks on other bands are left out of the log. It never finds more. |
+| **Pause between sweeps** | **None**, 1 s, 3 s, 10 s | A rest between scans. None finds the most. A pause saves battery. |
+| **Power guard** | **On**, Off | Starts USB radios one by one, and eases extra adapters when USB power runs short, so the GPS keeps going. See [Power guard](#power-guard). |
+| **USB hub power** | **Auto**, Hub has power | Pick Hub has power if your USB hub has its own power supply plugged in, even if the hub says it does not. |
+| **Weakest signal kept** | **Everything**, -90 dBm, -85 dBm, -80 dBm, -70 dBm | Ignores sightings weaker than this. (dBm is signal strength: -50 is strong, -90 is weak.) |
+| **Bluetooth scan** | **On**, Off | Logs Bluetooth LE and classic devices. |
+| **Random BLE addresses** | **Log**, Skip | Phones change their Bluetooth address often. Skip keeps logs smaller. |
+| **Bluetooth check** | 0.5 s, **1 s**, 2 s, 5 s | How often Bluetooth results are read. |
+| **Aircraft (ADS-B)** | **Auto**, On, Off | Logs aircraft with an RTL-SDR stick. Auto listens when one is plugged in. |
+| **LoRa mesh** | **Auto**, On, Off | Logs Meshtastic and MeshCore nodes with a Cap LoRa-1262. Auto listens when one is found. |
+| **Country** | **United States**, 43 other countries, or Anywhere else | Where you are. Nodes use the Wi-Fi channels allowed there, and the cap uses the LoRa band allowed there. It never changes the country of the Cardputer's own Wi-Fi adapters. |
 
-For the full settings table, default values, and version-specific choices, see the maintained reference. [Settings reference](https://github.com/valleytechsolutions/Quartermaster#settings) · [[Files and exports|Logs-and-uploads]]
+For the most networks, leave **Wi-Fi bands kept** on **All**, **Weakest signal kept** on **Everything** and **Pause between sweeps** on **None**. These are the defaults.
+
+## DEEP SCAN
+
+See [How Deep scan works](#how-deep-scan-works) below for what these do.
+
+| Setting | Choices | What it does |
+| --- | --- | --- |
+| **Deep scan** | **Off**, On | A spare USB adapter listens quietly for Flock camera probes, disconnect floods, evil twins and every network it hears. 6 GHz stays covered. |
+| **Listen pattern** | **Balanced**, Flock first | Balanced also covers busy 5 GHz channels. Flock first stays on channels 1, 6 and 11. |
+| **All adapters listen** | **Auto**, Off | With 2 or more USB adapters that can listen, every spare one listens on its own channels. One adapter per band keeps normal scans. |
+| **Monitor adapter** | **Auto**, or one of your USB adapters | Auto picks a spare adapter, and never the only 6 GHz one. |
+| **Direct scans** | **Off**, On | USB adapters scan through Quartermaster's radio helper instead of NetworkManager, for fresher results. |
+| **Radio tuning** | **Off**, During a wardrive | Power saving off and full legal transmit power on USB adapters, put back afterward. The country is never changed. |
+
+If the radio helper is not ready, the help line starts with "Helper:" and says what to do.
+
+## LOGGING
+
+| Setting | Choices | What it does |
+| --- | --- | --- |
+| **Rows per device** | **Closest + furthest**, Full track | Closest + furthest keeps two rows per device: its strongest and its weakest sighting. Full track adds rows as you move. |
+| **Log when signal changes** | 2 dB, **4 dB**, 6 dB, 10 dB | Full track only. A sighting this much stronger or weaker adds a row. |
+| **Log again after moving** | 10 m, **25 m**, 50 m, 100 m | Full track only. Extra rows as you move help WiGLE place the device. |
+| **Shortest time between rows** | 5 s, 10 s, **30 s**, 60 s | Full track only. Per device. Lower means bigger logs. |
+| **Hidden networks** | **Log**, Skip | Networks that do not send a name. |
+| **Ignored networks** | A list (empty) | Names or addresses that are never written to a log, such as your home network. Up to 64. |
+
+**Rows per device** does not change how many networks you find. **Full track** only adds more rows for the same networks.
+
+**Ignored networks** opens its own screen. Press **A** to add a Wi-Fi name or MAC address, typed exactly as it is shown, capitals included. Press **D** to remove one. Ignored networks still show on screen, marked **IGNORED**, but they are never logged or uploaded. You can also paste a long list on the phone setup page. See [[Logs and uploads|Logs-and-uploads]].
+
+## GPS
+
+| Setting | Choices | What it does |
+| --- | --- | --- |
+| **GPS source** | **Auto**, gpsd, USB (ttyUSB0), USB (ttyACM0), Cap / Grove, Off | Auto finds a USB, Cap LoRa or Grove GPS by itself. Off means nothing can be logged. |
+| **GPS accuracy needed** | **Any fix**, Fair, Good, Best | Rows wait until the fix is at least this good. Fair, Good and Best mean an HDOP of 10, 5 and 2 or lower. HDOP is a number for how precise the fix is. Lower is better. |
+| **Cap and Grove power** | **When needed**, Leave off | Switches on 5 V power for a GPS on the cap or the Grove port. |
+
+A stricter **GPS accuracy needed** can delay the start of logging. When the fix is not good enough, the wardrive screen says "GPS fix is too weak. Logging waits for a better one."
+
+## UPLOADS
+
+| Setting | Choices | What it does |
+| --- | --- | --- |
+| **Send logs** | **Automatic**, Only when asked | Automatic sends finished logs whenever the Cardputer is online. With Only when asked, you send them from **Logs** or **Uploads**. |
+
+Your upload keys are not in Settings. They are under **Keys** on the menu. See [[Logs and uploads|Logs-and-uploads]].
+
+## DRIVE ALERTS
+
+See [How Drive Alerts work](#how-drive-alerts-work) below for how alerts work.
+
+| Setting | Choices | What it does |
+| --- | --- | --- |
+| **Alerts while wardriving** | **On**, Off | Warns you about the devices you pick while you wardrive, from what the scan already hears. |
+| **Alert me about** | A list | Which kinds of device alert, and the tone of each. By default 4 of 21: Flock cameras, Axon body cams, Meta glasses and My alerts. |
+| **Alert tones** | **On**, Off | Off shows alerts on screen without a sound. |
+| **Tone volume** | Loud, **Medium**, Quiet | How loud alert tones play, in wardrive alerts and in Recon. |
+| **Alert position** | **Bottom**, Top | Where alert banners show, in wardrive alerts and in Recon. |
+| **Alert from** | **Medium evidence**, Strong only, Weak hints | How sure Quartermaster must be before a wardrive alert. Weaker finds are still saved. |
+| **Alert again (moving devices)** | **After 15 min**, After 1 h, Once per drive | When a body camera or other moving device may alert again after it has gone. Fixed cameras alert once per drive. |
+| **Only when signal is above** | **Any**, -85 dBm, -75 dBm | Weaker finds are saved but do not alert. |
+| **My alerts** | A list (empty) | Up to 8 Wi-Fi or Bluetooth names, patterns or MAC addresses that always alert, each up to 32 characters. |
+| **No alerts for** | A list (empty) | Up to 32 devices you silenced from an alert with **N**, such as your own glasses. They are still logged. **D** removes one. |
+
+![Settings, on the DRIVE ALERTS section](https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/settings-alerts.png)
+
+## RECON
+
+| Setting | Choices | What it does |
+| --- | --- | --- |
+| **Show devices from** | **Weak hints**, Medium evidence, Strong only | The weakest evidence listed in Recon. |
+| **Alert from** | **Medium evidence**, Strong only, Weak hints | The evidence needed before Recon alerts you. |
+| **Alert sound** | **On**, Off | Turns Recon sounds on or off. Flock and body camera alerts use their tones from **Alert me about**. Other alerts use the Recon beep. |
+| **Watch list** | A list | The kinds of device Recon looks for. By default 14 of 17: all but Proximity beacons, Smart speakers and 18+. |
+
+## SCREEN
+
+| Setting | Choices | What it does |
+| --- | --- | --- |
+| **Theme** | **Dark**, Light, BWM, WDGWars | The colors of every screen. See [Themes](#themes). |
+| **Live list shows** | **Wi-Fi + BLE**, Wi-Fi, Bluetooth | What scrolls on the wardrive screen. |
+| **Start wardrive on launch** | **No**, Yes | Skip the menu and start scanning when Quartermaster opens. |
+| **Boot animation** | **On**, Off | Show the ship at launch. |
+
+## ABOUT
+
+| Setting | What it does |
+| --- | --- |
+| **Check for updates** | Asks the AppStore and GitHub for a newer version. Nothing is downloaded. |
+| **About** | The last line of Settings. It shows the version, who made Quartermaster, its license and the thanks. **T** on that screen opens the tips. In older versions, About was a tile on the menu. |
+
+To reach **About** fast, press **S** on the menu and move up once. The list goes round to its last line.
+
+Your settings are kept in `~/.config/quartermaster/config.json`. See [[Logs and uploads|Logs-and-uploads]].
+
+## Themes
+
+**Settings > Theme** changes the colors of every screen. The change shows at once, even during a wardrive, and is kept for the next start.
+
+| Theme | What it looks like |
+| --- | --- |
+| **Dark** | Black and brass gold. This is the classic look, and the one a new install starts with. |
+| **Light** | A light background with dark text, for bright daylight. |
+| **BWM** | Black and red. |
+| **WDGWars** | Black with the cyan, purple and pink of the WDGWars site. |
+
+| Dark | Light |
+| --- | --- |
+| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/theme-dark.png" width="320" alt="A wardrive in the Dark theme: black with brass gold"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/theme-light.png" width="320" alt="The same wardrive in the Light theme"> |
+| **BWM** | **WDGWars** |
+| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/theme-bwm.png" width="320" alt="The same wardrive in the BWM theme: black and red"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/theme-wdgwars.png" width="320" alt="The same wardrive in the WDGWars theme: black with cyan, purple and pink"> |
+
+- A theme changes colors only. Every screen keeps its layout, and takes the same time to draw in every theme.
+- Each theme has its own color for good news, for a warning and for each Wi-Fi band, so the marks keep their meaning. In BWM, a GPS fix is white, because red is the color of the theme.
+- The boot animation is the same black and gold ship in every theme.
+
+## How Drive Alerts work
+
+Quartermaster can warn you about cameras, trackers and other gear it hears. There are two ways:
+
+- **Drive Alerts** run during a normal wardrive, from what the wardrive already hears. They use no radio of their own and never change your logs. The one exception is **LoRaWAN networks**: when it is on, the Cap LoRa-1262 adds a 30-second LoRaWAN turn to its listening.
+- **Recon** is a separate mode that only looks for such devices. See [How Recon works](#how-recon-works) below.
+
+A match is broadcast evidence. It is not proof that a device is recording, who owns it, or what it is for. Many products share radio parts, so weak hints are common. Open an alert's details to see why it matched before you draw a conclusion.
+
+![A Flock camera alert banner on the wardrive screen](https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/wardrive-alert.png)
+
+### The 21 kinds of device
+
+The first 20 are SquachWatch's detection types, with its names and in its order. **18+** is Quartermaster's own.
+
+| Kind | What it covers | Drive Alerts default | In Recon |
+| --- | --- | --- | --- |
+| Flock cameras | Flock cameras, batteries and accessories | On | On |
+| Axon body cams | Evidence linked to Axon, WatchGuard and Digital Ally equipment | On | On |
+| Meta glasses | Ray-Ban Meta, Oakley Meta, Snap Spectacles and other camera glasses | On | On |
+| Card skimmers | Serial Bluetooth modules found in card skimmers | Off | On |
+| Raven sensors | Raven gunshot sensors | Off | On |
+| AirTags | AirTags and other Find My accessories | Off | On |
+| Drones | Remote ID broadcasts and drone makers | Off | On |
+| ALPR cameras | License plate readers other than Flock | Off | On |
+| Cameras | Security cameras, dashcams and hidden camera hotspots | Off | On |
+| Samsung tags | Samsung SmartTag | Off | On |
+| Google tags | Find Hub trackers such as Chipolo, Pebblebee and Moto Tag | Off | On |
+| Tile trackers | Tile | Off | On |
+| Ring cameras | Ring doorbells and cameras | Off | On |
+| Deauth floods | Bursts of Wi-Fi disconnect messages | Off | Wardrive only |
+| Evil twin APs | One network name open on one access point and protected on another | Off | Wardrive only |
+| Proximity beacons | iBeacons | Off | Off |
+| Hacker hardware | Flipper Zero, Pwnagotchi, WiFi Pineapple, deauthers and the like, and bursts of fake Bluetooth adverts | Off | On |
+| LoRaWAN networks | The operator of a LoRaWAN network in range, with the Cap LoRa-1262 | Off | Wardrive only |
+| My alerts | Your own names and addresses | On | Wardrive only |
+| Smart speakers | Sonos, HomePod, and Echo or Google speakers in setup | Off | Off |
+| 18+ | Connected adult toys. See [The 18+ kind](#the-18-kind) | Off | Off |
+
+Turn Drive Alerts on or off with **Settings > Alerts while wardriving**. They are on by default.
+
+### Choose kinds and tones
+
+1. Open **Settings > Alert me about**.
+2. Move to a kind with **F** and **X**.
+3. Use the keys below.
+
+| Key | What it does |
+| --- | --- |
+| **OK** | Turn alerts for this kind on or off |
+| **Z** / **C** | Pick a tone. It plays as you pick. |
+| **P** | Play the tone again |
+| **T** | Mute this kind. The alert still shows. |
+| **D** | Restore the defaults |
+
+![Alert me about: each kind with its tone and switch](https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/alert-types.png)
+
+Fresh settings use **Crow caw** for Flock cameras, **Siren** for Axon body cams, **Ping** for Meta glasses, **Wolf whistle** for 18+ and **Blip** for the other kinds. An upgrade keeps every saved tone.
+
+### The 14 alert tones
+
+There are 14 tones and **Silent**. Quartermaster makes every tone itself. None of them is a recording.
+
+| Tone | What you hear |
+| --- | --- |
+| Siren | A slow siren that rises and falls once |
+| Yelp | A fast siren that rises and falls four times |
+| Chirp | Three short high chirps, then one that falls |
+| Crow caw | Two rough caws of a crow |
+| Shutter | Two clicks of a camera, then a rising whirr |
+| Ping | Two notes of a glass bell, the second one higher |
+| Blip | Two short, quiet beeps |
+| Scream | One long "aaaa", like the scream from the meme |
+| Hi-lo | A two-note siren, high then low, three times |
+| Sonar | A ping with two echoes that fade |
+| Laser | Three quick zaps that fall |
+| Owl hoot | Two short hoots and a long one |
+| Ship horn | One long, deep horn |
+| Wolf whistle | A whistle that rises, then one that rises and falls |
+| Silent | Nothing. The alert still shows. |
+
+- **Settings > Alert tones** turns off Drive Alerts sounds. Alerts still show on screen.
+- **Settings > Tone volume** sets the volume for Drive Alerts and Recon: Loud, Medium or Quiet.
+- If no speaker is found, a note says "No speaker found: alerts show on screen only".
+
+### The alert banner
+
+An alert shows as a card at the bottom of the screen, above the key hints, for 6 seconds (10 for a body camera). **Settings > Alert position** can put it at the top instead. It never covers the counters, and **OK** still stops the wardrive.
+
+- More alerts of the same kind add to the card (for example ×3) instead of replacing it.
+- A more urgent kind takes its place at once. Several waiting together show as one card, such as "3 new alerts".
+- **A** on the wardrive screen lists the alerts of the drive, newest first. It keeps the newest 100. **OK** on one shows its details: kind, evidence, name, address, signal, when and where.
+
+### Dismiss, quiet and silence
+
+| Key | Where | What it does |
+| --- | --- | --- |
+| **Del** | While a banner shows | Hides it now. It stays in the alert list. |
+| **Q** | On the wardrive screen, in the alert list, or while a banner shows | No tones and no banners for 10 minutes. The wardrive screen shows the time left, such as **Q 9m**. Alerts are still listed and logged. Press **Q** again to end it. |
+| **N** | On an alert's details screen | No more alerts for that device. It is still logged and uploaded. |
+
+To use **N**, press **A** on the wardrive screen, press **OK** on the alert, then press **N**. **N** is not offered for floods (such as "30 flock cameras in 1 min"), deauth floods or bursts of fake adverts. The device is kept in **Settings > No alerts for**, which holds up to 32. If its Bluetooth address keeps changing, its name is kept instead. A device with a changing address and no name, like most Meta glasses, is silenced for this drive only.
+
+### Not too many alerts
+
+- A device alerts once while it is around. Flock and other fixed cameras alert once per drive. Moving devices, such as body cameras, may alert again after they have been gone for 15 minutes (**Settings > Alert again (moving devices)**).
+- Weak hints are saved but do not alert (**Settings > Alert from**). Signals below **Settings > Only when signal is above** are saved but do not alert.
+- No tones play in the first minute of a wardrive. Those alerts still show.
+- A Flock tone plays at most once a minute, a My alert every 30 seconds, Meta glasses every 2 minutes, and body cameras and other kinds every 5 minutes. In a busy town, a kind sounds less often.
+- A flood of new devices of one kind mutes that kind for 5 minutes. Flock cameras, body cameras, Meta glasses and My alerts are never muted.
+
+### My alerts
+
+**Settings > My alerts** holds up to 8 Wi-Fi or Bluetooth names, patterns or MAC addresses that always alert, whatever kind of device they are. Each entry can be up to 32 characters. Press **A** to add and **D** to remove.
+
+- A plain name matches every name that starts with it. For example, `veh` matches every name that starts with veh.
+- `*` matches any text and `?` matches any one character.
+- Capitals do not matter.
+
+### Dragon Detector
+
+Plug a Dragon Detector into USB and its alerts join in. Quartermaster says "Dragon Detector found. Its alerts join wardrive alerts."
+
+## How Recon works
+
+Recon is a separate mode that only looks for cameras, trackers and other surveillance gear. It has a list and a signal finder. Recon and a wardrive never run together. Recon hears Wi-Fi and Bluetooth (plus nodes and Deep scan), so its watch list leaves out deauth floods, evil twins, LoRaWAN networks and My alerts.
+
+1. On the menu, press **R**. The first screen shows your radios, how many kinds it watches, the GPS and where flagged devices are logged.
+2. To pick what Recon looks for, press **T** before you start. In the watch list, **OK** turns a kind on or off, and **A** turns all on.
+3. Press **Space** to start.
+4. Press **OK** on a device for its details. Press **OK** again for the signal finder: a big meter to walk toward the device.
+
+| Key | What it does |
+| --- | --- |
+| **Space** | Start or stop Recon |
+| **T** (before starting) | Watch list |
+| **A** | Show only flagged devices, or all devices heard |
+| **S** | Sort by threat, signal or most recent |
+| **OK** | Details of a device |
+| **OK** again (in details) | The signal finder. **R** resets the peak. |
+| **Esc** | Back to the menu. Recon keeps running. |
+
+![Recon with four flagged devices](https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/recon.png)
+
+Each match is graded as a **Weak indicator**, **Medium evidence** or **Strong signature**, and the details show what matched. A device heard at several places you have been, over ten minutes or more, is marked **FOLLOWING**.
+
+On other screens, a Recon alert shows as a card at the bottom (or top), like Drive Alerts. **Del** hides it. A device that stays nearby alerts once, and again only after it has been gone for 15 minutes, or when it starts to follow you. Recon uses the Flock and body camera tones and mutes from **Alert me about**. Other kinds use the Recon beep. **Settings > Alert sound** turns Recon sounds on or off.
+
+Recon and Drive Alerts save their findings in separate files on the device. See [[Logs and uploads|Logs-and-uploads]].
+
+## The 18+ kind
+
+**18+** covers connected adult toys, such as Lovense, We-Vibe, Kiiroo, The Handy and Satisfyer. It is off until you turn it on:
+
+- For Drive Alerts, turn it on in **Settings > Alert me about**. Its tone is **Wolf whistle**, and you can pick another one.
+- For Recon, turn it on in the **Watch list**. In Recon it sounds the Recon beep, like most kinds.
+
+| What is heard | Graded as |
+| --- | --- |
+| The Bluetooth service that Lovense toys, and toys made from the same parts, advertise | Strong signature |
+| A product name that only such a toy uses, such as a name that starts with `LVS-`, `We-Vibe` or `OhMiBod`, or names such as `The Handy` and `KEON` | Medium evidence |
+| A Satisfyer name, which starts with `SF` and a space, together with the maker ID of its Bluetooth chip | Medium evidence |
+
+- The names come from the device list of the open source buttplug.io project. Short and common names, such as "Lush", "Pearl" or "Wand", are left out on purpose, because other products use them too.
+- Quartermaster only hears the adverts these toys send to everyone nearby. It never connects to one and cannot control one.
+- An alert tells you something private about a person nearby, so use it with care. The wardrive log is the same with 18+ on or off.
+
+## How Flock cameras are found
+
+A Flock camera is quiet most of the time, so Quartermaster uses every sign that a scan can hear.
+
+**With Deep scan off**, a normal wardrive and Recon find a Flock camera from the Bluetooth adverts of its battery and from its own Wi-Fi network. Nothing needs to be set up.
+
+| What is heard | Graded as |
+| --- | --- |
+| A Bluetooth advert with the service of a Flock accessory | Strong signature |
+| A Bluetooth advert with the maker ID of Flock's batteries (Xuntong, 0x09C8), with no name or with a battery, serial number, `FS-` or Flock name | Medium evidence |
+| A Bluetooth battery name: `Penguin-` and 10 digits, or `FS Ext Battery` | Medium evidence |
+| A Bluetooth name of exactly 10 digits, the serial number of a battery, with no maker ID and on a random address that stays the same | Medium evidence |
+| A Wi-Fi network named `Flock-` and the last six characters of its own address, the name of a camera's own access point | Medium evidence |
+| A Wi-Fi network or Bluetooth device with the address prefix of Flock Safety itself (B4:1E:52) | Medium evidence |
+| Only a name with "Flock" or "Penguin" in it, a 10-digit name on any other kind of address, or an address prefix that Flock shares with other makers | Weak hint |
+
+With the default settings, medium evidence and strong signatures alert. Weak hints are saved without an alert, because fitness machines, office gear and home networks match them too.
+
+**With Deep scan on**, all of that still works, and a spare USB adapter also hears the probe requests a camera sends while it looks for its network. A normal scan cannot hear those. This finds cameras that show no network and no Bluetooth of their own. A Dragon Detector on USB hears the probes too.
+
+### What cannot be detected
+
+- Flock cameras often show no network or Bluetooth signal of their own as you pass. Without Deep scan (or a Dragon Detector), they are only found when they do.
+- Meta glasses and other Bluetooth devices are only seen while they send Bluetooth adverts.
+- A device that sends nothing while you pass, such as a camera recording to a memory card with its radio off, cannot be seen at all.
+- LoRaWAN is heard on one channel and one data rate only, so many networks are missed.
+- Detection is best effort. A device may simply be quiet as you pass it.
+
+## How Deep scan works
+
+Normally each Wi-Fi adapter **scans**: it asks the air, channel by channel, which networks are there. With Deep scan, a spare USB adapter **listens** instead, in "monitor mode". It hears every Wi-Fi message on its channel, not only the answers to a scan. It never sends anything.
+
+Deep scan is **off** until you turn it on in **Settings > Deep scan**. It runs during a wardrive and during Recon.
+
+**What it needs:**
+
+- A USB Wi-Fi adapter that can listen: MediaTek MT7921AU, MT7925U, MT7612U or MT7610U, Realtek RTL8812BU / 8822BU or RTL8811CU / 8821CU, or Atheros AR9271. The built-in Wi-Fi cannot listen.
+- Usually a **second** USB adapter, or some nodes, so every band stays covered by normal scans.
+- The radio helper, which the install adds. Restart the Cardputer once after the first install. Until then, Settings and the Hardware screen say "Restart the Cardputer once so the new permission applies."
+
+**What it finds:**
+
+- **Every network it hears goes into the log**, as the same kind of row a normal scan writes. A network found both ways still counts once.
+- **Flock cameras from their probes**, even when they show no network of their own.
+- **Disconnect floods (deauth)**, which can be an attack that knocks people off their Wi-Fi.
+- **More evidence for evil twins.** The evil twin check runs on every normal sweep. Deep scan adds evidence to such an alert. On its own, it never alerts.
+
+**Which adapter listens:** never the built-in Wi-Fi, never an adapter that is connected to a network, and never the only adapter that can scan 6 GHz. Every band of the listening adapter must still be covered. For example, with an ALFA AWUS036AXM and a second USB adapter, the second one listens and the ALFA keeps 2.4, 5 and 6 GHz. With only the ALFA, Deep scan is not available, and everything scans as before.
+
+**All adapters listen:** with **Auto** (the default), **Monitor adapter** on **Auto**, and two or more USB adapters that can listen, Quartermaster keeps the fewest adapters scanning normally that still cover every band. Every other USB adapter listens on its own share of the channels. At the start of a drive, at most 3 adapters listen. Later the limit can rise to 6. **Off** keeps one listening adapter.
+
+**Listen pattern:** **Balanced** listens on channels 11, 6 and 1 for 250 ms each, then the other 2.4 GHz channels by how busy they are, then the busy 5 GHz channels. **Flock first** stays on 11, 6 and 1, with a pass over the other 2.4 GHz channels every fourth round.
+
+While it listens, the wardrive screen shows **DEEP**, and the Hardware screen marks the listening adapter **MON**. When Deep scan cannot run, a **DEEP** line on the Hardware screen says why, for example "Needs a second USB adapter; X keeps 6 GHz". If the processor gets too busy on a crowded street, listening adapters go back to normal scans one at a time.
+
+More detail: [Deep scan and the radio helper](https://github.com/valleytechsolutions/Quartermaster/blob/main/docs/guide/deep-scan.md)
+
+## Power guard
+
+The Cardputer runs on its battery, and its USB port can only give about 1 A (1,000 mA). Many Wi-Fi adapters take much more than they tell Linux. When everything together asks for more than the port gives, devices drop off, and the GPS can drop off with them.
+
+**Power guard** is **on** by default (**Settings > Power guard**). When power is fine, it changes nothing: every adapter scans and the logs are the same. During a wardrive it:
+
+1. **Starts radios one by one.** When two or more power-hungry devices (USB Wi-Fi adapters, the RTL-SDR stick, nodes) take power from the Cardputer's port or an unpowered hub, they start about 1.5 seconds apart, so their start-up peaks do not add up.
+2. **Watches for trouble**, such as a device restarting, an adapter that goes away and comes back, a hub dropping off, the system's under-voltage alarm, or sharp dips in battery voltage. Unplugging something by hand does not count.
+3. **Eases the extra adapters, step by step, only while trouble lasts.** First it undoes Radio tuning on them, then it spaces out their scans, then it pauses the adapter whose bands the others cover best. The GPS, the built-in Wi-Fi and the nodes are never touched. The adapter that keeps 6 GHz is not paused while another can be.
+4. **Tries again.** After a few minutes of steady power, it tries a paused adapter once more. If trouble comes back, that adapter stays paused while it is plugged in. Unplug it, or move it to a powered hub, and it scans again.
+5. **Resets a stuck adapter.** If an adapter that worked earlier stops working, the radio helper resets its USB port, up to 3 times, after 10, 30 and 90 seconds. This only happens while Deep scan, Direct scans or Radio tuning is on, and only for the 7 adapters that can listen. After that, the Hardware screen says "X needs power".
+
+The wardrive screen tells you once with a short pop-up, such as "X paused: not enough USB power". While an adapter is paused, an amber line stays on the wardrive screen: "X paused to save USB power. Use a powered hub."
+
+Power guard never changes the country and never adds a node. A paused adapter still draws a little power while plugged in. For many adapters, the real fix is a **powered USB hub** that can give 3 to 4 A. If your powered hub says it has no power of its own, set **Settings > USB hub power** to **Hub has power**.
+
+More detail: [Power and USB hubs](https://github.com/valleytechsolutions/Quartermaster/blob/main/docs/guide/power.md)
+
+## On a DIY Pi
+
+The Settings screen on a Pi shows one setting at a time. At the top is its section, such as **SCANNING**. Under it are the setting, its value and a line about it.
+
+1. Move the joystick up and down to go from setting to setting.
+2. Move it left or right to step through the choices.
+3. Press **OK** (the joystick or **K1**) to open a list of choices when there are more than two.
+
+During a wardrive, a setting that cannot be changed says "Stop the wardrive to change this."
+
+| Waveshare 1.44inch LCD HAT | Waveshare 1.3inch LCD HAT |
+| --- | --- |
+| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/diy/128/settings.png" width="256" alt="Settings on the 1.44inch HAT: the Wi-Fi adapters setting in the SCANNING section"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/diy/240/settings.png" width="240" alt="Settings on the 1.3inch HAT: the Wi-Fi adapters setting in the SCANNING section"> |
+
+What is different on a Pi:
+
+- **LoRa mesh** and **Cap and Grove power** are not there, and **GPS source** has no **Cap / Grove** choice. They are for the Cap LoRa-1262 and the Grove port of the CardputerZero.
+- **Alert me about** has no **LoRaWAN networks**, because LoRaWAN needs the cap. It lists 20 kinds, and 4 of them are on by default.
+- **Country** sets the Wi-Fi channels that nodes use and that Deep scan listens on. There is no LoRa band. It does not change the Pi's own Wi-Fi country.
+- **Send logs** on **Automatic** sends finished logs whenever the Pi is online.
+- **Check for updates** asks GitHub for a newer Pi release. It does not ask the AppStore.
+- **About** is the last setting. **OK** opens it. On that screen, **K3** offers **Tips**.
+- **Theme** changes the colors of the square screens too.
+- The lists, such as **Ignored networks**, **My alerts** and **Alert me about**, show the CardputerZero layout. Their letter keys are in the **K3** list, such as **Add** and **Remove**.
+- The HATs have no speaker. Alert tones play on the Pi's default sound output, if there is one. Alerts always show on the screen.
+- An alert shows as a box with a short line, such as "Flock camera", at the bottom of the screen. **Settings > Alert position** can put it at the top.
+- Deep scan works the same way. On a ready SD card image, no restart is needed for the radio helper.
+
+| On the CardputerZero | On a DIY Pi |
+| --- | --- |
+| **Del** while a banner shows | **K3**, then **Dismiss alert** |
+| **Q** while a banner shows | **K3**, then **Quiet 10 min** |
+| **Q** on the wardrive screen during a quiet time | **K3**, then **End quiet** |
+| **A** on the wardrive screen | **K3**, then **Alerts** |
+| **N** on an alert's details screen | **K3**, then **No alerts** |
+| **Z** / **C** in **Alert me about** | Move the joystick left or right |
+| **P**, **T** and **D** in **Alert me about** | **K3**, then **Play**, **Mute** or **Defaults** |
+| **A** and **D** in **My alerts** | **K3**, then **Add** or **Remove** |
+| **D** in **No alerts for** | **K3**, then **Remove** |
+| **R** on the menu | Choose **Recon** and press **OK** |
+| **Space** in Recon | **K3**, then **Start** or **Stop** |
+| **T** in Recon, before starting | **K3**, then **Watch list**. In the watch list, **K3** offers **All on**. |
+| **A** in Recon | **K3**, then **All** or **Flagged** |
+| **S** in Recon | **K3**, then the sort, such as **Threat** |
+| **R** in the signal finder | **K3**, then **Reset peak** |
+
+Recon, the alert list and the alert settings lists show the CardputerZero layout on a Pi. Press **K3** and choose **Pan details** to look across them.
+
+| Waveshare 1.44inch LCD HAT | Waveshare 1.3inch LCD HAT |
+| --- | --- |
+| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/diy/128/alert.png" width="256" alt="A wardrive on the 1.44inch HAT with an alert box that says Flock camera"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/diy/240/alert.png" width="240" alt="A wardrive on the 1.3inch HAT with an alert box that says Flock camera"> |
+
+## More detail
+
+The project's own pages: [Settings](https://github.com/valleytechsolutions/Quartermaster/blob/main/docs/guide/settings.md) · [Drive Alerts and Recon](https://github.com/valleytechsolutions/Quartermaster/blob/main/docs/guide/alerts.md) · [Deep scan](https://github.com/valleytechsolutions/Quartermaster/blob/main/docs/guide/deep-scan.md) · [Power and USB hubs](https://github.com/valleytechsolutions/Quartermaster/blob/main/docs/guide/power.md)
+
+See also [[First drive and controls|First-drive-and-controls]] · [[Logs and uploads|Logs-and-uploads]] · [[Troubleshooting]]

@@ -1,23 +1,121 @@
-Quartermaster records nearby Wi-Fi and Bluetooth devices with a GPS position. You can run it on an M5Stack CardputerZero or build a handheld with a Raspberry Pi and one of the two Waveshare joystick displays used by Raspyjack. Start with the hardware you have.
+Quartermaster is a wardriving app for the M5Stack CardputerZero and for DIY Raspberry Pi handhelds with a Waveshare 1.44inch or 1.3inch LCD HAT. Plug in your radios and a GPS, press one key, and drive. Quartermaster scans on every radio at the same time, counts each device once, and writes logs in the format WiGLE expects. When the handheld is back online, the logs go to WiGLE, WDGWars and Wardrift by themselves.
+
+This wiki is for **Quartermaster 1.4.10**. The CardputerZero version and the DIY version have their own releases, so their version numbers can differ. The **About** screen shows which version you have. It is the last line of **Settings**.
+
+| CardputerZero | DIY, Waveshare 1.44inch LCD HAT | DIY, Waveshare 1.3inch LCD HAT |
+| --- | --- | --- |
+| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/home.png" width="300" alt="The CardputerZero menu: eight tiles, from Wardrive to Node"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/diy/128/menu.png" width="160" alt="The DIY menu on the 1.44inch HAT, with Wardrive chosen"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/diy/240/menu.png" width="160" alt="The DIY menu on the 1.3inch HAT, with Wardrive chosen"> |
+
+## Start with the hardware you have
 
 | What you have | Where to start |
 | --- | --- |
-| A CardputerZero that opens to its home screen | [Install the CardputerZero app](/valleytechsolutions/Quartermaster/wiki/CardputerZero-installation) with AppStore code **WARD** or the GitHub package. |
-| A new CardputerZero-Lite, a blank microSD, or a system that needs recovery | [Write the CardputerZero system image](/valleytechsolutions/Quartermaster/wiki/CardputerZero-installation#write-or-restore-the-system-image), then install the app. |
-| A Raspberry Pi and the Waveshare 1.44″ or 1.3″ LCD HAT | [Build a DIY Quartermaster](/valleytechsolutions/Quartermaster/wiki/DIY-Raspberry-Pi) on Raspberry Pi OS Lite Trixie, 32-bit or 64-bit on compatible models. |
-| A RaspyJack handheld running Raspberry Pi OS Bookworm 32-bit | [Reuse your existing Pi and SD card](/valleytechsolutions/Quartermaster/wiki/DIY-Raspberry-Pi#reuse-an-existing-raspyjack-card). Both apps use the HAT one at a time. |
-| An ESP32-C5 board to use as an extra radio | [Flash and add a Quartermaster Node](/valleytechsolutions/Quartermaster/wiki/Radios-and-nodes#add-an-esp32-c5-node). |
+| A CardputerZero that opens to its home screen | [Install the CardputerZero app](/valleytechsolutions/Quartermaster/wiki/CardputerZero-installation) from the AppStore with share code **WARD**, or with one command. |
+| A new CardputerZero-Lite, a blank microSD card, or a system that needs recovery | [Write the CardputerZero system image](/valleytechsolutions/Quartermaster/wiki/CardputerZero-installation#write-or-restore-the-system-image), then install the app. |
+| A Raspberry Pi and a Waveshare 1.44inch or 1.3inch LCD HAT | [Build a DIY Quartermaster](/valleytechsolutions/Quartermaster/wiki/DIY-Raspberry-Pi). The easiest way is the ready SD card image for your HAT, written with Raspberry Pi Imager. |
+| A RaspyJack handheld | [Use your Pi and HAT for Quartermaster too](/valleytechsolutions/Quartermaster/wiki/DIY-Raspberry-Pi#if-you-already-use-raspyjack), on a second card or on your RaspyJack card. Only one app can use the HAT at a time. |
+| An ESP32-C5, C3, C6 or S3 board | [Flash it and add it as a Quartermaster Node](/valleytechsolutions/Quartermaster/wiki/Radios-and-nodes), an extra Wi-Fi scanner on USB or wireless. |
+| A 6 GHz USB adapter and a Biscuit or a Dual Band Wardriver | [Make Quartermaster its 6 GHz node](/valleytechsolutions/Quartermaster/wiki/6-GHz-node-mode). The adapter needs an MT7921AU or MT7925U chip, such as the ALFA AWUS036AXM. |
+| An RTL-SDR stick, or a Cap LoRa-1262 on a CardputerZero | [Log aircraft and LoRa mesh nodes](/valleytechsolutions/Quartermaster/wiki/Radios-and-nodes) too. |
+
+## What Quartermaster does
+
+Both versions do all of this, except LoRa mesh and a GPS on the Cap LoRa-1262 or the Grove port. Those need the CardputerZero.
+
+**Radios**
+
+- **Every Wi-Fi adapter at once.** The built-in radio and every supported USB adapter scan together, across 2.4, 5 and 6 GHz. Plug one in or pull one out during a wardrive, and it joins or leaves.
+- **Bluetooth beside it.** The built-in radio logs Bluetooth LE and classic devices in every wardrive.
+- **No adapter needed.** The built-in Wi-Fi, Bluetooth and a GPS make a full wardriver.
+- **Nodes.** Small ESP32-C5, C3, C6 and S3 boards scan Wi-Fi beside your adapters, and Quartermaster shares the channels out between them. You can use up to 20 nodes: up to 8 plugged in and up to 17 wireless through one hub node.
+- **A 6 GHz node for a Biscuit or a Dual Band Wardriver.** With a 6 GHz USB adapter, Quartermaster can add the 6 GHz band to another wardriver. See [The two 6 GHz node modes](#the-two-6-ghz-node-modes) below.
+- **Aircraft.** Plug in an RTL-SDR stick and the aircraft around you are logged. The aircraft viewer lists them live and shows the route each one flew.
+- **LoRa mesh.** On the CardputerZero, fit the Cap LoRa-1262 and the Meshtastic and MeshCore nodes around you are logged. It only listens and never sends.
+- **GPS from anything.** A USB receiver or gpsd, and on the CardputerZero also the Cap LoRa-1262 or a Grove GPS unit. Quartermaster finds it by itself.
+
+**Logs and uploads**
+
+- **The closest and the furthest sighting.** Each device is logged once at its strongest and once at its weakest sighting, each with its own position.
+- **Logs WiGLE accepts.** WigleWifi-1.6 files, written only with a GPS fix and a real clock, and split at 8 MB so every upload site takes them.
+- **Uploads by themselves.** Wi-Fi and Bluetooth go to WiGLE, WDGWars and Wardrift. Aircraft and mesh nodes go to WDGWars and Wardrift. Every log shows what each site did with it.
+- **Keys from your phone.** Scan a QR code, enter the PIN and paste your keys. You can also type them on the handheld and test each one there.
+
+**Alerts and more**
+
+- **Drive Alerts.** While you wardrive, a banner and a tone warn you about Flock cameras, Axon body cams, Meta glasses and any other kind you pick. Each kind can have its own tone, out of 14. Alerts use only what the wardrive already hears.
+- **Recon.** A separate mode that watches for cameras, trackers such as AirTags, Remote ID drones and more. It grades the evidence, warns you, tells you if a device seems to follow you, and has a signal finder to walk it down. Recon and a wardrive never run at the same time.
+- **Deep scan.** Off until you turn it on. A spare USB adapter listens in monitor mode during a wardrive or Recon. It adds every network it hears to the log and finds Flock cameras from their probes.
+- **Four themes.** **Settings > Theme** offers **Dark**, **Light**, **BWM** and **WDGWars**. The change shows at once, also during a wardrive.
+- **The battery in view.** The level is at the top of every screen. At 5% a running wardrive is saved in full and keeps recording. A DIY Pi does this only when its power supply reports a battery.
+
+| Dark | Light |
+| --- | --- |
+| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/theme-dark.png" width="300" alt="A wardrive in the Dark theme: black with brass gold"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/theme-light.png" width="300" alt="The same wardrive in the Light theme: a light background with dark text"> |
+| **BWM** | **WDGWars** |
+| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/theme-bwm.png" width="300" alt="The same wardrive in the BWM theme: black and red"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/theme-wdgwars.png" width="300" alt="The same wardrive in the WDGWars theme: black with cyan, purple and pink"> |
+
+## The Node menu
+
+Everything about nodes is in one place, the **Node** menu. On the CardputerZero, **Node** is the last tile of the menu, with the Biscuit Shop and JCMK logos. Press **N** to open it. On a DIY Pi, **Node** is the last item of the menu. Move to it and press **OK**.
+
+The Node menu has four parts:
+
+1. **My nodes**: your own Quartermaster Nodes, on USB or wireless. Add, name, update or remove them here.
+2. **Flash a node**: put the node firmware on an ESP32-C5, C3, C6 or S3 board.
+3. **Biscuit node**: Quartermaster becomes the 6 GHz node of a Biscuit.
+4. **JCMK node**: Quartermaster becomes the 6 GHz node of a Dual Band Wardriver.
+
+The line under the tile says what is going on: the state of a node mode while one runs, new nodes to add, or how many nodes you have. In versions before 1.4.10, **Nodes**, **Flash a node** and **Biscuit node** are in **Settings**, and the last tile is **Biscuit Node**.
+
+| CardputerZero | DIY, 1.44inch HAT | DIY, 1.3inch HAT |
+| --- | --- | --- |
+| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/node-menu.png" width="300" alt="The Node menu: My nodes, Flash a node, Biscuit node and JCMK node"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/diy/128/node-menu.png" width="160" alt="The Node menu on the 1.44inch HAT"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/diy/240/node-menu.png" width="160" alt="The Node menu on the 1.3inch HAT"> |
+
+## The two 6 GHz node modes
+
+Most Biscuits cannot hear 6 GHz, and the nodes of a Dual Band Wardriver scan 2.4 and 5 GHz. With a 6 GHz USB adapter, Quartermaster can be the 6 GHz node of either one. The other device runs the wardrive and logs everything with its own GPS. Quartermaster scans 6 GHz only, and goes back to 2.4 GHz channel 6 for a moment, again and again, to send what it heard.
+
+| | Biscuit node | JCMK node |
+| --- | --- | --- |
+| Works with | A Biscuit, Biscuit Pro or Biscuit Ultra from [BiscuitShop](https://biscuitshop.us), with firmware v1.7.0 or newer, set to **Extended** node mode | justcallmekoko's [ESP32 Dual Band Wardriver](https://github.com/justcallmekoko/ESP32DualBandWardriver) in **Core** mode, with ESP-NOW encryption off. Firmware v2.4.1 or newer confirms each network it gets. |
+| Quartermaster joins as | A Pager node, `Pager:v1.1.0`, exactly like the Biscuit Pager node for the Hak5 Pager by GSHD and CodeHedge | An external 6 GHz node, listed on the core as **6G EXT**, like justcallmekoko's own Pager node |
+| How you pair | On the Biscuit: search for nodes in the Biscuit manager app and add it | On Quartermaster: the first start lists the cores that answer, and you pick yours once |
+| Step-by-step guide | [Biscuit node](/valleytechsolutions/Quartermaster/wiki/Biscuit-node) | [JCMK node](/valleytechsolutions/Quartermaster/wiki/JCMK-node) |
+
+Both modes need:
+
+- A 6 GHz USB Wi-Fi adapter with an MT7921AU or MT7925U chip, such as the ALFA AWUS036AXM. The built-in Wi-Fi has no 6 GHz.
+- A Wi-Fi country that allows 6 GHz. In most countries it does.
+- For JCMK node, Quartermaster 1.4.10 or newer. JCMK node and the **Node** menu are new in 1.4.10.
+
+While a node mode runs, a wardrive and Recon wait, and only one node mode runs at a time. Both modes work the same way on a DIY Pi with a 6 GHz USB adapter.
+
+| Biscuit node, scanning 6 GHz | JCMK node, scanning 6 GHz |
+| --- | --- |
+| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/biscuit-node.png" width="320" alt="Biscuit Node while it scans 6 GHz for a Biscuit Pro"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/jcmk-node.png" width="320" alt="JCMK Node while it scans 6 GHz for a Dual Band Wardriver core"> |
+
+Start with [[6 GHz node mode|6-GHz-node-mode]]. It explains both modes step by step. These modes exist thanks to [justcallmekoko](https://github.com/justcallmekoko) and [CodeHedge](https://github.com/CodeHedge). See [[Credits]].
 
 ## Using Quartermaster
 
-- [[Record your first drive|First-drive-and-controls]] covers GPS, controls, and saving a session.
-- [[Radios and nodes|Radios-and-nodes]] covers Wi-Fi bands, USB receivers, aircraft, and the LoRa cap.
-- [[Settings and alerts|Settings-and-alerts]] explains what the filters change, how evidence is graded, and which options affect logging.
-- [[Logs and uploads|Logs-and-uploads]] covers file formats, local backups, phone setup, and sending a log to WiGLE, WDGWars, or Wardrift.
-- [[Troubleshooting]] covers blank displays, missing GPS fixes, empty logs, and USB or upload problems.
+- [[First drive and controls|First-drive-and-controls]] covers the GPS, the controls and saving a drive.
+- [[Radios and nodes|Radios-and-nodes]] covers Wi-Fi adapters and bands, your own ESP32 nodes, aircraft and the LoRa cap.
+- [[6 GHz node mode|6-GHz-node-mode]], [[Biscuit node|Biscuit-node]] and [[JCMK node|JCMK-node]] cover Quartermaster as the 6 GHz node of another wardriver.
+- [[Settings and alerts|Settings-and-alerts]] explains the settings, Drive Alerts and Recon.
+- [[Logs and uploads|Logs-and-uploads]] covers the files, backups, phone setup, and sending logs to WiGLE, WDGWars and Wardrift.
+- [[Troubleshooting]] covers blank screens, missing GPS fixes, empty logs, and USB or upload problems.
+- [[Credits]] thanks the people and projects that Quartermaster builds on, and has the license.
+
+The project's [user guide](https://github.com/valleytechsolutions/Quartermaster/blob/main/docs/guide/README.md) has every detail, and the [changelog](https://github.com/valleytechsolutions/Quartermaster/blob/main/CHANGELOG.md) says what each version brought.
 
 ## Quartermaster inside RaspyJack
 
-A proposed RaspyJack menu entry opens the installed Quartermaster app on CardputerZero or either Waveshare HAT. On a build containing the change, select **Payload → Reconnaissance → Quartermaster**. Choose **Quit** on Quartermaster’s home screen to return to RaspyJack. Availability in an official RaspyJack release depends on upstream review and packaging. [RaspyJack contribution and release status](https://github.com/7h30th3r0n3/Raspyjack/pull/114)
+A proposed RaspyJack menu entry opens the installed Quartermaster app on CardputerZero or either Waveshare HAT. On a build containing the change, select **Payload > Reconnaissance > Quartermaster**. Choose **Quit** on Quartermaster's menu to return to RaspyJack. Availability in an official RaspyJack release depends on upstream review and packaging. [RaspyJack contribution and release status](https://github.com/7h30th3r0n3/Raspyjack/pull/114)
 
-The CardputerZero uses one Quartermaster app package, available under AppStore code **WARD**. For a DIY Raspberry Pi handheld, choose the SD image for the Waveshare display you fitted, either 1.3″ or 1.44″. [CardputerZero package](https://github.com/valleytechsolutions/Quartermaster/releases/latest) · [DIY Pi images](https://github.com/valleytechsolutions/Quartermaster/releases/tag/pi-v1.2.10) · [Project README](https://github.com/valleytechsolutions/Quartermaster#readme) · [Credits and license](https://github.com/valleytechsolutions/Quartermaster#credits)
+## Downloads
+
+- **CardputerZero:** the AppStore, share code **WARD**, or the [CardputerZero package](https://github.com/valleytechsolutions/Quartermaster/releases/latest), the GitHub release with the **Latest** badge. This package is only for the CardputerZero.
+- **DIY Raspberry Pi:** the release [Quartermaster 1.4.10 DIY for Raspberry Pi](https://github.com/valleytechsolutions/Quartermaster/releases/tag/pi-v1.4.10), with a ready SD card image for each HAT and the Pi package.
+- **Nodes:** the [Quartermaster Node web flasher](https://valleytechsolutions.github.io/Quartermaster/flasher/), for ESP32-C5, C3, C6 and S3 boards, in Chrome or Edge on a computer or Chrome on Android.
+
+[Project README](https://github.com/valleytechsolutions/Quartermaster#readme) · [[Credits and license|Credits]]

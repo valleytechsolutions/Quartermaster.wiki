@@ -1,24 +1,278 @@
-A drive saves under `~/quartermaster/logs/` in the home directory of the user running Quartermaster. On a DIY Pi with automatic startup, this is the user named in the service. **Logs** lists recordings and upload results. A GPS fix and usable time are required for WiGLE rows.
+Every wardrive is saved as a file on the device. Quartermaster can send it to three sites by itself: **WiGLE**, **WDGWars** and **Wardrift**. Use any one of them, or all three. This page explains the files, the **Logs** and **Uploads** screens, how to add your upload keys from a phone, and how to copy and back up your files. It is written for the CardputerZero first. The last part, **On a DIY Pi**, covers the Raspberry Pi.
 
-| File | Contents and destination |
+## Where your files are
+
+| What | Where |
 | --- | --- |
-| `*.wigle.csv` | Geotagged Wi-Fi and Bluetooth observations in WigleWifi-1.6 format. Eligible for WiGLE, WDGWars and Wardrift. |
-| `*.summary.csv` | One row per device with names, signal extremes, times, and positions for local review. |
-| `*.aircraft.json.gz` and `*.aircraft.csv` | Aircraft observations and a readable summary. WDGWars and Wardrift accept the aircraft data. |
-| `*.mesh.json.gz` and `*.mesh.csv` | Mesh observations and a readable summary, from supported Cardputer LoRa hardware. WDGWars uses nodes reporting a position; Wardrift can accept additional nodes. |
-| `~/quartermaster/recon/*.jsonl` | Separate local findings from Recon and drive alerts. |
+| Logs, Recon and Drive Alert files, aircraft captures | The `quartermaster` folder in your home folder: `~/quartermaster` |
+| Your settings and upload keys | `~/.config/quartermaster` |
 
-WiGLE files split at about 8 MB. With the default logging mode, Quartermaster collects candidate observations during the drive and finishes the strongest/weakest rows when it closes the file. After an interrupted drive, open Quartermaster again to let it recover pending logs.
+Removing the app keeps all of them.
 
-## Configure upload keys
+## What each file is
 
-1. Obtain the credentials from the destination you use. WiGLE needs both the **API Name** and **API Token** from **Account → Show My Token**. WDGWars provides an API key under **Profile**. Wardrift provides keys under **Dashboard → API Keys**. [WiGLE](https://wigle.net) · [WDGWars](https://wdgwars.pl) · [Wardrift](https://wardrift.net)
-2. Connect your phone or computer to the same local network as Quartermaster. On the device choose **Keys**, then the phone setup option. Scan the QR code or open the displayed address and enter the PIN.
-3. Enter the credentials and save. The page closes when you leave the setup screen. You can also enter keys using the device or a USB keyboard. Each upload destination has its own credentials.
-4. Choose **Settings → Send logs** for automatic uploads when online or **Only when asked**. Open **Uploads** or a file’s details in **Logs** to check which destination accepted it or to investigate a rejection.
+`<date>-<time>` is when the file starts, such as `20261118-110643`.
 
-## Copy or back up files
+| File | What it is |
+| --- | --- |
+| `logs/quartermaster_<date>-<time>.wigle.csv` | The wardrive, in the WiGLE format (WigleWifi-1.6). This is what goes to WiGLE, WDGWars and Wardrift. |
+| `logs/quartermaster_<date>-<time>.summary.csv` | One line per device: name, security, channel, first and last seen, and the strongest and weakest sighting with position and time. For you. It is not uploaded. |
+| `logs/quartermaster_<date>-<time>.aircraft.json.gz` | The aircraft of the wardrive, for WDGWars and Wardrift. Needs an RTL-SDR stick. |
+| `logs/quartermaster_<date>-<time>.aircraft.csv` | One line per aircraft, for you. |
+| `logs/quartermaster_<date>-<time>.mesh.json.gz` | The Meshtastic and MeshCore nodes of the wardrive, for WDGWars and Wardrift. Needs the Cap LoRa-1262. |
+| `logs/quartermaster_<date>-<time>.mesh.csv` | One line per mesh node, for you. |
+| `aircraft/quartermaster_<date>-<time>.track.csv` | A capture from the aircraft viewer: one line per position heard. Never uploaded. |
+| `aircraft/quartermaster_<date>-<time>.frames.avr` | The raw Mode S frames of that capture. Never uploaded. |
+| `recon/recon_<date>-<time>.jsonl` | What Recon flagged. |
+| `recon/drive_<date>-<time>.jsonl` | What Drive Alerts found during a wardrive, alerted or not. Never uploaded. |
+| `uploads.json` | Which site already has which file. |
+| `errors.log` | The reason, when something goes wrong. Attach it when you report a problem. |
 
-Open the phone setup page and download a log, or copy files over SFTP using your normal account. Before replacing or rewriting an SD card, back up `~/quartermaster/` for observations and `~/.config/quartermaster/` for settings if you want to restore them. That configuration directory includes `accounts.json`, which can contain private upload credentials. Keep that file out of shared logs and support attachments.
+## How the WiGLE log is made
 
-The project describes each export and retention option in its format reference. [Logs reference](https://github.com/valleytechsolutions/Quartermaster#logs)
+- **Two rows per device.** By default each device gets at most two rows: its **strongest** sighting (the closest pass) and its **weakest** (the far edge of its range), each with its own position and time. A very weak sighting (below -92 dBm), or one whose position is less sure than 25 m, is not used as the far edge. With **Settings > Rows per device** on **Full track**, more rows are added as you move. See [[Settings and alerts|Settings-and-alerts]].
+- **Only with a good GPS fix.** Every row needs a fresh GPS fix and a set clock, so WiGLE accepts every row. Nothing is logged before the first fix.
+- **Split at 8 MB.** A long drive is split into parts of 8 MB, so every site accepts it. Each new part is a new file, named after the time of its first row. A `-1`, `-2` and so on is only added when that name is already taken.
+- **Saved when you stop.** Until the wardrive stops, the rows wait in a hidden file next to the log. Files in `logs` whose name starts with a dot are wardrives still being written. While the wardrive runs, **Logs** marks its log **REC**. The finished log goes to the upload sites once the wardrive stops.
+- **Safe after a crash.** After a crash or a power cut, Quartermaster finishes that log the next time it opens, and says "Finished the log of your last wardrive."
+
+Every log starts with a line that names the app and the device, such as `WigleWifi-1.6,appRelease=Quartermaster 1.4.10,model=CardputerZero,...`.
+
+## The Logs screen
+
+Press **L** on the menu.
+
+![The Logs screen: six logs, each with a dot for WiGLE, WDGWars and Wardrift](https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/logs.png)
+
+Each saved log shows its date and size, and one mark per upload site (**WiGLE**, **WDG**, **DRIFT**):
+
+| Mark | Meaning |
+| --- | --- |
+| Green dot | Sent |
+| Amber ring | Waiting to be sent |
+| Red dot | Refused. Open the log to see why. |
+| Dash | This file is not for that site. Aircraft and mesh files never go to WiGLE. |
+| Thin empty ring | No key saved for that site |
+
+**AIR** marks an aircraft file, **MESH** a mesh file, and **REC** the log being written now.
+
+| Key | What it does |
+| --- | --- |
+| **OK** | Open the log's details |
+| **U** | Upload now |
+| **Esc** | Back |
+
+In a log's details you see the file name, its size, its rows and what each site did with it.
+
+| Key, in a log | What it does |
+| --- | --- |
+| **U** | Upload it again |
+| **D** | Delete it. Its summary file is deleted with it. |
+
+![A log's details: WiGLE and WDGWars have it, and no Wardrift key is saved](https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/log-detail.png)
+
+To end a wardrive and keep none of it, choose **Stop, don't save** when you stop it. See [[First drive and controls|First-drive-and-controls]].
+
+## What goes where
+
+| What | WiGLE | WDGWars | Wardrift |
+| --- | --- | --- | --- |
+| Wi-Fi and Bluetooth logs | Yes | Yes | Yes |
+| Aircraft | No | Yes | Yes |
+| Mesh nodes | No | Yes | Yes |
+
+- **WDGWars** gets each mesh node at the position the node gives out about itself. Nodes that give no position are not sent.
+- **Wardrift** gets every mesh node, with its position when it gives one. Wardrift only gives points for aircraft heard in the last 3 days, so keep uploads on. Wardrift does not take files over 10 MB.
+
+## Get your upload keys
+
+Each site gives you a key on its own website. Quartermaster never asks for your password.
+
+| Site | Where to find the key |
+| --- | --- |
+| [WiGLE](https://wigle.net) | Your account page, then **Show My Token**. You need both the **API Name** and the **API Token**. On the phone setup page, you can paste the "Encoded for use" line instead. |
+| [WDGWars](https://wdgwars.pl) | Your profile, then **Generate API key**. |
+| [Wardrift](https://wardrift.net) | Your dashboard, then **API Keys**. Create a key for a wardriving device. |
+
+## Add keys from your phone or computer (easiest)
+
+1. Join the Cardputer to Wi-Fi in the CardputerZero settings. Your phone or computer must be on the **same** Wi-Fi.
+2. On the menu, press **K**.
+3. Press **OK** on the first row, **Set up from a phone or PC**.
+4. Scan the QR code with your phone. The link in the code already holds the PIN, so the page fills it in by itself.
+5. Or type the address on the screen into a browser on your computer, then enter the 6-digit PIN shown on the Cardputer.
+6. Paste your keys and press **Save keys**. The Cardputer says "Keys saved from the setup page".
+
+![The phone setup screen: a QR code, the address and the PIN](https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/phone-setup.png)
+
+Good to know:
+
+- The page only exists while that screen is open. It closes when you leave the screen.
+- A new PIN is made each time. After 5 wrong PINs the page locks. Close the screen and open it again for a new PIN.
+- The page never shows a saved key in full, only its last four characters. Leave a box empty to keep the key that is already saved.
+- The page uses plain HTTP on your local network, protected by the PIN. Only open it on a network you trust.
+- If the screen says **Not on a network**, join Wi-Fi in the CardputerZero settings first. The screen updates by itself.
+
+The page also lets you:
+
+- download your WiGLE logs and their summaries (tap a log),
+- paste a list of networks to leave out of your logs. This is the same list as **Settings > Ignored networks**.
+
+## Add keys on the Cardputer
+
+1. On the menu, press **K**.
+2. Move to a key: **WiGLE API name**, **WiGLE API token**, **WDGWars API key** or **Wardrift API key**.
+3. Press **OK** and type the key. In a text box, **Sym** and a key type the symbol printed on that key, and **Tab** opens a list of every symbol.
+4. Press **OK** to save. Quartermaster checks the key right away.
+
+| Key on the Keys screen | What it does |
+| --- | --- |
+| **OK** | Type the key |
+| **T** | Test it with the site. Nothing is uploaded. |
+| **D** | Remove it |
+
+For WiGLE, add both the API name and the API token. Keys are stored in `~/.config/quartermaster/accounts.json`, a file only your user can read.
+
+![The Keys screen: phone setup, then the WiGLE, WDGWars and Wardrift keys](https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/keys.png)
+
+## When logs are sent
+
+**Settings > Send logs** decides when logs go out:
+
+- **Automatic** (the default): finished logs are sent whenever the Cardputer is online. A wardrive's log is sent once you stop the wardrive. On a very long drive, a finished 8 MB part may be sent while you still drive.
+- **Only when asked**: press **U** on the **Logs** screen, or **OK** on the **Uploads** screen.
+
+If a site cannot be reached, Quartermaster tries again later, waiting longer each time: 1, 2, 5, 10 and 15 minutes.
+
+## The Uploads screen
+
+Press **U** on the menu. The top line says how things stand, for example "Every log has been sent", "2 uploads waiting" or "Add a key to start uploading". Each site shows:
+
+- **NO KEY**, **KEY SAVED** or **KEY REFUSED**,
+- how many files were sent, are waiting, or were refused,
+- the last thing that happened.
+
+| Key | What it does |
+| --- | --- |
+| **OK** | Upload now |
+| **T** | Test your keys |
+| **K** | Go to **Keys** |
+
+![The Uploads screen for WiGLE, WDGWars and Wardrift](https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/uploads.png)
+
+To see what each site did with one file, open the log on the **Logs** screen. Press **U** there to send it again.
+
+### Common upload messages
+
+| Message | Meaning |
+| --- | --- |
+| No internet connection | The Cardputer is offline. It tries again later. |
+| The clock is not set yet. Will try again | The Cardputer's clock is not set yet. It tries again later. |
+| WiGLE did not accept the name and token | Check your WiGLE API name and token. |
+| WiGLE already had it / Wardrift already had it | Nothing to do. It counts as sent. |
+| Too large for Wardrift (10 MB limit) | Wardrift does not take files this large. |
+| Nothing to send. No node gave its own position | A mesh file with nothing WDGWars can take. |
+| Wardrift takes mesh nodes only from a node key | Wardrift refused mesh nodes with this kind of key. |
+| Wardrift is busy with another upload. Will try again | It retries by itself. |
+
+## Copy and back up your files
+
+**Copy a log to your phone or computer:**
+
+- Open the phone setup page (see above) and tap a log to download it. The page lists your 60 newest WiGLE logs, with their summaries.
+- Or use SFTP (file transfer over SSH) from a computer, and copy the `~/quartermaster/logs` folder.
+
+**Back up everything:** copy these folders to a computer.
+
+| Folder | What is in it |
+| --- | --- |
+| `~/quartermaster/logs` | Your saved drives |
+| `~/quartermaster/recon` | Your Recon and Drive Alert logs |
+| `~/quartermaster/aircraft` | Your aircraft captures |
+| `~/.config/quartermaster` | Your settings (`config.json`) and upload keys (`accounts.json`) |
+
+Do this before you write a new system image to the card, because that erases it. See [[CardputerZero installation|CardputerZero-installation]].
+
+`accounts.json` holds your private upload keys. Keep it to yourself, and never attach it to a problem report.
+
+## On a DIY Pi
+
+### Where the files are on a Pi
+
+**On a ready SD card image,** Quartermaster runs under its own account, `_quartermaster`, not under your login. So its files are here:
+
+| What | Where on a ready image |
+| --- | --- |
+| Logs, Recon and Drive Alert files, aircraft captures, `uploads.json` and `errors.log` | `/var/lib/quartermaster/quartermaster` |
+| Your settings and upload keys | `/var/lib/quartermaster/.config/quartermaster` |
+
+Your login has a link called `quartermaster` in its home folder. So `~/quartermaster/logs`, `~/quartermaster/recon` and `~/quartermaster/aircraft` are the folders above, and your login can read the files in them. The settings, the keys and `errors.log` can only be read with `sudo`, for example `sudo cat ~/quartermaster/errors.log`.
+
+**After a manual install,** Quartermaster runs under your own login, and its files are in your home folder, as on the CardputerZero.
+
+A Pi makes no mesh files, because it has no Cap LoRa-1262. The first line of each WiGLE log names the Pi, such as "Raspberry Pi Zero 2 W Rev 1.0", with the size of the HAT's screen.
+
+### Wi-Fi on a Pi
+
+The Pi uses the Wi-Fi network you entered in Raspberry Pi Imager. To join another network, such as your phone's hotspot, log in to the Pi and run `sudo nmtui`. A Zero W, Zero 2 W or 3B can only join a 2.4 GHz network. See [[DIY Raspberry Pi|DIY-Raspberry-Pi]] for how to log in.
+
+### Add keys from your phone on a Pi
+
+1. On the menu, choose **Keys** and press **OK**.
+2. Press **OK** on **Phone / PC setup**. The screen shows a QR code with the PIN under it.
+3. Scan the code with your phone, which must be on the same network as the Pi. The page opens straight away.
+4. On a computer, press **K3** and choose **Address and PIN**. Type the address into a browser, then the PIN.
+5. Paste your keys and press **Save keys**. The screen says **Keys saved**.
+6. Press **K2** to close the screen. The page closes with it. While the address and PIN show, the first **K2** goes back to the QR code, so press **K2** twice.
+
+While the Pi is not on a network, the screen says "Connect the Pi and phone to the same network." After 5 wrong PINs it says "Locked. Reopen setup."
+
+| Waveshare 1.44inch LCD HAT | Waveshare 1.3inch LCD HAT |
+| --- | --- |
+| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/diy/128/keys.png" width="256" alt="Keys on the 1.44inch HAT: Phone / PC setup, then the WiGLE, WDGWars and Wardrift keys"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/diy/240/keys.png" width="240" alt="Keys on the 1.3inch HAT: Phone / PC setup, then the WiGLE, WDGWars and Wardrift keys"> |
+| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/diy/128/phone-setup.png" width="256" alt="The phone setup screen on the 1.44inch HAT: a QR code with the PIN under it"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/diy/240/phone-setup.png" width="240" alt="The phone setup screen on the 1.3inch HAT: a QR code with the PIN under it"> |
+
+### Type keys on a Pi
+
+1. In **Keys**, move to a key and press **OK**.
+2. Press **K3** for the keyboard on the screen, or type on a USB keyboard. What you type shows as dots.
+3. Press **✓** on the keyboard to save.
+
+On a key, **K3** offers **Test** and **Remove**. The list does not show which keys are saved. The line under **Keys** on the menu says how many of the 3 sites have one, such as **1 of 3 set**. To see more, press **K3** and choose **Pan details**.
+
+### Logs and Uploads on a Pi
+
+- **Logs** lists your logs by date, newest first. The line under the list shows the size of the log you are on, with **REC** for the log being written now. **K3** offers **Upload now**.
+- The upload marks are only on the CardputerZero layout. To see them, press **K3** and choose **Pan details**.
+- **OK** opens a log. There, **K3** offers **Upload again** and **Delete**.
+- **Uploads** shows the CardputerZero layout. **OK** uploads now, and **K3** offers **Test keys** and **Keys**.
+- After a wardrive, when **Settings > Send logs** is on **Only when asked**, the summary says "Automatic uploads are off. Open Uploads to send it."
+
+| Waveshare 1.44inch LCD HAT | Waveshare 1.3inch LCD HAT |
+| --- | --- |
+| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/diy/128/logs.png" width="256" alt="The Logs screen on the 1.44inch HAT: saved logs by date, and the size of the one picked"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/diy/240/logs.png" width="240" alt="The Logs screen on the 1.3inch HAT: saved logs by date, and the size of the one picked"> |
+
+### Copy files off a Pi
+
+The easiest way is the phone setup page, as on the CardputerZero. It needs only the PIN on the screen, not the Pi's password.
+
+To copy everything, use `scp` from your computer. Type these on your **computer**, not on the Pi. If your window is logged in to the Pi, type `exit` first.
+
+```sh
+scp -r pi@quartermaster.local:quartermaster/logs .
+scp -r pi@quartermaster.local:quartermaster/recon .
+scp -r pi@quartermaster.local:quartermaster/aircraft .
+```
+
+- Type the Pi's password when asked. The default login is user `pi` with password `pi`.
+- If you set your own user in Raspberry Pi Imager, type it in place of `pi`.
+- If `quartermaster.local` is not found, use the Pi's address from your router, such as `192.168.1.23`.
+- The dot at the end means "the folder this window is in". On Windows that is normally `C:\Users\<your name>`. On a Mac it is normally your home folder.
+
+**Before you flash the card again,** copy all three folders, because flashing erases the card. Your settings and upload keys are erased too, so set them again after flashing. On a card that was flashed with an image older than 1.2.9, your login cannot read `recon` and `aircraft` yet. Log in first and run `sudo chmod -R g+rX ~/quartermaster/recon ~/quartermaster/aircraft` on the Pi. If the Pi says one of them does not exist, there is nothing in it to copy.
+
+## More detail
+
+The project's own pages: [Uploads](https://github.com/valleytechsolutions/Quartermaster/blob/main/docs/guide/uploads.md) · [Files and logs](https://github.com/valleytechsolutions/Quartermaster/blob/main/docs/guide/files.md)
+
+See also [[First drive and controls|First-drive-and-controls]] · [[Settings and alerts|Settings-and-alerts]] · [[Troubleshooting]]

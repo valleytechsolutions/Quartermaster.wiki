@@ -1,0 +1,69 @@
+Quartermaster is made by [Valleytech Solutions](https://github.com/valleytechsolutions). It builds on the work and research of many people and projects. This page lists all of them, as the project's [README](https://github.com/valleytechsolutions/Quartermaster#credits) and its [License and credits](https://github.com/valleytechsolutions/Quartermaster/blob/main/docs/guide/license.md) page do.
+
+Naming a person, project or company here is a thank-you for their work. It does not mean that they endorse Quartermaster.
+
+## The two 6 GHz node modes
+
+Quartermaster can be the 6 GHz node of a Biscuit or of an ESP32 Dual Band Wardriver. Both modes build on the work of the people below. See [[6 GHz node mode|6-GHz-node-mode]] for how to use them.
+
+**[justcallmekoko](https://github.com/justcallmekoko)**
+
+- His [ESP32 Dual Band Wardriver](https://github.com/justcallmekoko/ESP32DualBandWardriver), the C5 Wardriver, runs a wardrive in Core mode. In **JCMK node** mode, Quartermaster becomes its 6 GHz node. See [[JCMK node|JCMK-node]].
+- JCMK node mode works like the Pager node in his [Hak5 Pager payloads](https://github.com/justcallmekoko/wifipineapplepager-payloads). What an external 6 GHz node says to a Dual Band Wardriver core comes from that Pager node.
+- The JCMK logo on the **Node** tile belongs to justcallmekoko.
+- His [ESP32 Marauder](https://github.com/justcallmekoko/ESP32Marauder) helped Drive Alerts and Recon too. See the list below.
+
+**[CodeHedge](https://github.com/CodeHedge)**
+
+- CodeHedge and GSHD made the [Biscuit Pager node for the Hak5 Pager](https://github.com/hak5/wifipineapplepager-payloads/pull/396). In **Biscuit node** mode, Quartermaster works exactly like that Pager node, so a Biscuit, Biscuit Pro or Biscuit Ultra treats it as one. What a Pager node says to a Biscuit comes from their work. See [[Biscuit node|Biscuit-node]].
+- The Biscuit is made by [BiscuitShop](https://biscuitshop.us). The Biscuit Shop logo on the **Node** tile belongs to BiscuitShop.
+
+<img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/home.png" width="320" alt="The Quartermaster menu on a CardputerZero. The last tile, Node, shows the Biscuit Shop and JCMK logos.">
+
+## Recon and Drive Alerts
+
+Recon and Drive Alerts build on this work and research:
+
+- SquachWatch, created by Talking Sasquach, through [SquachWatch-CYD](https://github.com/skizzophrenic/SquachWatch-CYD) by skizzophrenic, GPL-3.0, at commit `4dba83c0494d789bff952f74b8b39046ff06c3c9`: the detection types with their names and order, how trackers split into Samsung, Google and Tile, fleet camera, dashcam, fleet router and smart speaker address prefixes, hotspot names, AirTag owner and HomePod adverts, evil twin, flood and burst checks, My alerts, and the LoRaWAN frame layout, NetID registry and one-alert-per-operator rule.
+- The fleet-router correction follows the false-positive report by stackzac22 and its resolution in SquachWatch-CYD. [Report #167](https://github.com/skizzophrenic/SquachWatch-CYD/issues/167) · [v1.51.1](https://github.com/skizzophrenic/SquachWatch-CYD/releases/tag/v1.51.1)
+- [Dragon Detector](https://github.com/valleytechsolutions/dragon-detector) by Valleytech Custom Solutions, MIT: the classifier Recon is ported from, its alert rules, its tone queue, and the alerts it sends over USB.
+- Flock Noir (Your Pal Kal, MIT): Flock facts.
+- [flock-you](https://github.com/colonelpanichacks/flock-you) by colonelpanichacks, MIT, with research by NitekryDPaul, DeFlockJoplin and wgreenberg. Deep scan's Flock probe tiers and IE signature come from flock-you, with community research by NitekryDPaul and DeFlockJoplin. The name of a camera's own access point, `Flock-` and the end of its address, is documented by flock-you and Unified Blue.
+- Deep scan's deauth, 5 GHz slice and evil-twin logic are ported from SquachWatch-CYD (GPL-3.0).
+- OUI Spy, Unified Blue, Sky Spy and AXEOFF by colonelpanichacks, MIT: body camera research, and the Remote ID element that Parrot drones send.
+- [nyanBOX](https://github.com/jbohack/nyanBOX) by jbohack, MIT: AirTag and Find My adverts.
+- [ESP32 Marauder](https://github.com/justcallmekoko/ESP32Marauder) by justcallmekoko, MIT: Pwnagotchi and DULT details, the maker ID check of its Flock Sniff for the batteries of Flock cameras, and the Remote ID element that Parrot drones send.
+- The device list of [buttplug.io](https://github.com/buttplugio/buttplug), Copyright (c) 2016-2023 Nonpolynomial Labs, LLC, BSD-3-Clause: the Bluetooth names and the Lovense-type service of the 18+ kind.
+- The Biscuit Pager node for the Hak5 Pager by GSHD and CodeHedge: what a Pager node says to a Biscuit. The Biscuit Shop logo on the Node tile belongs to [BiscuitShop](https://biscuitshop.us).
+- The Pager node of justcallmekoko's [ESP32 Dual Band Wardriver](https://github.com/justcallmekoko/ESP32DualBandWardriver), in his [Hak5 Pager payloads](https://github.com/justcallmekoko/wifipineapplepager-payloads): what an external 6 GHz node says to a Dual Band Wardriver core. The JCMK logo on the Node tile belongs to justcallmekoko.
+- The IEEE registration authority (address prefixes), the Bluetooth SIG assigned numbers, the Google Find Hub specification and OpenDroneID (ASTM F3411).
+
+## Thanks
+
+- [justcallmekoko](https://github.com/justcallmekoko)
+- [Code_Hedge](https://github.com/CodeHedge)
+- Ekoms_Savior
+- Jesse Hale
+- ChrisDaCrunk
+- Vileer from [Hacker Gadgets](https://hackergadgets.com)
+- LocoSp
+- Awok ([AWOK Dynamics](https://awokdynamics.com))
+- Talking Sasquach, creator of SquachWatch
+
+## Made by Valleytech Solutions
+
+Quartermaster is made by [Valleytech Solutions](https://github.com/valleytechsolutions). The Valleytech Solutions and BWM logos sail on the ship at start-up and sit on the **About** screen of the CardputerZero. **About** is the last line of **Settings**.
+
+<img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/about.png" width="320" alt="The About screen, with the Valleytech Solutions and BWM logos">
+
+## License
+
+Quartermaster is licensed under the GNU General Public License version 3 (GPL-3.0) from version 1.2.2. See [LICENSE](https://github.com/valleytechsolutions/Quartermaster/blob/main/LICENSE). Releases before 1.2.2 remain under the MIT License.
+
+In plain words: you may use, share and change Quartermaster. If you share a changed version, you must share its source code under the same license.
+
+Copyright (c) 2026 Valleytech Custom Solutions (Your Pal Kal).
+
+The Inter and JetBrains Mono fonts are included under the SIL Open Font License. Their license files are next to the fonts.
+
+The Quartermaster Node firmware images include ESP-IDF and other open source parts. Their licenses are in [quartermaster/assets/node-firmware-notices.txt](https://github.com/valleytechsolutions/Quartermaster/blob/main/quartermaster/assets/node-firmware-notices.txt).

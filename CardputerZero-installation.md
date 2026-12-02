@@ -1,19 +1,58 @@
-If your M5Stack CardputerZero opens to its home screen, install Quartermaster as an app. Writing an operating system image is for a blank card, a new CardputerZero-Lite, or a system you want to restore.
+This page is for the M5Stack CardputerZero. If your CardputerZero opens to its home screen, install Quartermaster as an app. Writing a system image is only for a blank card, a new CardputerZero-Lite, or a system you want to restore.
 
-## Install from the AppStore
+Building a Raspberry Pi handheld instead? The DIY version is installed another way. See [[DIY Raspberry Pi|DIY-Raspberry-Pi]].
 
-1. Connect the CardputerZero to Wi-Fi. Open **AppStore** from the home screen.
-2. Search for **Quartermaster** or enter share code **WARD**. Open its listing and choose **Install**.
-3. Restart the CardputerZero once after installation. This applies access to devices such as an RTL-SDR or the optional Cap LoRa-1262.
-4. Choose **Quartermaster** on the home screen and press **OK**. Connect a GPS and open **Hardware** to check it.
+This wiki is for Quartermaster 1.4.10. [Check your version](#check-your-version-and-updates) after you install.
 
-The AppStore lists available updates. Use the update action shown there. Quartermaster’s own **Settings → Check for updates** reports available versions. [Project installation instructions](https://github.com/valleytechsolutions/Quartermaster#install)
+## Install from the AppStore (easiest)
+
+1. Connect the CardputerZero to Wi-Fi.
+2. Open the **AppStore** app from the home screen.
+3. Search for **Quartermaster**, or enter the share code **WARD**.
+4. Install it.
+5. Restart the CardputerZero once. See [After the first install](#after-the-first-install-restart-once).
+
+**To update later,** open the **AppStore** app again. It lists the apps that have a newer version. Press **7** to update them.
+
+**"Not found" (404) right after a new release.** This has been seen when a new version had just come out. Wait a few minutes and try again. This message comes from the AppStore, not from Quartermaster.
+
+## Install or update with one command
+
+New versions reach GitHub first, and the AppStore after a review. To get the newest version now:
+
+1. Connect the CardputerZero to Wi-Fi.
+2. Open a terminal on the CardputerZero, or connect to it with SSH from another computer.
+3. Paste this command and press **Enter**. Type your password if it asks for it.
+
+```sh
+wget -qO /tmp/quartermaster.deb https://github.com/valleytechsolutions/Quartermaster/releases/latest/download/quartermaster.deb && sudo apt install -y /tmp/quartermaster.deb
+```
+
+The same command also updates Quartermaster.
+
+This command is only for the CardputerZero. It always fetches the CardputerZero package, `quartermaster.deb`, from the GitHub release with the **Latest** badge. Never run it on a Raspberry Pi.
+
+**Use apt, not dpkg.** Quartermaster needs a few other packages, for example `rtl-sdr` for aircraft and `usb-modeswitch` for some Wi-Fi adapters. `sudo apt install` fetches them for you. The older command `sudo dpkg -i` does not, so parts of Quartermaster may not work. If you already used `dpkg -i`, run `sudo apt install -f` to fetch what is missing.
+
+## After the first install: restart once
+
+Restart the CardputerZero once after the first install. You can switch it off and on again, or type `sudo reboot` in a terminal. The install gives your user new permissions, for the RTL-SDR stick, the Cap LoRa-1262, Bluetooth, the speaker and the radio helper. They only apply after a restart. Until then you may see messages such as "No permission yet. Restart the Cardputer once."
+
+If you update from version 1.2.6 or older, restart once more, so the USB reset permission that came with 1.2.7 applies.
+
+Then open **Quartermaster** from the launcher:
+
+1. A short animation of a ship plays. Press any key to skip it.
+2. The menu shows eight tiles: **Wardrive**, **Recon**, **Logs**, **Uploads**, **Hardware**, **Settings**, **Keys** and **Node**. Press the letter on a tile to jump to it.
+3. Plug in your GPS and press **H** to open **Hardware**. The GPS turns green when it has a fix.
+
+Next, [[record your first drive|First-drive-and-controls]].
 
 ## Install on Gh0st OS
 
 [Download Quartermaster for Gh0st OS (.deb)](https://github.com/valleytechsolutions/Quartermaster/releases/latest/download/quartermaster.deb). This is the CardputerZero app. You can install it directly on Gh0st Stable while its Store is showing an older version.
 
-**Install directly on the handheld.** Connect to Wi-Fi, open **Terminal**, and run the commands below. To paste them from a computer, enable SSH under **Settings → System** and connect to the CardputerZero first.
+**Install directly on the handheld.** Connect to Wi-Fi, open **Terminal**, and run the commands below. To paste them from a computer, enable SSH under **Settings > System** and connect to the CardputerZero first.
 
 ```sh
 sudo apt update
@@ -27,31 +66,54 @@ If you downloaded the file on a computer, copy `quartermaster.deb` to your home 
 1. Connect to Wi-Fi and open **Store**. On Gh0st OS v0.2.0 and later, press **R** from the Store home screen to refresh the local catalog. If the screen says **No app list yet**, press **Enter** to fetch it.
 2. Press **S** and search for **WARD** or **Quartermaster**. You can also browse **Radio & Comms**. Press **Enter** to open the listing and **Enter** again to install. The Store may ask for confirmation and your account password. [Gh0st OS Store controls](https://github.com/therezor/CardPuterZeroOS/blob/37c9fca2defcac4698ec24545a32758243a66ed0/docs/store.md#the-app)
 
-**Choose Quartermaster 1.2.5-1 or later.** This CardputerZero package accepts the Wi-Fi firmware installed by Gh0st OS Stable. Stock M5 installations continue to use the standard Realtek, MediaTek and Atheros packages. The Gh0st firmware bundle covers a subset of external adapters. Check **Hardware** if an adapter fails to start. [CardputerZero 1.2.5-1 release](https://github.com/valleytechsolutions/Quartermaster/releases/tag/v1.2.5-1)
+**Choose Quartermaster 1.2.5-1 or later.** From that version, the CardputerZero package accepts the Wi-Fi firmware installed by Gh0st OS Stable. Stock M5 installations continue to use the standard Realtek, MediaTek and Atheros packages. The Gh0st firmware bundle covers a subset of external adapters. Check **Hardware** if an adapter fails to start. [CardputerZero 1.2.5-1 release](https://github.com/valleytechsolutions/Quartermaster/releases/tag/v1.2.5-1)
 
-Gh0st OS rebuilds its Store catalog from M5’s registry. Refreshing the handheld fetches the version Gh0st OS has published. [Store catalog](https://therezor.github.io/CardPuterZeroOS/store/catalog) · [Gh0st OS Stable backport](https://github.com/therezor/CardPuterZeroOS/pull/5)
+Gh0st OS rebuilds its Store catalog from M5's registry. Refreshing the handheld fetches the version Gh0st OS has published, which can be older than 1.4.10. [Store catalog](https://therezor.github.io/CardPuterZeroOS/store/catalog) · [Gh0st OS Stable backport](https://github.com/therezor/CardPuterZeroOS/pull/5)
 
-Gh0st OS v0.1.0 used M5’s AppStore under the **Store** tile. On that version press **5**, enter **WARD**, press **Enter**, then **7** to install. [M5 AppStore controls](https://github.com/CardputerZero/Store/blob/1ceeaed715766d336b1a885f58d03d5e4c33d6fa/README.md#share-code-flow)
+Gh0st OS v0.1.0 used M5's AppStore under the **Store** tile. On that version press **5**, enter **WARD**, press **Enter**, then **7** to install. [M5 AppStore controls](https://github.com/CardputerZero/Store/blob/1ceeaed715766d336b1a885f58d03d5e4c33d6fa/README.md#share-code-flow)
 
-## Install or update from GitHub
+## Check your version and updates
 
-The CardputerZero asset is named `quartermaster.deb`. On the device, or in an SSH session connected to it, run the following commands. Connecting to the internet lets APT resolve any missing dependencies.
+The **About** screen shows your version and says "for the CardputerZero". **About** is the last line of **Settings**. To get there fast, press **S** on the menu and move up once: the list goes round to its last line. In older versions, **About** is a tile on the menu.
+
+The AppStore, the Gh0st OS Store and the one command can give you an older version than 1.4.10. Then some things in this wiki are not on your CardputerZero yet, such as the themes, the **Node** tile, **JCMK node**, **Power guard**, **Stop, don't save** and the aircraft viewer.
+
+**Settings > Check for updates** asks the AppStore and GitHub if there is a newer version. It never downloads anything. You see one of these messages:
+
+| Message | What it means |
+| --- | --- |
+| "X is ready. Open the AppStore and press 7 to update it." | The AppStore has a newer version. |
+| "X is on GitHub. It reaches the AppStore after review." | Only GitHub has it so far. Use the one command above, or wait. |
+| "You have the latest version (X)." | Nothing to do. |
+| "Could not check. Is Wi-Fi connected?" | The CardputerZero is not online. |
+| "Could not check. Try again later." | A site did not answer properly. |
+
+Press **OK** on that screen to check again.
+
+## Remove Quartermaster
+
+Open a terminal or an SSH session and run:
 
 ```sh
-sudo apt update
-wget -O /tmp/quartermaster.deb https://github.com/valleytechsolutions/Quartermaster/releases/latest/download/quartermaster.deb && sudo apt install /tmp/quartermaster.deb
+sudo apt remove quartermaster
 ```
 
-Restart once after the first installation and launch Quartermaster from the home screen. To remove the app, use `sudo apt remove quartermaster`. Your drive files belong to your login user. [[Find and back up your files|Logs-and-uploads]]. [GitHub Releases](https://github.com/valleytechsolutions/Quartermaster/releases)
+Your logs and settings stay where they are. [[Find and back up your files|Logs-and-uploads]]
 
 ## Write or restore the system image
 
-1. If the current card still works, copy any logs and settings you want to keep. Writing the OS erases the selected card. A spare microSD also lets you keep the original installation.
-2. On your computer, install **M5 Imager** and insert the microSD in a card reader. M5Stack recommends a card reader for this job. [M5 Imager releases](https://github.com/CardputerZero/m5stack-imager/releases)
-3. In M5 Imager choose **CardputerZero** as the device, select the CardputerZero image, and select your microSD as the target. Check its capacity before writing.
-4. Set your username, password, and Wi-Fi details. Enable SSH if you want remote access. Start the write and wait for the imager to finish before ejecting the card.
-5. Insert the card with the CardputerZero powered off, slide its power switch on, and give the first boot time to complete. Finish the setup wizard if it appears, then install Quartermaster using either method above.
+1. If the current card still works, copy any logs and settings you want to keep. Writing the system image erases the selected card. A spare microSD card also lets you keep the original installation.
+2. On your computer, install **M5 Imager** and insert the microSD card in a card reader. M5Stack recommends a card reader for this job. [M5 Imager releases](https://github.com/CardputerZero/m5stack-imager/releases)
+3. In M5 Imager, choose **CardputerZero** as the device, select the CardputerZero image, and select your microSD card as the target. Check its capacity before writing.
+4. Set your username, password and Wi-Fi details. Enable SSH if you want remote access. Start the write and wait for the imager to finish before you eject the card.
+5. Insert the card with the CardputerZero powered off, slide its power switch on, and give the first boot time to complete. Finish the setup wizard if it appears.
+6. Install Quartermaster from the AppStore or with the one command above.
 
-M5Stack’s illustrated guide also covers writing through the device’s USB port when a card reader is unavailable. [Official image flashing guide](https://docs.m5stack.com/en/compute/cardputerzero/image) · [Official first-boot guide](https://docs.m5stack.com/en/compute/cardputerzero/usage)
+M5Stack's illustrated guide also covers writing through the device's USB port when a card reader is unavailable. [Official image flashing guide](https://docs.m5stack.com/en/compute/cardputerzero/image) · [Official first-boot guide](https://docs.m5stack.com/en/compute/cardputerzero/usage)
 
-The browser-based Quartermaster Node flasher writes firmware to an optional ESP32-C5 radio board. [[ESP32-C5 installation|Radios-and-nodes#add-an-esp32-c5-node]].
+## What next
+
+- [[First drive and controls|First-drive-and-controls]]: check the GPS and record a short drive.
+- [[Radios and nodes|Radios-and-nodes]]: add USB Wi-Fi adapters, ESP32 nodes, an RTL-SDR stick for aircraft, or the Cap LoRa-1262 for LoRa mesh.
+- [[6 GHz node mode|6-GHz-node-mode]]: with a 6 GHz USB adapter, make your CardputerZero the 6 GHz node of a Biscuit or a Dual Band Wardriver.
+- The [Quartermaster Node web flasher](https://valleytechsolutions.github.io/Quartermaster/flasher/) puts the node firmware on an ESP32-C5, C3, C6 or S3 board from Chrome or Edge on a computer, or Chrome on Android. You can also flash a board from the CardputerZero with **Node > Flash a node**.

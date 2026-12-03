@@ -1,4 +1,4 @@
-This page lists every setting in Quartermaster 1.4.17 and explains themes, alert tones, Drive Alerts, Recon, the 18+ kind, Flock camera detection, Deep scan and Power guard. It is written for the CardputerZero first. The last part, **On a DIY Pi**, says what is different on a Raspberry Pi with a Waveshare HAT.
+This page lists every setting in Quartermaster 1.4.18 and explains themes, alert tones, Drive Alerts, Recon, the 18+ kind, Flock camera detection, Deep scan and Power guard. It is written for the CardputerZero first. The last part, **On a DIY Pi**, says what is different on a Raspberry Pi with a Waveshare HAT.
 
 The defaults work well. You only need to change a setting when you want something different.
 

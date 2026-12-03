@@ -43,7 +43,7 @@ In the Node menu, the line beside each mode says what it is doing: **Off**, or a
 | | Biscuit node | JCMK node |
 | --- | --- | --- |
 | **The other device** | A Biscuit, Biscuit Pro or Biscuit Ultra from [BiscuitShop](https://biscuitshop.us) | justcallmekoko's [ESP32 Dual Band Wardriver](https://github.com/justcallmekoko/ESP32DualBandWardriver), also called the C5 Wardriver |
-| **What you need on Quartermaster** | A 6 GHz USB adapter with an MT7921AU or MT7925U chip. This wiki follows Quartermaster 1.4.17. Versions from 1.2.12 have the mode too, in another place (see [Older versions](#older-versions)). | A 6 GHz USB adapter with an MT7921AU or MT7925U chip, and Quartermaster 1.4.10 or newer |
+| **What you need on Quartermaster** | A 6 GHz USB adapter with an MT7921AU or MT7925U chip. This wiki follows Quartermaster 1.4.18. Versions from 1.2.12 have the mode too, in another place (see [Older versions](#older-versions)). | A 6 GHz USB adapter with an MT7921AU or MT7925U chip, and Quartermaster 1.4.10 or newer |
 | **Firmware on the other device** | v1.7.0 or newer, the release that added Pager nodes | v2.4.1 or newer, so that the core confirms each network it gets. justcallmekoko's Pager node needs it too. |
 | **How to set up the other device** | **Extended** node mode. Secure node mode does not take Pager nodes. | **Core** mode, with **ESP-NOW encryption off** |
 | **Works like** | The Biscuit Pager node for the Hak5 Pager by GSHD and [CodeHedge](https://github.com/CodeHedge) | justcallmekoko's own Pager node, the C5 Wardriver node payload in his [Hak5 Pager payloads](https://github.com/justcallmekoko/wifipineapplepager-payloads) |
@@ -123,7 +123,7 @@ More about adapters: [[Radios and nodes|Radios-and-nodes]] and the [Wi-Fi adapte
 
 ## Older versions
 
-The CardputerZero AppStore can give you an older version than 1.4.17. The **About** screen shows which version you have. In older versions:
+The CardputerZero AppStore can give you an older version than 1.4.18. The **About** screen shows which version you have. In older versions:
 
 - Biscuit node mode first came in version 1.2.12, under **Settings > Biscuit node**.
 - From 1.4.0, the last tile of the menu is **Biscuit Node**, with the key **B**, and the name on the Biscuit is also a setting, **Settings > Name on the Biscuit**.
@@ -133,7 +133,7 @@ The CardputerZero AppStore can give you an older version than 1.4.17. The **Abou
 - Before 1.4.17, node mode says "The 6 GHz adapter is in use for a network." for every 6 GHz adapter it cannot use. Check that the adapter is not connected to a network and has an MT7921AU or MT7925U chip.
 - Before 1.4.17, pulling out the adapter while node mode runs can show "OSError: [Errno 100] Network is down". Plug the adapter back in and start node mode again.
 
-To update, see [[CardputerZero installation|CardputerZero-installation]], or get the newest package from the [CardputerZero release](https://github.com/valleytechsolutions/Quartermaster/releases/latest) (AppStore share code **WARD**). For a DIY Pi, use the [Raspberry Pi release pi-v1.4.17](https://github.com/valleytechsolutions/Quartermaster/releases/tag/pi-v1.4.17) and see [[DIY Raspberry Pi|DIY-Raspberry-Pi]].
+To update, see [[CardputerZero installation|CardputerZero-installation]], or get the newest package from the [CardputerZero release](https://github.com/valleytechsolutions/Quartermaster/releases/latest) (AppStore share code **WARD**). For a DIY Pi, use the [Raspberry Pi release pi-v1.4.18](https://github.com/valleytechsolutions/Quartermaster/releases/tag/pi-v1.4.18) and see [[DIY Raspberry Pi|DIY-Raspberry-Pi]].
 
 ## The detailed guides
 

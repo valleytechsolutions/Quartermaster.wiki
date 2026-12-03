@@ -2,7 +2,7 @@ JCMK node mode makes Quartermaster a **6 GHz node** for [justcallmekoko](https:/
 
 Quartermaster joins the core as an **external 6 GHz node**, as justcallmekoko's own Pager node does (the C5 Wardriver node payload for the Hak5 Pager, in his [Hak5 Pager payloads](https://github.com/justcallmekoko/wifipineapplepager-payloads)). The core lists it on its **Nodes** screen as **6G EXT**.
 
-This page is for Quartermaster 1.4.10, on the CardputerZero and on a DIY Raspberry Pi. JCMK node mode is new in 1.4.10. For an overview of both node modes, see [[6 GHz node mode|6-GHz-node-mode]].
+This page is for Quartermaster 1.4.17, on the CardputerZero and on a DIY Raspberry Pi. JCMK node mode is new in 1.4.10. For an overview of both node modes, see [[6 GHz node mode|6-GHz-node-mode]].
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/jcmk.png" width="320" alt="The JCMK Node screen before the node is started: what to do, with the JCMK logo">
@@ -31,7 +31,7 @@ The two work the other way round:
 - An ESP32 Dual Band Wardriver in **Core** mode, with **ESP-NOW encryption off**. Its 6 GHz nodes only work with encryption off, as with the Pager node.
 - Dual Band Wardriver firmware **v2.4.1 or newer**, which justcallmekoko's Pager node needs too. It confirms each network it gets.
 - Deep scan's radio helper. It comes with Quartermaster. Node mode uses it even when Deep scan is off. On the CardputerZero, restart once after the first install of Quartermaster so that Quartermaster may use it.
-- Quartermaster 1.4.10, no wardrive and no Recon running, and Biscuit node mode off.
+- Quartermaster 1.4.10 or newer, no wardrive and no Recon running, and Biscuit node mode off.
 
 Quartermaster's own GPS is not used. The core logs with its own GPS.
 
@@ -141,7 +141,11 @@ When node mode cannot start, or stops by itself, the Node menu says **Stopped**.
 | --- | --- |
 | Plug in a 6 GHz USB adapter, such as an ALFA AWUS036AXM. | No USB adapter is plugged in. Plug in a 6 GHz adapter. |
 | No 6 GHz channels on the USB adapter. It needs a Wi-Fi 6E chip (MT7921AU or MT7925U) and a country that allows 6 GHz. | The adapter has no Wi-Fi 6E chip, or the Wi-Fi country allows no 6 GHz. On a DIY Pi, set the Pi's own Wi-Fi country (see below). |
-| The 6 GHz adapter is in use for a network. Disconnect it first. | Disconnect the adapter from the network first. If it is not connected to anything, check that it has an MT7921AU or MT7925U chip. |
+| Node mode needs a 6 GHz adapter with an MT7921AU or MT7925U chip. | The adapter has 6 GHz, but node mode works only with these two chips, such as the ALFA AWUS036AXM. |
+| The 6 GHz adapter has no monitor mode. | The adapter's driver has no monitor mode (the way of listening that node mode uses), so it cannot hear or send node messages. |
+| Node mode talks on 2.4 GHz channel 6, and the 6 GHz adapter does not have it. | The Wi-Fi country leaves out channel 6. |
+| The 6 GHz adapter is in use for a network. Disconnect it first. | Disconnect the adapter from the network first. Before 1.4.17, node mode said this for every 6 GHz adapter it could not use. On an older version, also check that the adapter has an MT7921AU or MT7925U chip. |
+| The 6 GHz adapter went away. Plug it back in and press OK to start again. | The adapter was pulled out or lost power while node mode ran. Node mode stopped at once. Plug the adapter back in and press **OK**. |
 | The radio helper is still the last version. Try again in a minute. | You updated Quartermaster a moment ago. The helper of the older version is still running, and it closes by itself. Wait a minute and press **OK** again. |
 | Radio helper not installed. Update Quartermaster in the AppStore. | The helper is missing. Install or update Quartermaster. On a Pi this message is "Radio helper not found. Reinstall the Pi package from GitHub." (see below). |
 | Restart the Cardputer once so the new permission applies. | Restart the CardputerZero once. On a Pi it says "Restart the Pi once so the new permission applies.": restart the Pi. |
@@ -224,7 +228,7 @@ The chip matters, not the brand. Different versions sold under the same name can
 | The Node menu says **Stopped** | Open **Node > JCMK node** and read the red message. See [When node mode cannot run](#when-node-mode-cannot-run). |
 | "No 6 GHz channels on the USB adapter" on a Pi | Set the Pi's own Wi-Fi country. See [On a DIY Raspberry Pi](#on-a-diy-raspberry-pi). |
 | A wardrive or Recon will not start | Node mode is on. Open **Node > JCMK node** and press **OK** to stop it (**S** while it lists cores). |
-| There is no **Node** tile, or no **JCMK node** in it | You have a version older than 1.4.10. Check **Settings > About**, and update to 1.4.10. |
+| There is no **Node** tile, or no **JCMK node** in it | You have a version older than 1.4.10. Check **Settings > About**, and update to 1.4.17. |
 
 If you report a problem, attach `~/quartermaster/errors.log` and say which Dual Band Wardriver firmware and which adapter you use. [Quartermaster issues](https://github.com/valleytechsolutions/Quartermaster/issues)
 

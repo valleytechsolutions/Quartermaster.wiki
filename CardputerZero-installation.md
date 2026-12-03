@@ -2,7 +2,7 @@ This page is for the M5Stack CardputerZero. If your CardputerZero opens to its h
 
 Building a Raspberry Pi handheld instead? The DIY version is installed another way. See [[DIY Raspberry Pi|DIY-Raspberry-Pi]].
 
-This wiki is for Quartermaster 1.4.10. [Check your version](#check-your-version-and-updates) after you install.
+This wiki is for Quartermaster 1.4.17. [Check your version](#check-your-version-and-updates) after you install.
 
 ## Install from the AppStore (easiest)
 
@@ -42,9 +42,11 @@ If you update from version 1.2.6 or older, restart once more, so the USB reset p
 
 Then open **Quartermaster** from the launcher:
 
-1. A short animation of a ship plays. Press any key to skip it.
-2. The menu shows eight tiles: **Wardrive**, **Recon**, **Logs**, **Uploads**, **Hardware**, **Settings**, **Keys** and **Node**. Press the letter on a tile to jump to it.
+1. A short animation of a ship plays while Quartermaster loads. Press any key while the ship sails to skip it.
+2. The menu shows eight tiles: **Wardrive**, **Recon**, **Logs**, **Uploads**, **Hardware**, **Settings**, **Stats** and **Node**. Press the letter on a tile to jump to it.
 3. Plug in your GPS and press **H** to open **Hardware**. The GPS turns green when it has a fix.
+
+Your upload keys are in **Keys**, the line above **About** at the end of **Settings**. To get there, press **S** on the menu and move up twice. Before 1.4.17, Keys was a tile on the menu, with the key **K**. Its place on the menu now belongs to **Stats**, with the key **T**. See [[Stats]].
 
 Next, [[record your first drive|First-drive-and-controls]].
 
@@ -68,27 +70,34 @@ If you downloaded the file on a computer, copy `quartermaster.deb` to your home 
 
 **Choose Quartermaster 1.2.5-1 or later.** From that version, the CardputerZero package accepts the Wi-Fi firmware installed by Gh0st OS Stable. Stock M5 installations continue to use the standard Realtek, MediaTek and Atheros packages. The Gh0st firmware bundle covers a subset of external adapters. Check **Hardware** if an adapter fails to start. [CardputerZero 1.2.5-1 release](https://github.com/valleytechsolutions/Quartermaster/releases/tag/v1.2.5-1)
 
-Gh0st OS rebuilds its Store catalog from M5's registry. Refreshing the handheld fetches the version Gh0st OS has published, which can be older than 1.4.10. [Store catalog](https://therezor.github.io/CardPuterZeroOS/store/catalog) · [Gh0st OS Stable backport](https://github.com/therezor/CardPuterZeroOS/pull/5)
+Gh0st OS rebuilds its Store catalog from M5's registry. Refreshing the handheld fetches the version Gh0st OS has published, which can be older than 1.4.17. [Store catalog](https://therezor.github.io/CardPuterZeroOS/store/catalog) · [Gh0st OS Stable backport](https://github.com/therezor/CardPuterZeroOS/pull/5)
 
 Gh0st OS v0.1.0 used M5's AppStore under the **Store** tile. On that version press **5**, enter **WARD**, press **Enter**, then **7** to install. [M5 AppStore controls](https://github.com/CardputerZero/Store/blob/1ceeaed715766d336b1a885f58d03d5e4c33d6fa/README.md#share-code-flow)
+
+**Update on Gh0st OS.** Open **Store** and press **R** on its home screen to refresh the catalog, then press **7** to update. The Store lists a new version only after a refresh. When the Store has a newer version, **Settings > Check for updates** in Quartermaster says so: "X is ready. Open the Store, press R to refresh, then 7 to update."
+
+Gh0st OS freezes an app in the background instead of closing it, so the Store can update Quartermaster while it is still open. Quartermaster notices the newer install, saves your work and starts the new version by itself. It says "Updated from X to Y." During a wardrive, Recon, a flash or node mode it waits until you stop. Before 1.4.17, going back to Quartermaster after a Store update brought the old version back.
 
 ## Check your version and updates
 
 The **About** screen shows your version and says "for the CardputerZero". **About** is the last line of **Settings**. To get there fast, press **S** on the menu and move up once: the list goes round to its last line. In older versions, **About** is a tile on the menu.
 
-The AppStore, the Gh0st OS Store and the one command can give you an older version than 1.4.10. Then some things in this wiki are not on your CardputerZero yet, such as the themes, the **Node** tile, **JCMK node**, **Power guard**, **Stop, don't save** and the aircraft viewer.
+The AppStore, the Gh0st OS Store and the one command can give you an older version than 1.4.17. Then some things in this wiki are not on your CardputerZero yet, such as the **Stats** tile, the themes, the **Node** tile, **JCMK node**, **Power guard**, **Stop, don't save** and the aircraft viewer. In versions before 1.4.17, **Keys** is a tile on the menu, with the key **K**.
 
 **Settings > Check for updates** asks the AppStore and GitHub if there is a newer version. It never downloads anything. You see one of these messages:
 
 | Message | What it means |
 | --- | --- |
 | "X is ready. Open the AppStore and press 7 to update it." | The AppStore has a newer version. |
+| "X is ready. Open the Store, press R to refresh, then 7 to update." | The same on Gh0st OS. Its Store lists a new version only after a refresh. |
 | "X is on GitHub. It reaches the AppStore after review." | Only GitHub has it so far. Use the one command above, or wait. |
 | "You have the latest version (X)." | Nothing to do. |
 | "Could not check. Is Wi-Fi connected?" | The CardputerZero is not online. |
 | "Could not check. Try again later." | A site did not answer properly. |
 
 Press **OK** on that screen to check again.
+
+From 1.4.17, Quartermaster notices when a newer version is installed while it is still open, for example frozen in the background on Gh0st OS. It saves your work and starts the new version by itself. It says "Updated from X to Y." During a wardrive, Recon, a flash or node mode it waits. It says "Quartermaster X is installed. It starts when you stop." and restarts once you stop.
 
 ## Remove Quartermaster
 

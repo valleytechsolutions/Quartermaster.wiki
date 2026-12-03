@@ -1,6 +1,6 @@
 Quartermaster finds your radios by itself and scans on all of them at the same time. This page covers Wi-Fi adapters and bands, the **Node** menu, your own ESP32 nodes (plugged in or wireless), Quartermaster as a 6 GHz node of a Biscuit or a Dual Band Wardriver, aircraft, and LoRa mesh.
 
-It is written for Quartermaster 1.4.10. To see your version, open **Settings** and go to its last line, **About**. An older version may not have the **Node** tile yet. See [Older versions](#older-versions).
+It is written for Quartermaster 1.4.17. To see your version, open **Settings** and go to its last line, **About**. An older version may not have the **Node** tile yet. See [Older versions](#older-versions).
 
 | Radio | What it adds | CardputerZero | DIY Raspberry Pi |
 | --- | --- | --- | --- |
@@ -35,6 +35,7 @@ The short version:
 - **The chip inside the adapter matters, not the brand.** Look up the chip of a model before you buy it. Different versions sold under the same name can use different chips.
 - **Plug adapters in or out at any time,** even during a wardrive. They join or leave within seconds.
 - **Every adapter sweeps every band it supports.** A tri-band adapter covers 2.4, 5 and 6 GHz in one sweep, while the built-in Wi-Fi keeps sweeping 2.4 GHz beside it.
+- **Each adapter sweeps again as soon as it can.** With the default settings, Quartermaster adds no wait of its own between sweeps. See [How fast an adapter scans](#how-fast-an-adapter-scans).
 - **Small "nano" adapters are the safest choice for power.** Big adapters with several antennas may need a powered USB hub.
 
 ### Which chips work
@@ -81,6 +82,31 @@ The Hardware screen names the package when one is missing: "Firmware missing. In
 
 The full list of chips, kernel notes and USB IDs is in the [Wi-Fi adapter guide](https://github.com/valleytechsolutions/Quartermaster/blob/main/docs/guide/wifi-adapters.md).
 
+### How fast an adapter scans
+
+A sweep is one pass of an adapter over every channel it has. How long a sweep takes is up to the adapter and its bands. No setting makes a radio sweep faster. On a CardputerZero, the built-in Wi-Fi sweeps 2.4 GHz in about 0.7 seconds. An MT7921AU adapter sweeps all three bands in about 5 seconds: 0.8 for 2.4 GHz, 1.8 for 5 GHz and 2.6 for 6 GHz.
+
+What Quartermaster does is add no wait of its own between sweeps:
+
+- **The next sweep is asked for right away.** Linux tells Quartermaster the moment an adapter has finished a sweep. Quartermaster reads the results right then and asks for the next sweep. NetworkManager (the program that manages Wi-Fi connections) takes that request only from 1.5 seconds after the last sweep began. Asked any sooner, it can hold the request back for seconds. So after a very short sweep, like the 0.7 seconds of the built-in Wi-Fi on 2.4 GHz, Quartermaster asks 1.6 seconds after the last sweep began.
+- **Long sweeps are read as they go.** A sweep over three bands can take several seconds. Every 2 seconds, Quartermaster reads what the adapter has heard so far. So a network reaches the screen and the alerts within about 2 seconds of being heard.
+- **Nothing heard in between is lost.** Everything an adapter heard since its results were last read goes into the log, up to 25 seconds back. Each network is logged at the place where it was heard.
+- **It falls back by itself.** Where Quartermaster cannot hear from Linux when a sweep ends, it reads the results once a second until no new ones arrive, as older versions always did.
+
+An adapter that is connected to a network sweeps about every 8 seconds, because NetworkManager allows a connected adapter no more. That is the built-in Wi-Fi while it is on your home network. Away from the networks it knows, it is not connected, and it sweeps again as soon as NetworkManager allows. A DIY Pi works the same way. A Pi whose built-in Wi-Fi is connected to your network sweeps with it about every 8 seconds.
+
+**Pause between sweeps** (in **Settings**) adds a rest after each sweep, to save battery. The rest starts when a sweep is over, so the radio rests for the whole time you chose. Before 1.4.17, part of the pause could fall inside a long sweep. **Power guard** spaces out the sweeps of an adapter only while USB power runs short. To hear each channel more often, add adapters or [nodes](#esp32-nodes).
+
+**What 1.4.17 changed.** Before 1.4.17, Quartermaster read the results once a second and went on only when their number had stopped growing. That took a second or two after every sweep. Measured on a CardputerZero with an MT7921AU adapter, in the same place for 90 seconds with the old and with the new way of scanning, the adapter swept 16 times instead of 6, and Quartermaster heard 61 networks instead of 32.
+
+**Measure your own adapters.** To see how fast the adapters of your own device sweep, the repository has a tool, [scan_probe.py](https://github.com/valleytechsolutions/Quartermaster/blob/main/tools/scan_probe.py). Stop the wardrive, then run it on the device, in a copy of the repository:
+
+```sh
+python3 tools/scan_probe.py
+```
+
+With two USB adapters it takes about a quarter of an hour. It prints numbers only, never a network name or an address, and it changes no setting. The report is also saved in `/tmp/qm-scan-probe.txt`. It says how often each adapter sweeps, how many networks the old and the new way of scanning hear, how soon a network is handed on after it was heard, and whether USB power ran short or a radio stopped answering during the run. More in [Getting the most networks](https://github.com/valleytechsolutions/Quartermaster/blob/main/docs/guide/more-networks.md#how-fast-an-adapter-scans).
+
 ## The Node menu
 
 Everything about nodes is in the **Node** menu. It is the last tile of the menu, with the Biscuit Shop and JCMK logos.
@@ -104,15 +130,17 @@ The Node menu has four parts:
 
 The line under the **Node** tile says what is going on: the state of a node mode while one runs, new nodes to add (such as **1 new**), how many nodes you have (such as **3 nodes**), or **ESP32 · 6 GHz** when you have none. In the Node menu, the right side of each entry shows its own state, such as how many nodes you have, **Flashing**, or **Off**.
 
-On a DIY Pi, the Node menu and both node modes have their own layout on both HATs. **My nodes**, a node's screen and **Flash a node** show the CardputerZero layout, and every step uses the joystick and **OK**. To type a node's name, press **K3** for the keyboard on the screen.
+On a DIY Pi, every node screen has its own layout on both HATs: the Node menu, **My nodes** with the state of each node, a node's screen, **Flash a node**, flashing with its progress bar, adding a wireless node, and both node modes. Every step uses the joystick and **OK**, and **K2** goes back. A node's screen says in full what is wrong with the node, such as why the hub would not add it, or that the hub is unplugged. To type a node's name, press **K3** for the keyboard on the screen. **K3** also offers **Pan details**, which shows the wider CardputerZero layout of the same screen.
 
 | Waveshare 1.44inch LCD HAT | Waveshare 1.3inch LCD HAT |
 | --- | --- |
 | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/diy/128/node-menu.png" width="256" alt="The Node menu on the 1.44inch HAT: My nodes, Flash a node, Biscuit node and JCMK node, and how many nodes there are"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/diy/240/node-menu.png" width="240" alt="The Node menu on the 1.3inch HAT: My nodes, Flash a node, Biscuit node and JCMK node, and how many nodes there are"> |
+| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/diy/128/nodes.png" width="256" alt="My nodes on the 1.44inch HAT: a new node and a node of your own, with a line under the list that says OK adds the new node"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/diy/240/nodes.png" width="240" alt="My nodes on the 1.3inch HAT: a new node to add, and a node that scans"> |
+| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/diy/128/flashed.png" width="256" alt="Flashing done on the 1.44inch HAT: the board is back as a node, and OK adds it"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/diy/240/flashed.png" width="240" alt="Flashing done on the 1.3inch HAT: the board is back as a node, and OK adds it"> |
 
 ### Older versions
 
-The CardputerZero AppStore can give you an older version than 1.4.10. In versions before 1.4.10, **Nodes**, **Flash a node** and **Biscuit node** are in **Settings**. From 1.4.0, the last tile of the menu is **Biscuit Node**, with the key **B**. JCMK node mode is new in 1.4.10. To update, see [[CardputerZero installation|CardputerZero-installation]], or get the [newest CardputerZero package](https://github.com/valleytechsolutions/Quartermaster/releases/latest) (AppStore share code **WARD**). For a DIY Pi, see the [Raspberry Pi release pi-v1.4.10](https://github.com/valleytechsolutions/Quartermaster/releases/tag/pi-v1.4.10) and [[DIY Raspberry Pi|DIY-Raspberry-Pi]].
+The CardputerZero AppStore can give you an older version than 1.4.17. In versions before 1.4.10, **Nodes**, **Flash a node** and **Biscuit node** are in **Settings**. From 1.4.0, the last tile of the menu is **Biscuit Node**, with the key **B**. JCMK node mode is new in 1.4.10. Before 1.4.17, a flashed board is added under **Node > My nodes**, not from the flashing screen. On a DIY Pi, **My nodes**, a node's screen, **Flash a node**, the flashing screen and adding a wireless node then show the CardputerZero layout. To update, see [[CardputerZero installation|CardputerZero-installation]], or get the [newest CardputerZero package](https://github.com/valleytechsolutions/Quartermaster/releases/latest) (AppStore share code **WARD**). For a DIY Pi, see the [Raspberry Pi release pi-v1.4.17](https://github.com/valleytechsolutions/Quartermaster/releases/tag/pi-v1.4.17) and [[DIY Raspberry Pi|DIY-Raspberry-Pi]].
 
 ## ESP32 nodes
 
@@ -148,7 +176,7 @@ Good to know:
 
 - **Bluetooth** on a node halves its time for Wi-Fi. Boards without extra memory (PSRAM), such as the Stamp-C5, may scan Wi-Fi only.
 - **Power:** a node takes about 150 mA, and up to 350 mA. Wireless nodes take no power from the CardputerZero or the Pi at all.
-- The node firmware that comes with Quartermaster 1.4.10 is version **1.2.0**.
+- The node firmware that comes with Quartermaster 1.4.17 is version **1.2.1**. **Node > Flash a node** offers the update.
 
 ## Flash a node
 
@@ -161,17 +189,21 @@ Before a board can be a node, it needs the Quartermaster Node firmware. A first 
 3. Open **Node > Flash a node**. The list shows each board with its state, such as **No node firmware** or **Up to date**. Move to the board and press **OK**. Quartermaster finds out which chip it has and writes that chip's firmware.
    - A board without the node firmware asks **Install the node firmware?**. Choose **Install**. This erases the board and takes about a minute.
    - A node you already have asks **How to flash it?**. Choose **Update**, which keeps its settings, or **First install**, which erases it.
+   - A first install on the hub of your wireless nodes, or on a wireless node, asks once more before it starts. It says which wireless nodes must then be added to the hub again.
 4. A progress bar shows how far it is. Do not unplug the board.
-5. When it says **Done**, the board starts again as a node by itself. A new node still has to be added under **Node > My nodes** (see [Add a node](#add-a-node)).
+5. When it is done, the board starts again as a node by itself. As soon as it is back, the screen says "Done. It is back as a node" with its name. Press **OK** to add it. **My nodes** opens with the new node chosen. **Esc** leaves it for later. A node you already added needs nothing more.
 
-If it says **It did not work**, read the message under it (see [Messages while flashing](#messages-while-flashing)). When the screen offers **Try again**, press **OK**.
+If the board has not come back as a node 30 seconds after flashing, the screen says "Done, but it has not come back as a node yet." Unplug it and plug it in again. **OK** opens **My nodes**, where it shows up.
 
-On a DIY Pi, **Flash a node** shows the CardputerZero layout. Use the joystick and **OK**.
+If it says **It did not work**, read the message under it (see [Messages while flashing](#messages-while-flashing)). When the screen offers **Try again**, press **OK**. A node update or first install that does not work restarts the board, so it runs its old firmware again and still shows in **My nodes**.
+
+On a DIY Pi, **Flash a node** and the flashing screen have their own layout. Use the joystick and **OK**. When the board is back as a node, **OK** adds it and **K2** leaves it for later. When a flash did not work, move the joystick up and down to read the whole message, such as every step of download mode on the 1.44inch HAT.
 
 A node whose firmware is older than the one that came with Quartermaster shows **Old firmware**, and **Update firmware** on its own screen in **Node > My nodes**.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/flashing.png" width="320" alt="Flashing a node: a Stamp-C5 updating to firmware 1.2.0, 62 percent done">
+  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/flashing.png" width="320" alt="Flashing a node: a Stamp-C5 updating to firmware 1.2.1, 62 percent done">
+  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/flashed.png" width="320" alt="Flashing done: the Stamp-C5 is back as a node, and OK adds it to My nodes">
 </p>
 
 ### From a computer or an Android phone
@@ -221,12 +253,14 @@ Put it in download mode and try again:
 If you use the ESP32 tools yourself, write the merged image of the board's chip at offset 0. For an ESP32-C5:
 
 ```sh
-esptool.py --chip esp32c5 write_flash 0x0 quartermaster-node-1.2.0-esp32c5.bin
+esptool.py --chip esp32c5 write_flash 0x0 quartermaster-node-1.2.1-esp32c5.bin
 ```
 
 For an ESP32-C3, C6 or S3, use `esp32c3`, `esp32c6` or `esp32s3` and that chip's image. The images are in [docs/flasher](https://github.com/valleytechsolutions/Quartermaster/blob/main/docs/flasher): use the file without `-app` in its name. More in [firmware/README.md](https://github.com/valleytechsolutions/Quartermaster/blob/main/firmware/README.md).
 
 ## Add a node
+
+If you flashed the board with Quartermaster and pressed **OK** when it was done, it is added already. Otherwise:
 
 1. Plug the flashed board into Quartermaster. Quartermaster says "New node found. Node > My nodes to add it."
 2. Open **Node > My nodes**. On the CardputerZero, press **N** on the menu, then **OK** on **My nodes**. On a DIY Pi, choose **Node**, then **My nodes**.
@@ -234,7 +268,7 @@ For an ESP32-C3, C6 or S3, use `esp32c3`, `esp32c6` or `esp32s3` and that chip's
 4. Move to **New node found** and press **OK** ("OK to add").
 5. The node scans in every wardrive and in Recon from then on. The **Hardware** screen has a card for each node, with the channels it scans.
 
-If **My nodes** says **No nodes yet**, the board does not run the node firmware yet. Flash it first with **Node > Flash a node**.
+If **My nodes** says **No nodes yet**, no board that runs the node firmware is plugged in. Press **OK** there to open **Flash a node** and flash it first.
 
 If gpsd is installed, plug a node in by its own USB port, not by a serial (UART) port, because gpsd may take a serial port for a GPS. On a Pi Zero, plug USB nodes into the OTG hub.
 
@@ -294,8 +328,9 @@ A wireless node that cannot reach the hub reaches it through other wireless node
 | What | Needs |
 | --- | --- |
 | Being the hub | Node firmware 1.1.0 or later |
-| Relaying, and 17 wireless nodes on one hub | Node firmware 1.2.0 |
-| Dual Band Wardriver and Piglet nodes on the hub | Node firmware 1.2.0 on the hub |
+| Relaying, and 17 wireless nodes on one hub | Node firmware 1.2.0 or newer |
+| Dual Band Wardriver and Piglet nodes on the hub | Node firmware 1.2.0 or newer on the hub |
+| Networks from Dual Band Wardriver and Piglet nodes logged as protected, not as open, when the node cannot name the protection | Node firmware 1.2.1 on the hub |
 | A hub with node firmware 1.1.x | Takes 8 wireless nodes |
 
 A node with 1.1.x keeps working. Update it with **Node > Flash a node**.
@@ -309,11 +344,11 @@ Quartermaster's hub also takes nodes of other wardrivers, as wireless nodes:
 
 To add one:
 
-1. Make one of your plugged-in nodes the hub, with node firmware 1.2.0 (see above).
+1. Make one of your plugged-in nodes the hub, with node firmware 1.2.0 or newer (see above).
 2. In **Node > My nodes**, choose **Add a wireless node** to open pairing.
 3. The Dual Band Wardriver or Piglet node shows up, named **C5 Wardriver** or **Piglet**. Press **OK** to add it, like any wireless node.
 
-Quartermaster gives each one a range of channels to scan, as a Dual Band Wardriver core does for its own nodes. They keep their own lights and settings, they do not relay, and they count towards the 17 wireless nodes. Like every wireless node, they talk to the hub on 2.4 GHz channel 6.
+Quartermaster gives each one a range of channels to scan, as a Dual Band Wardriver core does for its own nodes. They keep their own lights and settings, they do not relay, and they count toward the 17 wireless nodes. Like every wireless node, they talk to the hub on 2.4 GHz channel 6.
 
 Here Quartermaster runs the wardrive and keeps the log. To make Quartermaster a 6 GHz node of a Dual Band Wardriver instead, the other way round, see [[JCMK node|JCMK-node]].
 
@@ -321,7 +356,7 @@ Here Quartermaster runs the wardrive and keeps the log. To make Quartermaster a 
 
 | Message | What to do |
 | --- | --- |
-| New node found. Node > My nodes to add it. | Press **OK** on it in **Node > My nodes**. |
+| New node found. Node > My nodes to add it. | Press **OK** on it in **Node > My nodes**. Right after flashing, **OK** on the flashing screen adds it. |
 | Ready. It scans in the next wardrive or Recon. | All is fine. |
 | Hub for N wireless nodes. It does not scan. | This node is the hub. |
 | Needs a firmware update / Old firmware | Update it from its screen or with **Flash a node**. |
@@ -468,7 +503,7 @@ Quartermaster alerts once per network operator, such as The Things Network, Heli
 
 - [[6 GHz node mode|6-GHz-node-mode]], [[Biscuit node|Biscuit-node]] and [[JCMK node|JCMK-node]]
 - [[Troubleshooting]] and [[Settings and alerts|Settings-and-alerts]]
-- The project's guide pages: [Wi-Fi adapters](https://github.com/valleytechsolutions/Quartermaster/blob/main/docs/guide/wifi-adapters.md) · [Nodes](https://github.com/valleytechsolutions/Quartermaster/blob/main/docs/guide/nodes.md) · [Power and USB hubs](https://github.com/valleytechsolutions/Quartermaster/blob/main/docs/guide/power.md) · [Aircraft and LoRa mesh](https://github.com/valleytechsolutions/Quartermaster/blob/main/docs/guide/aircraft-and-lora.md) · [Node firmware](https://github.com/valleytechsolutions/Quartermaster/blob/main/firmware/README.md)
+- The project's guide pages: [Wi-Fi adapters](https://github.com/valleytechsolutions/Quartermaster/blob/main/docs/guide/wifi-adapters.md) · [Getting the most networks](https://github.com/valleytechsolutions/Quartermaster/blob/main/docs/guide/more-networks.md) · [Nodes](https://github.com/valleytechsolutions/Quartermaster/blob/main/docs/guide/nodes.md) · [Power and USB hubs](https://github.com/valleytechsolutions/Quartermaster/blob/main/docs/guide/power.md) · [Aircraft and LoRa mesh](https://github.com/valleytechsolutions/Quartermaster/blob/main/docs/guide/aircraft-and-lora.md) · [Node firmware](https://github.com/valleytechsolutions/Quartermaster/blob/main/firmware/README.md)
 
 ## Credits
 

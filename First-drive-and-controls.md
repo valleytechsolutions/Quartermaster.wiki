@@ -1,13 +1,13 @@
-This page walks you through your first wardrive with Quartermaster 1.4.10: the menu, the GPS, starting a drive and stopping it. It is written for the CardputerZero first. Where a DIY Raspberry Pi works differently, look for the parts marked **On a DIY Pi**.
+This page walks you through your first wardrive with Quartermaster 1.4.17: the menu, the GPS, starting a drive and stopping it. It is written for the CardputerZero first. Where a DIY Raspberry Pi works differently, look for the parts marked **On a DIY Pi**.
 
 You need no extra Wi-Fi adapter to start. The built-in Wi-Fi, the built-in Bluetooth and a GPS are a full wardriver. Quartermaster only listens. It never joins a network and never pairs with a Bluetooth device.
 
-> **Which version do you have?** The **About** screen shows it. About is the last line of **Settings**. The AppStore can give you an older version than 1.4.10. Then some things on this page, such as the **Node** tile, the themes and **Stop, don't save**, may not be there yet. See [[CardputerZero installation|CardputerZero-installation]] or [[DIY Raspberry Pi|DIY-Raspberry-Pi]] to update.
+> **Which version do you have?** The **About** screen shows it. About is the last line of **Settings**. The AppStore can give you an older version than 1.4.17. Then some things on this page, such as the **Stats** tile, the **Node** tile, the themes and **Stop, don't save**, may not be there yet. In versions before 1.4.17, **Keys** is a tile on the menu, with the key **K**. See [[CardputerZero installation|CardputerZero-installation]] or [[DIY Raspberry Pi|DIY-Raspberry-Pi]] to update.
 
 ## Open Quartermaster
 
 1. Open **Quartermaster** from the launcher.
-2. A short animation of a ship plays. Press any key to skip it. You can turn it off with **Settings > Boot animation**.
+2. A short animation of a ship plays while Quartermaster loads. Press any key while the ship sails to skip it. You can turn it off with **Settings > Boot animation**.
 3. The menu opens. It has eight tiles. Press the letter on a tile to jump straight to it.
 
 ![The CardputerZero menu: eight tiles from Wardrive to Node](https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/home.png)
@@ -20,16 +20,18 @@ You need no extra Wi-Fi adapter to start. The built-in Wi-Fi, the built-in Bluet
 | **U** | **Uploads** | What has been sent to WiGLE, WDGWars and Wardrift. |
 | **H** | **Hardware** | Everything that is plugged in, and any problem with it. |
 | **S** | **Settings** | Every setting. See [Settings and alerts](/valleytechsolutions/Quartermaster/wiki/Settings-and-alerts). |
-| **K** | **Keys** | Your upload keys. See [Logs and uploads](/valleytechsolutions/Quartermaster/wiki/Logs-and-uploads). |
+| **T** | **Stats** | Your own numbers and ranks on WiGLE, WDGWars and Wardrift. See [Your stats](#your-stats) below and [Stats](/valleytechsolutions/Quartermaster/wiki/Stats). |
 | **N** | **Node** | Your own ESP32 nodes, the node flasher, and the two modes where Quartermaster is the 6 GHz node of a Biscuit or of a Dual Band Wardriver. See [Radios and nodes](/valleytechsolutions/Quartermaster/wiki/Radios-and-nodes) and [6 GHz node mode](/valleytechsolutions/Quartermaster/wiki/6-GHz-node-mode). |
 
-The line under each tile tells you how things stand. For example, **Wardrive** says how many radios will scan, **Hardware** says **GPS fix**, **GPS searching** or **No GPS**, and **Keys** says how many of the 3 sites have a key, such as **2 of 3 set**.
+The line under each tile tells you how things stand. For example, **Wardrive** says how many radios will scan, **Hardware** says **GPS fix**, **GPS searching** or **No GPS**, and **Stats** says how many of the 3 sites are linked, such as **2 of 3 linked**.
 
 **About** is not a tile. It is the last line of **Settings**, with the version, the credits and **T** for tips. To get there fast, press **S** and move up once. The list goes round to its last line. In older versions, About was a tile on the menu.
 
-If you have not added any upload keys yet, a note says "Press K to add your upload keys". You can add them later. See [[Logs and uploads|Logs-and-uploads]].
+**Keys** is not a tile either. It is the line above About in **Settings**, with your upload keys. The line shows how many of the 3 sites have a key, such as **2 of 3 set**. To get there fast, press **S** and move up twice. **K** still opens Keys from the summary of a wardrive and from **Uploads**, but on the menu it does nothing. Before 1.4.17, Keys was a tile on the menu, with the key **K**.
 
-**On a DIY Pi:** the menu is a list of the same eight items: **Wardrive**, **Recon**, **Logs**, **Uploads**, **Hardware**, **Settings**, **Keys** and **Node**. Move through it with the joystick, and press the joystick or **K1** to open an item. The line under the list tells you about the item you are on. Any button skips the boot animation. If you have not added keys yet, the note says "Open Keys to add upload keys". A ready SD card image opens Quartermaster by itself each time the Pi starts.
+If you have not added any upload keys yet, a note says "Add your upload keys under Settings > Keys". You can add them later. See [[Logs and uploads|Logs-and-uploads]].
+
+**On a DIY Pi:** the menu is a list of the same eight items: **Wardrive**, **Recon**, **Logs**, **Uploads**, **Hardware**, **Settings**, **Stats** and **Node**. Move through it with the joystick, and press the joystick or **K1** to open an item. The line under the list tells you about the item you are on. Any button skips the boot animation. If you have not added keys yet, the same note shows as on the CardputerZero: "Add your upload keys under Settings > Keys". **Keys** is the setting before **About**: open **Settings**, move the joystick up twice and press **OK**. A ready SD card image opens Quartermaster by itself each time the Pi starts.
 
 | Waveshare 1.44inch LCD HAT | Waveshare 1.3inch LCD HAT |
 | --- | --- |
@@ -143,6 +145,8 @@ While a wardrive runs:
 - Recon cannot run. If you start Recon during a wardrive, or a wardrive during Recon, Quartermaster asks first and stops the other one.
 - If a Biscuit or JCMK node mode is running, a wardrive cannot start. Quartermaster says, for example, "Biscuit node mode is on. Stop it under Node." See [[6 GHz node mode|6-GHz-node-mode]].
 
+While Recon runs, the settings in the **DEEP SCAN** section are locked the same way. Settings then says "Stop Recon to change this setting."
+
 ## Stop and save a wardrive
 
 1. On the wardrive screen, press **OK**.
@@ -198,6 +202,31 @@ The battery level is at the top of every screen. You get a notice at 20 % and at
 
 **On a DIY Pi:** a Pi has no battery of its own. The battery level shows only when the Pi's power supply reports a battery to Linux. Without one, there are no battery notices and no early saving.
 
+## Your stats
+
+Press **T** on the menu to open **Stats**. It shows your own numbers and ranks on WiGLE, WDGWars and Wardrift. Stats is new in 1.4.17.
+
+Stats has four pages. The first has all three sites, each with its main number and how much it grew this week. After it, each site has a full page of its own. It shows the logo of the site, who you are there, the main number, your ranks, the bar that matters most on that site and six more numbers.
+
+![The first Stats page: WiGLE with 48,211 Wi-Fi networks, WDGWars with 39,174 found and Wardrift with 41,077 networks, each with how much it grew this week](https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/stats.png)
+
+| Key | What it does |
+| --- | --- |
+| **Z** and **C**, or the left and right arrows | The page before and the next page |
+| **F** and **X**, or the up and down arrows | On the first page: choose a site |
+| **OK** | On the first page: open the page of the chosen site. On the page of a site that is not linked yet: add its key, or sign in. |
+| **R** | Ask the sites again |
+| **D** | On the Wardrift page: sign out. After Wardrift ended the sign-in, **D** erases what is left of it. |
+| **Esc** | Back to the menu |
+
+WiGLE and WDGWars answer with the keys you already use for uploads. Wardrift's upload key cannot read stats, so the Wardrift page asks you to sign in once with your Wardrift account. Only the sign-in is kept on the device, never the password. The sites are asked only while Stats is open. Without internet, the pages show the numbers they read last, with how old they are. [[Stats]] explains every number, how to sign in to Wardrift and what is kept on the device.
+
+**On a DIY Pi:** **Stats** is in the menu list, where **Keys** was. Move the joystick left and right through the four pages. On the first page, move up and down to choose a site, and press **OK** to open its page. On the page of a site, move up and down to scroll through its numbers. **K3** offers **Refresh** and, on the Wardrift page, **Sign out**. **K2** goes back to the menu.
+
+| Waveshare 1.44inch LCD HAT | Waveshare 1.3inch LCD HAT |
+| --- | --- |
+| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/diy/128/stats.png" width="256" alt="Stats on the 1.44inch HAT, the first page: WiGLE with 48,211 Wi-Fi, WDGWars with 39,174 found and Wardrift with 41,077 networks"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/diy/240/stats.png" width="240" alt="Stats on the 1.3inch HAT, the first page: the three sites with their main numbers and how much each grew this week"> |
+
 ## Quit Quartermaster
 
 Press **Esc** or **Q** on the menu. Quartermaster asks "Quit Quartermaster?" with **Cancel** picked. Move to **Quit** with **Z** or **C** and press **OK**, or press **Y**.
@@ -212,7 +241,7 @@ Every screen shows its own keys along the bottom. When in doubt, look there.
 | **OK** (Enter) | Open or confirm |
 | **Esc** | Back |
 | **Space** | On the menu: start or stop a wardrive |
-| **W R L U H S K N** | On the menu: jump to Wardrive, Recon, Logs, Uploads, Hardware, Settings, Keys or Node |
+| **W R L U H S T N** | On the menu: jump to Wardrive, Recon, Logs, Uploads, Hardware, Settings, Stats or Node |
 
 In a text box, for example when you type an upload key:
 
@@ -237,7 +266,7 @@ The Waveshare HATs have a joystick and three buttons. The line at the bottom of 
 
 **The K3 list.** **K3** opens a list of the actions of the screen you are on. On the CardputerZero these actions have their own letter keys. Move to an action and press **OK**. **K2** or **K3** closes the list. For example, **K3** on the menu offers **Start wardrive**, or **Stop wardrive** while one runs.
 
-**Pan details.** The screens you use most have their own layout for the small square screen. Other screens, such as the summary, **Uploads** and **Recon**, show the CardputerZero screen at its real size, so only part of it fits. Press **K3**, choose **Pan details**, then move the joystick to look across the screen. Press **K2** when you are done.
+**Pan details.** The screens you use most have their own layout for the small square screen. Other screens, such as **Uploads**, **Recon** and the alert list, show the CardputerZero screen at its real size, so only part of it fits. Press **K3**, choose **Pan details**, then move the joystick to look across the screen. Press **K2** when you are done. On a screen with its own small layout, **Pan details** shows the CardputerZero version of it, which has more details.
 
 **Typing.** In a text box, press **K3** to open a keyboard on the screen. Move to a character and press **OK** to type it. **⌫** erases a character and **✓** saves. **K3** or **K2** closes the keyboard. With the keyboard closed, **OK** saves and **K2** cancels.
 
@@ -247,7 +276,7 @@ The Waveshare HATs have a joystick and three buttons. The line at the bottom of 
 
 1. On the menu, choose **Wardrive** and press **OK**. You can also press **K3** and choose **Start wardrive**.
 2. Until the GPS has a fix, the screen says **Waiting for GPS fix**.
-3. Then the screen shows the timer, **GPS fix** or **No fix**, and three counts: **Wi-Fi**, **Bluetooth** and **Rows**.
+3. Then the screen shows the timer, **GPS fix** or **No fix**, and three counts: **Wi-Fi**, **Bluetooth** and **Rows**. At the bottom are the devices heard last. When something is wrong, a warning shows there instead, such as "GPS fix lost. Logging pauses until it is back."
 4. Move the joystick left or right to show all devices, only Wi-Fi, or only Bluetooth. **Filter** in the **K3** list does the same.
 5. **K2** goes back to the menu while the wardrive keeps running. Choose **Wardrive** again to come back to it.
 
@@ -274,7 +303,7 @@ When the text is long, move the joystick up and down to read all of it.
 | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/diy/128/stop.png" width="256" alt="The stop question on the 1.44inch HAT, with Stop + save picked"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/diy/240/stop.png" width="240" alt="The stop question on the 1.3inch HAT, with Stop + save picked"> |
 | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/diy/128/stop-no-save.png" width="256" alt="The stop question on the 1.44inch HAT, with Stop, don't save picked"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/diy/240/stop-no-save.png" width="240" alt="The stop question on the 1.3inch HAT, with Stop, don't save picked"> |
 
-After **Stop + save**, the summary shows the CardputerZero layout. **K3** offers **Logs**, **Uploads** and **New wardrive**. **OK** or **K2** goes back to the menu.
+After **Stop + save**, a summary shows every number of the wardrive and where its log went. Move the joystick up or down when it does not all fit. **K3** offers **Logs**, **Uploads** and **New wardrive**. **OK** or **K2** goes back to the menu. When no upload keys are saved, the summary says "Add your upload keys under Settings > Keys."
 
 ### Quitting on a Pi
 
@@ -284,7 +313,8 @@ After **Stop + save**, the summary shows the CardputerZero layout. **K3** offers
 
 - [[Settings and alerts|Settings-and-alerts]]: every setting, themes, Drive Alerts and Recon.
 - [[Logs and uploads|Logs-and-uploads]]: your files, and sending them to WiGLE, WDGWars and Wardrift.
+- [[Stats]]: your own numbers and ranks on WiGLE, WDGWars and Wardrift.
 - [[Radios and nodes|Radios-and-nodes]]: more adapters, nodes, aircraft and LoRa.
 - [[Troubleshooting]]: when something does not work.
 
-The project's own pages have every detail: [First start and the GPS](https://github.com/valleytechsolutions/Quartermaster/blob/main/docs/guide/first-start.md) · [The wardrive screen and keys](https://github.com/valleytechsolutions/Quartermaster/blob/main/docs/guide/wardrive.md)
+The project's own pages have every detail: [First start and the GPS](https://github.com/valleytechsolutions/Quartermaster/blob/main/docs/guide/first-start.md) · [The wardrive screen and keys](https://github.com/valleytechsolutions/Quartermaster/blob/main/docs/guide/wardrive.md) · [Stats](https://github.com/valleytechsolutions/Quartermaster/blob/main/docs/guide/stats.md)

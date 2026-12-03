@@ -1,4 +1,4 @@
-**Quartermaster 1.4.10**
+**Quartermaster 1.4.17**
 
 - [[Home]]
 
@@ -13,6 +13,7 @@
 - [[Radios and nodes|Radios-and-nodes]]
 - [[Settings and alerts|Settings-and-alerts]]
 - [[Logs and uploads|Logs-and-uploads]]
+- [[Stats]]
 
 **Be a 6 GHz node**
 

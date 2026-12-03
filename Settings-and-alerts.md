@@ -1,4 +1,4 @@
-This page lists every setting in Quartermaster 1.4.10 and explains themes, alert tones, Drive Alerts, Recon, the 18+ kind, Flock camera detection, Deep scan and Power guard. It is written for the CardputerZero first. The last part, **On a DIY Pi**, says what is different on a Raspberry Pi with a Waveshare HAT.
+This page lists every setting in Quartermaster 1.4.17 and explains themes, alert tones, Drive Alerts, Recon, the 18+ kind, Flock camera detection, Deep scan and Power guard. It is written for the CardputerZero first. The last part, **On a DIY Pi**, says what is different on a Raspberry Pi with a Waveshare HAT.
 
 The defaults work well. You only need to change a setting when you want something different.
 
@@ -8,15 +8,21 @@ The defaults work well. You only need to change a setting when you want somethin
 2. Move with **F** and **X**. The line at the bottom explains the setting you are on.
 3. Press **Z** or **C** to step through the choices.
 4. Press **OK** to open a list of choices when there are more than two, or to switch between two.
-5. Some settings, such as **Ignored networks**, open their own screen.
+5. Some lines open their own screen, such as **Ignored networks**, **Keys** and **About**. On those, the bottom of the screen says **OK** Open.
 
 Settings are saved at once. The section names show in capitals, such as **SCANNING**.
 
-The settings in **SCANNING**, **DEEP SCAN**, **LOGGING** and **GPS** cannot be changed while a wardrive runs, except **Ignored networks**. The help line then says "Stop the wardrive to change this setting." Stop the wardrive first. All other settings change at once, even during a wardrive.
+The settings in **SCANNING**, **DEEP SCAN**, **LOGGING** and **GPS** cannot be changed while a wardrive runs, except **Ignored networks**. The help line then says "Stop the wardrive to change this setting." Stop the wardrive first. In the same way, the **DEEP SCAN** settings cannot be changed while Recon runs. The help line then says "Stop Recon to change this setting." All other settings change at once, even during a wardrive or Recon.
 
 ![Settings, on the SCANNING section](https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/settings.png)
 
 In the tables below, the default is in **bold**.
+
+## Keys are in Settings now
+
+Since 1.4.17, **Keys** is a line in Settings, the line above **About**. Before 1.4.17, Keys was a tile on the menu, with the key **K**. Its place on the menu now belongs to [[Stats]].
+
+To reach **Keys** fast, press **S** on the menu and move up twice with **F**. The list goes round to its end, so the second step lands on **Keys**. **K** still opens Keys from the summary of a wardrive and from the **Uploads** screen. See [KEYS AND ABOUT](#keys-and-about).
 
 ## Nodes are in the Node menu now
 
@@ -39,18 +45,20 @@ See [[Radios and nodes|Radios-and-nodes]], [[6 GHz node mode|6-GHz-node-mode]], 
 | --- | --- | --- |
 | **Wi-Fi adapters** | **All**, USB only, Built-in only | Which Wi-Fi radios scan. All uses every adapter at once. |
 | **Wi-Fi bands kept** | **All**, 2.4 GHz, 5 GHz, 6 GHz, 5 + 6 GHz | Networks on other bands are left out of the log. It never finds more. |
-| **Pause between sweeps** | **None**, 1 s, 3 s, 10 s | A rest between scans. None finds the most. A pause saves battery. |
+| **Pause between sweeps** | **None**, 1 s, 3 s, 10 s | A rest after each sweep. None finds the most. A pause saves battery. |
 | **Power guard** | **On**, Off | Starts USB radios one by one, and eases extra adapters when USB power runs short, so the GPS keeps going. See [Power guard](#power-guard). |
 | **USB hub power** | **Auto**, Hub has power | Pick Hub has power if your USB hub has its own power supply plugged in, even if the hub says it does not. |
 | **Weakest signal kept** | **Everything**, -90 dBm, -85 dBm, -80 dBm, -70 dBm | Ignores sightings weaker than this. (dBm is signal strength: -50 is strong, -90 is weak.) |
 | **Bluetooth scan** | **On**, Off | Logs Bluetooth LE and classic devices. |
 | **Random BLE addresses** | **Log**, Skip | Phones change their Bluetooth address often. Skip keeps logs smaller. |
 | **Bluetooth check** | 0.5 s, **1 s**, 2 s, 5 s | How often Bluetooth results are read. |
-| **Aircraft (ADS-B)** | **Auto**, On, Off | Logs aircraft with an RTL-SDR stick. Auto listens when one is plugged in. |
+| **Aircraft (ADS-B)** | **Auto**, On, Off | Logs aircraft with an RTL-SDR stick. Auto listens when one is plugged in. The aircraft viewer on the Hardware screen works with any choice when no wardrive runs. |
 | **LoRa mesh** | **Auto**, On, Off | Logs Meshtastic and MeshCore nodes with a Cap LoRa-1262. Auto listens when one is found. |
 | **Country** | **United States**, 43 other countries, or Anywhere else | Where you are. Nodes use the Wi-Fi channels allowed there, and the cap uses the LoRa band allowed there. It never changes the country of the Cardputer's own Wi-Fi adapters. |
 
-For the most networks, leave **Wi-Fi bands kept** on **All**, **Weakest signal kept** on **Everything** and **Pause between sweeps** on **None**. These are the defaults.
+For the most networks, leave **Wi-Fi bands kept** on **All**, **Weakest signal kept** on **Everything**, **Pause between sweeps** on **None** and **Hidden networks** on **Log**. These are the defaults.
+
+With **Pause between sweeps** on **None**, Quartermaster adds no wait of its own, and each adapter sweeps again as soon as it can. A pause starts when a sweep is over, so the radio rests for the whole time you chose. No setting makes a radio sweep faster. See [How fast an adapter scans](/valleytechsolutions/Quartermaster/wiki/Radios-and-nodes#how-fast-an-adapter-scans).
 
 ## DEEP SCAN
 
@@ -98,7 +106,7 @@ A stricter **GPS accuracy needed** can delay the start of logging. When the fix 
 | --- | --- | --- |
 | **Send logs** | **Automatic**, Only when asked | Automatic sends finished logs whenever the Cardputer is online. With Only when asked, you send them from **Logs** or **Uploads**. |
 
-Your upload keys are not in Settings. They are under **Keys** on the menu. See [[Logs and uploads|Logs-and-uploads]].
+Your upload keys are in **Keys**, near the end of Settings. See [KEYS AND ABOUT](#keys-and-about) and [[Logs and uploads|Logs-and-uploads]].
 
 ## DRIVE ALERTS
 
@@ -137,16 +145,23 @@ See [How Drive Alerts work](#how-drive-alerts-work) below for how alerts work.
 | **Start wardrive on launch** | **No**, Yes | Skip the menu and start scanning when Quartermaster opens. |
 | **Boot animation** | **On**, Off | Show the ship at launch. |
 
-## ABOUT
+## KEYS AND ABOUT
 
 | Setting | What it does |
 | --- | --- |
-| **Check for updates** | Asks the AppStore and GitHub for a newer version. Nothing is downloaded. |
-| **About** | The last line of Settings. It shows the version, who made Quartermaster, its license and the thanks. **T** on that screen opens the tips. In older versions, About was a tile on the menu. |
+| **Check for updates** | Asks the AppStore and GitHub for a newer version. Nothing is downloaded. On Gh0st OS, it says to press **R** in the Store to refresh first, because that Store lists a new version only after a refresh. |
+| **Keys** | Your WiGLE, WDGWars and Wardrift keys, and the setup page for a phone or PC. The line shows how many of the 3 sites have a key, such as **2 of 3 set**. The keys send your logs. The WiGLE and WDGWars keys also read your [Stats](/valleytechsolutions/Quartermaster/wiki/Stats). For Wardrift stats, you sign in on the Stats page. See [Logs and uploads](/valleytechsolutions/Quartermaster/wiki/Logs-and-uploads). Before 1.4.17, Keys was a tile on the menu. |
+| **About** | The last line of Settings. It shows the version, who made Quartermaster, its license and the thanks. **T** on that screen opens the tips. Before 1.4.0, About was a tile on the menu. |
 
-To reach **About** fast, press **S** on the menu and move up once. The list goes round to its last line.
+To reach **About** fast, press **S** on the menu and move up once. The list goes round to its last line. Move up twice for **Keys**.
 
-Your settings are kept in `~/.config/quartermaster/config.json`. See [[Logs and uploads|Logs-and-uploads]].
+<p align="center">
+  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/settings-keys.png" width="320" alt="The end of Settings: Check for updates, then Keys with 2 of 3 set, then About">
+</p>
+
+Your settings are kept in `~/.config/quartermaster/config.json`, and your upload keys in `~/.config/quartermaster/accounts.json`. Only your user can read them. What [[Stats]] read last is in `stats.json` in the same folder. See [[Logs and uploads|Logs-and-uploads]].
+
+Settings are saved in a way that a power cut cannot leave half written, and Quartermaster keeps the last good copy of your settings as a backup. If the settings file is ever damaged, it loads the backup and says "Settings were damaged. The backup was loaded." The damaged file is kept as `config.json.bad`. With no good copy to load, it says "Settings were damaged and are back to defaults."
 
 ## Themes
 
@@ -253,6 +268,7 @@ There are 14 tones and **Silent**. Quartermaster makes every tone itself. None o
 - **Settings > Alert tones** turns off Drive Alerts sounds. Alerts still show on screen.
 - **Settings > Tone volume** sets the volume for Drive Alerts and Recon: Loud, Medium or Quiet.
 - If no speaker is found, a note says "No speaker found: alerts show on screen only".
+- The first tone after Quartermaster opens can come up to a second late, because the part that makes the tones loads only then. This saves memory.
 
 ### The alert banner
 
@@ -298,7 +314,7 @@ Recon is a separate mode that only looks for cameras, trackers and other surveil
 
 1. On the menu, press **R**. The first screen shows your radios, how many kinds it watches, the GPS and where flagged devices are logged.
 2. To pick what Recon looks for, press **T** before you start. In the watch list, **OK** turns a kind on or off, and **A** turns all on.
-3. Press **Space** to start.
+3. Press **Space** or **OK** to start.
 4. Press **OK** on a device for its details. Press **OK** again for the signal finder: a big meter to walk toward the device.
 
 | Key | What it does |
@@ -381,6 +397,7 @@ Deep scan is **off** until you turn it on in **Settings > Deep scan**. It runs d
 - **Every network it hears goes into the log**, as the same kind of row a normal scan writes. A network found both ways still counts once.
 - **Flock cameras from their probes**, even when they show no network of their own.
 - **Disconnect floods (deauth)**, which can be an attack that knocks people off their Wi-Fi.
+- **Drones over Wi-Fi.** Drones that send Remote ID in Wi-Fi beacons or Wi-Fi NAN frames are heard, with their ID and position, in Recon and Drive Alerts.
 - **More evidence for evil twins.** The evil twin check runs on every normal sweep. Deep scan adds evidence to such an alert. On its own, it never alerts.
 
 **Which adapter listens:** never the built-in Wi-Fi, never an adapter that is connected to a network, and never the only adapter that can scan 6 GHz. Every band of the listening adapter must still be covered. For example, with an ALFA AWUS036AXM and a second USB adapter, the second one listens and the ALFA keeps 2.4, 5 and 6 GHz. With only the ALFA, Deep scan is not available, and everything scans as before.
@@ -419,7 +436,7 @@ The Settings screen on a Pi shows one setting at a time. At the top is its secti
 2. Move it left or right to step through the choices.
 3. Press **OK** (the joystick or **K1**) to open a list of choices when there are more than two.
 
-During a wardrive, a setting that cannot be changed says "Stop the wardrive to change this."
+During a wardrive, a setting that cannot be changed says "Stop the wardrive to change this." During Recon, the Deep scan settings say "Stop Recon to change this."
 
 | Waveshare 1.44inch LCD HAT | Waveshare 1.3inch LCD HAT |
 | --- | --- |
@@ -432,6 +449,7 @@ What is different on a Pi:
 - **Country** sets the Wi-Fi channels that nodes use and that Deep scan listens on. There is no LoRa band. It does not change the Pi's own Wi-Fi country.
 - **Send logs** on **Automatic** sends finished logs whenever the Pi is online.
 - **Check for updates** asks GitHub for a newer Pi release. It does not ask the AppStore.
+- **Keys** is the setting before **About**. **OK** opens the Keys screen. From the first setting, move the joystick up twice to reach it. See [Where Keys is on a Pi](/valleytechsolutions/Quartermaster/wiki/Logs-and-uploads#where-keys-is-on-a-pi) in Logs and uploads.
 - **About** is the last setting. **OK** opens it. On that screen, **K3** offers **Tips**.
 - **Theme** changes the colors of the square screens too.
 - The lists, such as **Ignored networks**, **My alerts** and **Alert me about**, show the CardputerZero layout. Their letter keys are in the **K3** list, such as **Add** and **Remove**.

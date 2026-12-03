@@ -1,6 +1,6 @@
 Quartermaster is a wardriving app for the M5Stack CardputerZero and for DIY Raspberry Pi handhelds with a Waveshare 1.44inch or 1.3inch LCD HAT. Plug in your radios and a GPS, press one key, and drive. Quartermaster scans on every radio at the same time, counts each device once, and writes logs in the format WiGLE expects. When the handheld is back online, the logs go to WiGLE, WDGWars and Wardrift by themselves.
 
-This wiki is for **Quartermaster 1.4.10**. The CardputerZero version and the DIY version have their own releases, so their version numbers can differ. The **About** screen shows which version you have. It is the last line of **Settings**.
+This wiki is for **Quartermaster 1.4.17**. The CardputerZero version and the DIY version have their own releases, so their version numbers can differ. The **About** screen shows which version you have. It is the last line of **Settings**.
 
 | CardputerZero | DIY, Waveshare 1.44inch LCD HAT | DIY, Waveshare 1.3inch LCD HAT |
 | --- | --- | --- |
@@ -25,6 +25,7 @@ Both versions do all of this, except LoRa mesh and a GPS on the Cap LoRa-1262 or
 **Radios**
 
 - **Every Wi-Fi adapter at once.** The built-in radio and every supported USB adapter scan together, across 2.4, 5 and 6 GHz. Plug one in or pull one out during a wardrive, and it joins or leaves.
+- **Each sweep is read the moment it ends.** Linux tells Quartermaster when a radio has finished a sweep. Quartermaster reads what it heard right then. It asks for the next sweep as soon as NetworkManager, the program that manages Wi-Fi connections, allows. Everything heard in between goes into the log. See [Getting the most networks](https://github.com/valleytechsolutions/Quartermaster/blob/main/docs/guide/more-networks.md#how-fast-an-adapter-scans).
 - **Bluetooth beside it.** The built-in radio logs Bluetooth LE and classic devices in every wardrive.
 - **No adapter needed.** The built-in Wi-Fi, Bluetooth and a GPS make a full wardriver.
 - **Nodes.** Small ESP32-C5, C3, C6 and S3 boards scan Wi-Fi beside your adapters, and Quartermaster shares the channels out between them. You can use up to 20 nodes: up to 8 plugged in and up to 17 wireless through one hub node.
@@ -38,13 +39,14 @@ Both versions do all of this, except LoRa mesh and a GPS on the Cap LoRa-1262 or
 - **The closest and the furthest sighting.** Each device is logged once at its strongest and once at its weakest sighting, each with its own position.
 - **Logs WiGLE accepts.** WigleWifi-1.6 files, written only with a GPS fix and a real clock, and split at 8 MB so every upload site takes them.
 - **Uploads by themselves.** Wi-Fi and Bluetooth go to WiGLE, WDGWars and Wardrift. Aircraft and mesh nodes go to WDGWars and Wardrift. Every log shows what each site did with it.
-- **Keys from your phone.** Scan a QR code, enter the PIN and paste your keys. You can also type them on the handheld and test each one there.
+- **Keys from your phone.** Scan a QR code, enter the PIN and paste your keys. You can also type them on the handheld and test each one there. **Keys** is in **Settings**, the line above **About**.
+- **Your stats.** The **Stats** tile shows your own numbers and ranks on WiGLE, WDGWars and Wardrift, with a full page for each site. WiGLE and WDGWars answer with your upload keys. Wardrift asks you to sign in once. See [[Stats]].
 
 **Alerts and more**
 
 - **Drive Alerts.** While you wardrive, a banner and a tone warn you about Flock cameras, Axon body cams, Meta glasses and any other kind you pick. Each kind can have its own tone, out of 14. Alerts use only what the wardrive already hears.
 - **Recon.** A separate mode that watches for cameras, trackers such as AirTags, Remote ID drones and more. It grades the evidence, warns you, tells you if a device seems to follow you, and has a signal finder to walk it down. Recon and a wardrive never run at the same time.
-- **Deep scan.** Off until you turn it on. A spare USB adapter listens in monitor mode during a wardrive or Recon. It adds every network it hears to the log and finds Flock cameras from their probes.
+- **Deep scan.** Off until you turn it on. A spare USB adapter listens in monitor mode during a wardrive or Recon. It adds every network it hears to the log and finds Flock cameras from their probes. With it on, Recon and Drive Alerts also hear drones that send Remote ID over Wi-Fi.
 - **Four themes.** **Settings > Theme** offers **Dark**, **Light**, **BWM** and **WDGWars**. The change shows at once, also during a wardrive.
 - **The battery in view.** The level is at the top of every screen. At 5% a running wardrive is saved in full and keeps recording. A DIY Pi does this only when its power supply reports a battery.
 
@@ -61,7 +63,7 @@ Everything about nodes is in one place, the **Node** menu. On the CardputerZero,
 The Node menu has four parts:
 
 1. **My nodes**: your own Quartermaster Nodes, on USB or wireless. Add, name, update or remove them here.
-2. **Flash a node**: put the node firmware on an ESP32-C5, C3, C6 or S3 board.
+2. **Flash a node**: put the node firmware on an ESP32-C5, C3, C6 or S3 board. When a new board is back as a node, **OK** adds it to **My nodes**.
 3. **Biscuit node**: Quartermaster becomes the 6 GHz node of a Biscuit.
 4. **JCMK node**: Quartermaster becomes the 6 GHz node of a Dual Band Wardriver.
 
@@ -103,6 +105,7 @@ Start with [[6 GHz node mode|6-GHz-node-mode]]. It explains both modes step by s
 - [[6 GHz node mode|6-GHz-node-mode]], [[Biscuit node|Biscuit-node]] and [[JCMK node|JCMK-node]] cover Quartermaster as the 6 GHz node of another wardriver.
 - [[Settings and alerts|Settings-and-alerts]] explains the settings, Drive Alerts and Recon.
 - [[Logs and uploads|Logs-and-uploads]] covers the files, backups, phone setup, and sending logs to WiGLE, WDGWars and Wardrift.
+- [[Stats]] shows your own numbers and ranks on WiGLE, WDGWars and Wardrift, and how to sign in to Wardrift.
 - [[Troubleshooting]] covers blank screens, missing GPS fixes, empty logs, and USB or upload problems.
 - [[Credits]] thanks the people and projects that Quartermaster builds on, and has the license.
 
@@ -115,7 +118,7 @@ A proposed RaspyJack menu entry opens the installed Quartermaster app on Cardput
 ## Downloads
 
 - **CardputerZero:** the AppStore, share code **WARD**, or the [CardputerZero package](https://github.com/valleytechsolutions/Quartermaster/releases/latest), the GitHub release with the **Latest** badge. This package is only for the CardputerZero.
-- **DIY Raspberry Pi:** the release [Quartermaster 1.4.10 DIY for Raspberry Pi](https://github.com/valleytechsolutions/Quartermaster/releases/tag/pi-v1.4.10), with a ready SD card image for each HAT and the Pi package.
+- **DIY Raspberry Pi:** the release [Quartermaster 1.4.17 DIY for Raspberry Pi](https://github.com/valleytechsolutions/Quartermaster/releases/tag/pi-v1.4.17), with a ready SD card image for each HAT and the Pi package.
 - **Nodes:** the [Quartermaster Node web flasher](https://valleytechsolutions.github.io/Quartermaster/flasher/), for ESP32-C5, C3, C6 and S3 boards, in Chrome or Edge on a computer or Chrome on Android.
 
 [Project README](https://github.com/valleytechsolutions/Quartermaster#readme) · [[Credits and license|Credits]]

@@ -1,4 +1,4 @@
-Something not working? Start at the top of this page. Most problems show up on the **Hardware** screen, in plain words. This page is for Quartermaster 1.4.10, on the CardputerZero first. The part **On a DIY Pi** near the end covers the Raspberry Pi.
+Something not working? Start at the top of this page. Most problems show up on the **Hardware** screen, in plain words. This page is for Quartermaster 1.4.17, on the CardputerZero first. The part **On a DIY Pi** near the end covers the Raspberry Pi.
 
 ## Start here
 
@@ -19,20 +19,29 @@ Something not working? Start at the top of this page. Most problems show up on t
 | **Waiting for GPS fix** stays on the screen | This is normal at the start. Nothing is logged until the first fix. Give the GPS a clear view of the sky and wait. See [GPS](#gps) below. |
 | The summary says **Nothing: GPS never had a fix** | The wardrive was stopped before the first fix. Start again once the GPS has one. |
 | "GPS fix lost. Logging pauses until it is back." | Give the GPS a view of the sky. Logging starts again by itself. |
+| "No GPS found. Logging pauses until one has a fix." | The GPS was unplugged, or it stopped sending, during the wardrive. Plug it in again. Logging starts again by itself once it has a fix. |
 | "GPS fix is too weak. Logging waits for a better one." | Wait, or lower **Settings > GPS accuracy needed**. |
 | "Storage is almost full (under 32 MB free)" | Delete old logs: open **Logs**, open a log and press **D**. Or copy them off first. See [Logs and uploads](/valleytechsolutions/Quartermaster/wiki/Logs-and-uploads). |
 | "No Wi-Fi adapter found and Bluetooth is off" | Plug in an adapter, or turn **Settings > Bluetooth scan** on. |
 | "Stop Recon first?" | Recon and a wardrive never run together. Confirm to switch. |
+| "Stop Recon to change this setting." | The **Deep scan** settings cannot be changed while Recon runs. Stop Recon first. |
 | "Biscuit node mode is on. Stop it under Node." (or JCMK) | A node mode is running, so a wardrive and Recon wait. See [Biscuit node](#biscuit-node) or [JCMK node](#jcmk-node) below. |
 | "Cannot write the log: ..." | Storage is full or broken. Free some space. |
 | No 5 or 6 GHz networks | Open **Hardware** and check the bands of each adapter. The CardputerZero's built-in Wi-Fi covers 2.4 GHz only. For 6 GHz you need a Wi-Fi 6E adapter, such as one with an MT7921AU or MT7925U chip. Check that **Settings > Wi-Fi bands kept** is on **All**. |
 | Adapters keep dropping off, or the hub disconnects | Not enough power. Use a powered USB hub of 3 to 4 A, fewer adapters, or smaller ones. See [USB power](#usb-power) below. |
 | A message asks you to restart once | The install added permissions that only apply after a restart. Restart the Cardputer once. |
-| Uploads do not go out | Open **Uploads** (**U**). Check the internet connection, **Settings > Send logs** and each site's key. See [Logs and uploads](/valleytechsolutions/Quartermaster/wiki/Logs-and-uploads). |
+| Uploads do not go out | Open **Uploads** (**U**). Check the internet connection, **Settings > Send logs** and each site's key. See [Uploads](#uploads) below. |
+| There is no **Keys** tile on the menu, or **K** does nothing there | Since 1.4.17, **Keys** is in **Settings**, the line above **About**. Press **S**, move up twice with **F** and press **OK**. **K** still opens Keys from the summary of a wardrive and from **Uploads**. The **Stats** tile took its place on the menu. See [Where Keys is](/valleytechsolutions/Quartermaster/wiki/Logs-and-uploads#where-keys-is). |
+| **Stats** shows no numbers, or a message instead | See [Stats](#stats) below. |
 | The phone setup page says **Not on a network** | Join Wi-Fi in the CardputerZero settings first. The screen updates by itself. |
 | A node does not show up | See [Nodes that do not show up after flashing](#nodes-that-do-not-show-up-after-flashing) below. |
 | "That screen hit a problem. Back at the menu." | A screen failed. Scanning goes on. If it happens again, send `~/quartermaster/errors.log`. |
 | "The settings could not be saved" | The home folder may be full or read-only. Free some space. |
+| "Settings were damaged. The backup was loaded." | The settings file was damaged, for example by a storage fault or by a mistake typed into it by hand. Quartermaster loaded the last good copy. Check your settings. The damaged file is kept as `config.json.bad`. |
+| "Settings were damaged and are back to defaults." | The settings file was damaged, and there was no good copy to load. Set your settings again, such as your country and your ignored networks, and add your nodes again. Your upload keys are in another file and are kept. |
+| "Quartermaster X is installed. It starts when you stop." | A newer version was installed while this one runs a wardrive, Recon, a flash or a node mode. Stop it, and the new version starts by itself. |
+| "Updated from X to Y." | A newer version was installed while Quartermaster was open, for example in the background on Gh0st OS. It saved your work and started the new version. Nothing to do. |
+| "X is ready. Open the Store, press R to refresh, then 7 to update." | **Check for updates** on Gh0st OS. Its Store lists a new version only after a refresh. |
 | Some features do not work after installing with `dpkg` | Run `sudo apt install -f` to fetch what is missing. Next time, install with `apt`, not `dpkg`. |
 | The AppStore shows "not found" right after a release | This has been seen when a new version had just come out. Wait a few minutes and try again. |
 | The CardputerZero does not start, or needs a new system image | See [CardputerZero installation](/valleytechsolutions/Quartermaster/wiki/CardputerZero-installation). |
@@ -107,9 +116,9 @@ The fix is almost always a powered USB hub of 3 to 4 A, or fewer or smaller adap
 
 You flashed a board, but it does not show up, or it shows up and does not scan. Go through these steps in order.
 
-1. **Let the flash finish.** When Quartermaster flashes a board, the screen says "Done. It starts again as a node by itself." Do not unplug the board while it says "Do not unplug the board."
-2. **Add the node.** A flashed node is not used until you add it. When you plug it in, Quartermaster says "New node found. Node > My nodes to add it." Press **N** on the menu, choose **My nodes**, and press **OK** on the **New node found** line. The first time, Quartermaster asks for your country.
-3. **Plug it in again.** If nothing says **New node found**, unplug the board and plug it in again. Then check **Hardware**: a new node shows there as **New node found**, with "Add it under Node > My nodes."
+1. **Let the flash finish.** Do not unplug the board while the screen says "Do not unplug the board." When the flash is done, the screen says "Done. It starts again as a node…" for a few seconds.
+2. **Add the node.** A flashed node is not used until you add it. As soon as the board is back as a node, the flashing screen says "Done. It is back as a node" with its name. Press **OK** to add it. **My nodes** then opens with the new node chosen. If you pressed **Esc** there, the board waits in **My nodes** as **New node found**. If you flashed the board somewhere else, Quartermaster says "New node found. Node > My nodes to add it." when you plug it in. Either way, press **N** on the menu, choose **My nodes**, and press **OK** on the **New node found** line. The first time, Quartermaster asks for your country.
+3. **Plug it in again.** If the flashing screen says "Done, but it has not come back as a node yet.", or nothing says **New node found**, unplug the board and plug it in again. Then check **Hardware**: a new node shows there as **New node found**, with "Add it under Node > My nodes."
 4. **Use the board's own USB port.** If gpsd is installed, plug the node in by the ESP32's own USB port, not a serial (UART) port. gpsd may take a serial port for a GPS.
 5. **Check how it was flashed.** On the [flasher web page](https://valleytechsolutions.github.io/Quartermaster/flasher/), use **First install** for a new board. **Update, keep settings** is only for a board that already runs Quartermaster Node. On the Cardputer, use **Node > Flash a node**. If it says "This node was set up another way. Use a first install, which also clears its settings.", press **OK** for a first install.
 6. **Check the board.** An Espressif ESP32-C5-DevKitC-1 needs a chip of revision v1.0 or later. An ESP32-C3 needs revision v0.3 or later. A node needs 4 MB of flash or more. **Flash a node** says so when a board cannot be a node.
@@ -138,7 +147,8 @@ On a Stamp-C5 whose **Light** is set to G28, the button no longer works. Plug it
 
 | Message | What to do |
 | --- | --- |
-| **New node found**, with "Add it under Node > My nodes." | Press **OK** on it in **Node > My nodes**. |
+| **New node found**, with "Add it under Node > My nodes." | Press **OK** on it in **Node > My nodes**. Right after flashing, **OK** on the flashing screen adds it. |
+| **No nodes yet**, in **My nodes** | No board that runs the node firmware is plugged in. Plug one in, or press **OK** to open **Flash a node** and flash a board first. |
 | Ready. It scans in the next wardrive or Recon. | All is fine. |
 | Not plugged in | It is in your list but not connected. Plug it in, or remove it from the list. |
 | Stopped answering. Plug it in again. | Plug it in again. |
@@ -172,7 +182,11 @@ Check these first:
 | Old firmware | This Biscuit's firmware takes no 6 GHz nodes. Update it to v1.7.0 or newer. |
 | Plug in a 6 GHz USB adapter | No USB adapter is plugged in. |
 | No 6 GHz channels on the USB adapter | The adapter has no Wi-Fi 6E chip, or the Wi-Fi country allows no 6 GHz. |
-| The 6 GHz adapter is in use for a network | Disconnect the adapter from the network first. |
+| Node mode needs a 6 GHz adapter with an MT7921AU or MT7925U chip. | The adapter has 6 GHz, but node mode works only with these two chips, such as the ALFA AWUS036AXM. |
+| The 6 GHz adapter has no monitor mode. | The adapter's driver has no monitor mode (the way of listening that node mode uses), so it cannot hear or send node messages. |
+| Node mode talks on 2.4 GHz channel 6, and the 6 GHz adapter does not have it. | The Wi-Fi country leaves out channel 6. |
+| The 6 GHz adapter is in use for a network. Disconnect it first. | Disconnect the adapter from the network first. |
+| The 6 GHz adapter went away. Plug it back in and press OK to start again. | The adapter was pulled out or lost power while node mode ran. Plug it back in and press **OK**. If it keeps losing power, see [USB power](#usb-power). |
 | The radio helper is still the last version. Try again in a minute. | You updated Quartermaster a moment ago. The old helper closes by itself. Wait a minute and press **OK** again. |
 | Stop the wardrive first: node mode scans 6 GHz only. | Stop the wardrive (or Recon), then start the node. |
 | Stop the JCMK node first: one node mode at a time. | Stop JCMK node mode under **Node > JCMK node** first. |
@@ -209,7 +223,11 @@ Check these first:
 | Not confirmed | The core confirms none of the networks it gets. Turn its encryption off, or update the Dual Band Wardriver to v2.4.1 or newer. Quartermaster keeps sending every network. |
 | Plug in a 6 GHz USB adapter | No USB adapter is plugged in. |
 | No 6 GHz channels on the USB adapter | The adapter has no Wi-Fi 6E chip, or the Wi-Fi country allows no 6 GHz. |
-| The 6 GHz adapter is in use for a network | Disconnect the adapter from the network first. |
+| Node mode needs a 6 GHz adapter with an MT7921AU or MT7925U chip. | The adapter has 6 GHz, but node mode works only with these two chips, such as the ALFA AWUS036AXM. |
+| The 6 GHz adapter has no monitor mode. | The adapter's driver has no monitor mode (the way of listening that node mode uses), so it cannot hear or send node messages. |
+| Node mode talks on 2.4 GHz channel 6, and the 6 GHz adapter does not have it. | The Wi-Fi country leaves out channel 6. |
+| The 6 GHz adapter is in use for a network. Disconnect it first. | Disconnect the adapter from the network first. |
+| The 6 GHz adapter went away. Plug it back in and press OK to start again. | The adapter was pulled out or lost power while node mode ran. Plug it back in and press **OK**. If it keeps losing power, see [USB power](#usb-power). |
 | The radio helper is still the last version. Try again in a minute. | You updated Quartermaster a moment ago. Wait a minute and press **OK** again. |
 | Stop the Biscuit node first: one node mode at a time. | Stop Biscuit node mode under **Node > Biscuit node** first. |
 | Stop the node to pick another core. | Stop the node first, then press **P**. |
@@ -239,12 +257,47 @@ Deep scan, Direct scans, Radio tuning and both node modes use the radio helper t
 | --- | --- |
 | No internet connection | The Cardputer is offline. It tries again later. |
 | The clock is not set yet. Will try again | It tries again later. |
-| WiGLE did not accept the name and token | Check your WiGLE API name and token under **Keys**. Press **T** to test. |
+| Secure connection failed. Will try again | The secure connection to the site could not be made. Check the date and time of the Cardputer, and the Wi-Fi you are on. It tries again later. |
+| No answer in time. Will try again | The site was too slow to answer. It tries again later. |
+| Connection problem: the site closed the connection | The site, or the network on the way, ended the connection. It tries again later. "Connection problem: the answer could not be read" means the same for an answer that came only in part or made no sense. |
+| WiGLE did not accept the name and token | Check your WiGLE API name and token under **Settings > Keys**. Press **T** to test. |
 | Too large for Wardrift (10 MB limit) | Wardrift does not take files this large. |
 | Nothing to send. No node gave its own position | A mesh file with nothing WDGWars can take. Nothing to fix. |
 | Wardrift takes mesh nodes only from a node key | Wardrift refused mesh nodes with this kind of key. |
 
 Aircraft and mesh files never go to WiGLE. With **Settings > Send logs** on **Only when asked**, nothing goes out until you press **U** on **Logs** or **OK** on **Uploads**. More: [[Logs and uploads|Logs-and-uploads]].
+
+## Stats
+
+**Stats** (**T** on the menu) shows your own numbers on WiGLE, WDGWars and Wardrift. It asks the sites only while it is open. When a site cannot be read, its page keeps the numbers it read last, with how old they are, or says why there are none. How it works is on the [[Stats]] page.
+
+| Message | What it means |
+| --- | --- |
+| No internet connection | The Cardputer is offline. Join Wi-Fi in the CardputerZero settings, then press **R**. The page keeps the numbers it read last. |
+| No answer in time | The site was too slow. Quartermaster asks again after a minute. |
+| The clock is not set yet | The Cardputer's clock is not set yet. Quartermaster asks again after a minute. |
+| Secure connection failed | The secure connection to the site could not be made. Check the date and time of the Cardputer, and the Wi-Fi you are on. Quartermaster asks again after a minute. An upload says the same, with "Will try again". |
+| Connection problem: the site closed the connection | The site, or the network on the way, ended the connection. Quartermaster asks again after a minute. "Connection problem: the answer could not be read" means the same for an answer that came only in part or made no sense. |
+| WiGLE did not accept the name and token | Check your WiGLE API name and token under **Settings > Keys**. |
+| WDGWars did not accept the key | Check your WDGWars API key under **Settings > Keys**. WiGLE can say the same: check its API name and token. |
+| WiGLE asks to wait a while | WiGLE allows each account only a few questions a day. Quartermaster asks again in 15 minutes. WDGWars and Wardrift can say the same. |
+| WiGLE is busy (503) | The site has a problem of its own. Quartermaster asks again in 5 minutes. WDGWars and Wardrift can say the same. |
+| WiGLE answered 404 | The site answered with an error of its own, here number 404. Quartermaster asks again later. WDGWars and Wardrift can say the same. |
+| WiGLE sent an answer this version cannot read | The site changed what it sends. Look for a newer version with **Settings > Check for updates**. WDGWars and Wardrift can say the same. |
+| Wardrift did not accept that username and password | Check both, then press **OK** on the Wardrift page and sign in again. |
+| Wardrift ended the sign-in. Sign in again | Press **OK** on the Wardrift page and sign in again. |
+| Wardrift turned the question away | Wardrift did not answer the question this time. Quartermaster asks again in 5 minutes. |
+| Wardrift turned the sign-in away. Try again later | Wardrift did not take the sign-in this time. It is not about your name or password. Wait a few minutes, then press **OK** on the Wardrift page again. |
+| Just asked. Try again in a minute | **R** asks each site at most once a minute. After a site asked to wait, it says how long is left, such as "Try again in 14 min" or, at the end, "Try again in a minute". After a try without internet, **R** can ask again after 5 seconds, and until then it says "Just asked. Try again in a moment". |
+| It is asked again in 15 min. | The site asked to be left alone for a while, and nothing is saved from it yet. Leave Stats open, or come back later. |
+| Waiting to ask | You changed a key less than a minute after the site was last asked. Leave Stats open: the site is asked with the new key by itself within a minute. |
+| Already signing in | A sign-in to Wardrift is on its way. Wait a few seconds. |
+| Storage problem. Wardrift is back after a restart | A sign-out or an erase could not be written to storage, which is full or broken. Free some space, then press **D** on the Wardrift page again. |
+| Add a key under Settings > Keys first | No site is linked yet. On the page of WiGLE or WDGWars, it means that site has no key yet. Add your keys under **Settings > Keys**, or sign in on the Wardrift page. |
+
+A site's logo that stays a badge with two letters is not a fault. The WiGLE and WDGWars logos are read the first time that site sends your stats, and tried again after an hour when that did not work. A site you have no key for keeps its badge, and so does a site that is busy or does not accept your key.
+
+On a DIY Pi, the messages are the same. To join a network, log in to the Pi and run `sudo nmtui`. To ask a site again, press **K3** and choose **Refresh**.
 
 ## On a DIY Pi
 
@@ -274,6 +327,11 @@ On a ready image, change the last line of `quartermaster.txt` on the card's **bo
 - To join a network from the Pi, log in and run `sudo nmtui`.
 
 If your computer refuses to connect after you flashed the card again, the Pi made new SSH keys. Run `ssh-keygen -R quartermaster.local` on your computer once, then connect again.
+
+### Keys and the phone setup on a Pi
+
+- **Keys** is no longer in the menu list. Since 1.4.17 it is in **Settings**, the setting before **About**. From the first setting, move the joystick up twice. On the **Uploads** screen, **K3** offers **Keys** too. **Stats** took its place in the menu list.
+- "Connect the Pi and phone to the same network.": the phone setup screen says this while the Pi is not on a network. Log in and run `sudo nmtui` to join one. See [[Logs and uploads|Logs-and-uploads]].
 
 ### No GPS fix on a Pi
 
@@ -324,7 +382,7 @@ On a ready image, `cat /etc/quartermaster/image-release` also shows the HAT the 
 | --- | --- |
 | Restart the Pi once, such as "Restart the Pi once so the new permission applies." | Restart the Pi with `sudo reboot`. |
 | Update Quartermaster | Install the newest Pi package: run only step 3 of [Assemble and install manually](https://github.com/valleytechsolutions/Quartermaster/blob/main/docs/diy.md#assemble-and-install-manually), then restart the Pi. |
-| Reinstall Quartermaster | Run the commands of step 3 of [Assemble and install manually](https://github.com/valleytechsolutions/Quartermaster/blob/main/docs/diy.md#assemble-and-install-manually), but type the last one with `--reinstall`: `sha256sum --check SHA256SUMS && sudo apt install --reinstall ./quartermaster-pi_1.4.10_all.deb`. Then restart the Pi. Without `--reinstall`, apt does nothing when this version is already installed. |
+| Reinstall Quartermaster | Run the commands of step 3 of [Assemble and install manually](https://github.com/valleytechsolutions/Quartermaster/blob/main/docs/diy.md#assemble-and-install-manually), but type the last one with `--reinstall`: `sha256sum --check SHA256SUMS && sudo apt install --reinstall ./quartermaster-pi_1.4.17_all.deb`. Then restart the Pi. Without `--reinstall`, apt does nothing when this version is already installed. |
 | Radio helper not found. Reinstall the Pi package from GitHub. | Run `sudo systemctl enable --now quartermaster-radio.socket`. If the message stays, reinstall the Pi package as the line above shows. |
 
 ## Asking for help
@@ -337,6 +395,6 @@ If you are still stuck, open an issue on the [project's GitHub page](https://git
 - the exact message on the screen,
 - your `errors.log`.
 
-Remove your upload keys and any locations you want to keep private before you attach a file. Never attach `accounts.json`.
+Remove your upload keys and any locations you want to keep private before you attach a file. Never attach `accounts.json` or `stats.json`.
 
 The project's own [Troubleshooting](https://github.com/valleytechsolutions/Quartermaster/blob/main/docs/guide/troubleshooting.md) page lists every message of the Hardware screen.

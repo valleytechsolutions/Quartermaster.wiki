@@ -1,4 +1,4 @@
-A Raspberry Pi, a GPS and one of the two Waveshare joystick LCD HATs that RaspyJack uses make a standalone Quartermaster. This page is for the DIY version, **Quartermaster 1.4.10 DIY for Raspberry Pi**. It has the same screens as the CardputerZero version and nearly the same settings, with the joystick and three buttons as controls.
+A Raspberry Pi, a GPS and one of the two Waveshare joystick LCD HATs that RaspyJack uses make a standalone Quartermaster. This page is for the DIY version, **Quartermaster 1.4.17 DIY for Raspberry Pi**. It has the same screens as the CardputerZero version and nearly the same settings, with the joystick and three buttons as controls.
 
 Have an M5Stack CardputerZero instead? See [[CardputerZero installation|CardputerZero-installation]].
 
@@ -29,16 +29,16 @@ Both HATs plug straight onto the 40-pin header and have a joystick and three but
 Each Raspberry Pi release has two ready SD card images, one for each HAT. They start straight into Quartermaster, and you do not need to type any commands.
 
 1. Install the newest [Raspberry Pi Imager](https://www.raspberrypi.com/software/) on your computer.
-2. Download [quartermaster.rpi-imager-manifest](https://github.com/valleytechsolutions/Quartermaster/releases/download/pi-v1.4.10/quartermaster.rpi-imager-manifest) and open it. It is a small file that tells Imager where the two images are. Imager starts with the Quartermaster images in its list.
+2. Download [quartermaster.rpi-imager-manifest](https://github.com/valleytechsolutions/Quartermaster/releases/download/pi-v1.4.17/quartermaster.rpi-imager-manifest) and open it. It is a small file that tells Imager where the two images are. Imager starts with the Quartermaster images in its list.
 
    If opening the file does not start Imager, open Imager yourself. Click **App Options**, then **Edit** beside **Content Repository**. Choose **Use custom file**, pick the file you downloaded and click **Apply & Restart**.
 3. Choose your Pi model and click **Next**.
-4. Click **Quartermaster 1.4.10**, choose the image for your HAT and click **Next**. Imager downloads the image for you.
+4. Click **Quartermaster 1.4.17**, choose the image for your HAT and click **Next**. Imager downloads the image for you.
 
    | Your HAT | Image to choose |
    | --- | --- |
-   | 1.44inch HAT (128×128) | **Quartermaster 1.4.10 for the Waveshare 1.44inch LCD HAT (128×128)** |
-   | 1.3inch HAT (240×240) | **Quartermaster 1.4.10 for the Waveshare 1.3inch LCD HAT (240×240)** |
+   | 1.44inch HAT (128×128) | **Quartermaster 1.4.17 for the Waveshare 1.44inch LCD HAT (128×128)** |
+   | 1.3inch HAT (240×240) | **Quartermaster 1.4.17 for the Waveshare 1.3inch LCD HAT (240×240)** |
 5. Choose your microSD card, 8 GB or more, and click **Next**.
 6. Imager shows its setup pages one after another. Go through them with **Next**. You can leave a page empty, except **Localisation**: there **Next** works only after you choose a city. Fill in these two pages:
    - **Localisation**: choose your capital city. This sets your Wi-Fi country, so the Pi scans every Wi-Fi channel your country allows.
@@ -50,7 +50,7 @@ Each Raspberry Pi release has two ready SD card images, one for each HAT. They s
 7. Write the card. With the Pi powered off, seat the HAT on the 40-pin header with pin 1 lined up, and plug in the GPS. On a Zero, use the micro-USB port marked **USB** for data and **PWR IN** for power.
 8. Put the card in the Pi and switch it on. The first start takes a few minutes, and the Pi may restart once. Then the Quartermaster menu shows on the HAT.
 
-The image files are also in the release, under **Assets**, each named after its HAT: `quartermaster-pi-1.4.10-waveshare-1.44inch-lcd-hat.img.xz` and `quartermaster-pi-1.4.10-waveshare-1.3inch-lcd-hat.img.xz`. You need them only to write a card without the Imager list. See **Flashing an image file yourself** under [Good to know](#good-to-know).
+The image files are also in the release, under **Assets**, each named after its HAT: `quartermaster-pi-1.4.17-waveshare-1.44inch-lcd-hat.img.xz` and `quartermaster-pi-1.4.17-waveshare-1.3inch-lcd-hat.img.xz`. You need them only to write a card without the Imager list. See **Flashing an image file yourself** under [Good to know](#good-to-know).
 
 ### Log in to the Pi
 
@@ -80,7 +80,7 @@ scp -r pi@quartermaster.local:quartermaster/aircraft .
 
 Type the Pi's password when a command asks for it. If you set your own user in Imager, type it in place of `pi`. If you log in with the Pi's address, type the address in place of `quartermaster.local`. The dot at the end of each command stands for the folder that the Terminal window is in, and the folders land there. On Windows, that is normally `C:\Users\<your name>`. On a Mac, it is normally your home folder.
 
-You can also download your 60 newest logs from the phone setup page under **Keys**. See [[Logs and uploads|Logs-and-uploads]].
+You can also download your 60 newest logs from the phone setup page under **Settings > Keys**. See [[Logs and uploads|Logs-and-uploads]].
 
 ### Good to know
 
@@ -98,15 +98,15 @@ Use these steps instead of a ready image if you want Quartermaster on a card tha
 
 1. With the Pi powered off, line up pin 1 and seat the HAT on the 40-pin header. Plug in the GPS. On a Zero, use the micro-USB port marked **USB** for data and **PWR IN** for power.
 2. For a new build, write **Raspberry Pi OS Lite (Trixie)** to the microSD card. A Zero 2 W, 3B, 3B+ or 4B can use 32-bit or 64-bit. The original Zero W needs 32-bit. In Raspberry Pi Imager, set a username, a network and SSH. If your card already runs Raspberry Pi OS Bookworm with the standard Raspberry Pi repositories, you can install on that card. Start at step 3. [Raspberry Pi OS downloads](https://www.raspberrypi.com/software/operating-systems/)
-3. Start the Pi and log in over SSH with the user you set in Imager, as [Log in to the Pi](#log-in-to-the-pi) shows. Then run these commands on the Pi. The first one makes a folder for this version and moves into it. The others download the Pi package and its checksum from the release [Quartermaster 1.4.10 DIY for Raspberry Pi](https://github.com/valleytechsolutions/Quartermaster/releases/tag/pi-v1.4.10), switch on SPI for the screen, and install the package.
+3. Start the Pi and log in over SSH with the user you set in Imager, as [Log in to the Pi](#log-in-to-the-pi) shows. Then run these commands on the Pi. The first one makes a folder for this version and moves into it. The others download the Pi package and its checksum from the release [Quartermaster 1.4.17 DIY for Raspberry Pi](https://github.com/valleytechsolutions/Quartermaster/releases/tag/pi-v1.4.17), switch on SPI for the screen, and install the package.
 
    ```sh
-   mkdir -p ~/quartermaster-pi-1.4.10 && cd ~/quartermaster-pi-1.4.10
-   release=https://github.com/valleytechsolutions/Quartermaster/releases/download/pi-v1.4.10
-   wget "$release/quartermaster-pi_1.4.10_all.deb" "$release/SHA256SUMS"
+   mkdir -p ~/quartermaster-pi-1.4.17 && cd ~/quartermaster-pi-1.4.17
+   release=https://github.com/valleytechsolutions/Quartermaster/releases/download/pi-v1.4.17
+   wget "$release/quartermaster-pi_1.4.17_all.deb" "$release/SHA256SUMS"
    sudo apt update
    sudo raspi-config nonint do_spi 0
-   sha256sum --check SHA256SUMS && sudo apt install ./quartermaster-pi_1.4.10_all.deb
+   sha256sum --check SHA256SUMS && sudo apt install ./quartermaster-pi_1.4.17_all.deb
    ```
 
    Check that the checksum command reports `OK`. The install only runs when it does. Each version gets its own folder, so the files of an older version are never checked or installed by mistake.
@@ -183,7 +183,9 @@ This keeps your logs, settings and upload keys.
 2. Log in to the Pi and run the commands of step 3 under [Install on a card you already use](#install-on-a-card-you-already-use).
 3. Restart the Pi with `sudo reboot`.
 
-On a ready image, skip steps 4 and 5 there, because the image has already done them. The commands on this page fetch version 1.4.10. The guide of each Pi release has the commands for its own version.
+On a ready image, skip steps 4 and 5 there, because the image has already done them. The commands on this page fetch version 1.4.17. The guide of each Pi release has the commands for its own version.
+
+From 1.4.17, Quartermaster notices when a newer version is installed while it is open. It saves your work, starts the new version by itself and says "Updated from X to Y." During a wardrive, Recon, a flash or node mode it waits: it says "Quartermaster X is installed. It starts when you stop." and restarts once you stop.
 
 The package does not change what the image set up. On a card flashed with an image older than 1.2.9, your login can still read only `~/quartermaster/logs` after the update. To read `~/quartermaster/recon` and `~/quartermaster/aircraft` too, flash the newest image.
 
@@ -207,7 +209,7 @@ Flashing erases the card, and your settings and upload keys go with it.
 | Type in a text box | Press **K3** for the keyboard on the screen. Move to a character and press **OK**. **⌫** deletes, **✓** saves. |
 | See all of a wide screen | Press **K3**, choose **Pan details** and move the joystick. **K2** ends it. |
 
-**The K3 list.** A letter key on the CardputerZero is a line in the **K3** list on a Pi, under the name of what it does. For example, **A** on the wardrive screen is **Alerts**, and **Space** in Recon is **Start**. While an alert shows, the list also has **Dismiss alert**, and during a wardrive **Quiet 10 min**.
+**The K3 list.** A letter key on the CardputerZero is a line in the **K3** list on a Pi, under the name of what it does. For example, **A** on the wardrive screen is **Alerts**, **Space** in Recon is **Start**, and **R** on the Stats pages is **Refresh**. While an alert shows, the list also has **Dismiss alert**, and during a wardrive **Quiet 10 min**.
 
 **A USB keyboard** works too, with the same keys as on the CardputerZero. Its **Tab** does what **K3** does. Plug it in before you switch the Pi on, because Quartermaster looks for a keyboard only when it starts.
 
@@ -217,9 +219,11 @@ Flashing erases the card, and your settings and upload keys go with it.
 
 ### The menu
 
-The menu is a list of eight items: **Wardrive**, **Recon**, **Logs**, **Uploads**, **Hardware**, **Settings**, **Keys** and **Node**. Move the joystick up or down to choose one, and press **OK** to open it. **About** is the last setting in **Settings**.
+The menu is a list of eight items: **Wardrive**, **Recon**, **Logs**, **Uploads**, **Hardware**, **Settings**, **Stats** and **Node**. Move the joystick up or down to choose one, and press **OK** to open it. **Keys**, which was an item of the menu before 1.4.17, is now a setting, the one before **About**. **About** is the last setting in **Settings**.
 
-The line under the list tells you about the item you are on. On **Wardrive**, it says how many radios will scan, or **BLE only** when there is no Wi-Fi adapter or node. On **Hardware**, it says **GPS fix**, **GPS searching** or **No GPS**, or **Check adapter** when an adapter does not start. The small screens have no GPS mark at the top, so this is the quickest way to check the GPS.
+The line under the list tells you about the item you are on. On **Wardrive**, it says how many radios will scan, or **BLE only** when there is no Wi-Fi adapter or node. On **Stats**, it says how many of the three sites are linked. On **Hardware**, it says **GPS fix**, **GPS searching** or **No GPS**, or **Check adapter** when an adapter does not start. The small screens have no GPS mark at the top, so this is the quickest way to check the GPS.
+
+If you have not added any upload keys yet, a note says "Add your upload keys under Settings > Keys".
 
 **K2** on the menu asks "Quit Quartermaster?", with **Cancel** chosen. If you move to **Quit** and press **OK**, Quartermaster closes. It stays closed until the Pi starts again.
 
@@ -231,17 +235,41 @@ The line under the list tells you about the item you are on. On **Wardrive**, it
 4. To stop, press **OK**. The question "Stop the wardrive?" shows one choice at a time, with **Stop + save** chosen first. Press **OK** again to save the drive and send it to your upload sites.
 5. To throw a test drive away instead, move the joystick right to **Stop, don't save** and press **OK**. Quartermaster asks "Throw away this wardrive?". Move right to **Throw away** and press **OK**.
 
+After **Stop + save**, a summary shows every number of the wardrive and where its log went. Move the joystick up or down when it does not all fit. **K3** offers **Logs**, **Uploads** and **New wardrive**. **OK** or **K2** goes back to the menu.
+
 | Waveshare 1.44inch LCD HAT | Waveshare 1.3inch LCD HAT |
 | --- | --- |
 | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/diy/128/stop.png" width="256" alt="The stop question on the 1.44inch HAT with Stop + save chosen"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/diy/240/stop.png" width="240" alt="The stop question on the 1.3inch HAT with Stop + save chosen"> |
 
 ### Upload keys
 
-Open **Keys** and press **OK** on **Phone / PC setup**. Scan the QR code with your phone, on the same network as the Pi, and paste your keys into the page that opens. On a computer, press **K3** and choose **Address and PIN**. The Pi uses the Wi-Fi network you gave Raspberry Pi Imager. To join another one, such as your phone's hotspot, log in and run `sudo nmtui`. See [[Logs and uploads|Logs-and-uploads]].
+**Keys** is in **Settings**, the setting before **About**: open **Settings**, move the joystick up twice and press **OK**. Before 1.4.17, Keys was an item of the menu.
+
+Press **OK** on **Phone / PC setup**. Scan the QR code with your phone, on the same network as the Pi, and paste your keys into the page that opens. On a computer, press **K3** and choose **Address and PIN**. The Pi uses the Wi-Fi network you gave Raspberry Pi Imager. To join another one, such as your phone's hotspot, log in and run `sudo nmtui`. See [[Logs and uploads|Logs-and-uploads]].
+
+Under the list, the Keys screen shows whether the key you are on is saved (its last characters, or **Not set**) and what its last test said. In Settings, the **Keys** setting says how many of the 3 sites have a key, such as **1 of 3 set**.
+
+### Stats
+
+**Stats** shows your own numbers and ranks on WiGLE, WDGWars and Wardrift. Choose **Stats** on the menu. It has four pages: all three sites first, then one page for each site. The pages have their own layout on both HATs.
+
+- Move the joystick left or right to go through the four pages. The dots beside the title show which page you are on.
+- On the first page, move up or down to choose a site, and press **OK** to open its page.
+- On the page of a site, move up or down to scroll through its numbers.
+- **K3** offers **Refresh**, which asks the sites again. On the Wardrift page it also offers **Sign out**. After Wardrift ended the sign-in, it offers **Erase** instead, which erases your Wardrift name and the saved Wardrift numbers from the Pi.
+
+WiGLE and WDGWars answer with the keys you saved under **Settings > Keys**. Wardrift asks you to sign in once, because its upload key cannot read stats. Press **OK** on the Wardrift page, then type your username and your password with the keyboard that **K3** opens. Your password goes to Wardrift only and is never saved. Only the sign-in is kept on the Pi.
+
+The sites are asked only while Stats is open, and the Pi must be online. Without a network, the pages show the numbers they read last. [[Stats]] explains every number and every mark.
+
+| Waveshare 1.44inch LCD HAT | Waveshare 1.3inch LCD HAT |
+| --- | --- |
+| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/diy/128/stats.png" width="256" alt="Stats on the 1.44inch HAT, the first page: WiGLE with 48,211 Wi-Fi, WDGWars with 39,174 found and Wardrift with 41,077 networks"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/diy/240/stats.png" width="240" alt="Stats on the 1.3inch HAT, the first page: the three sites with their main numbers and how much each grew this week"> |
+| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/diy/128/stats-wigle.png" width="256" alt="The WiGLE page of Stats on the 1.44inch HAT: 48,211 Wi-Fi networks, then the world rank, the month rank and this month against last month"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/diy/240/stats-wigle.png" width="240" alt="The WiGLE page of Stats on the 1.3inch HAT: 48,211 Wi-Fi networks, the ranks, this month against last month and the first three of the six numbers"> |
 
 ### The Node menu and the 6 GHz node modes
 
-**Node**, the last item of the menu, lists **My nodes**, **Flash a node**, **Biscuit node** and **JCMK node**. **My nodes** and **Flash a node** show the CardputerZero layout. Both node modes have their own layout on the square screens.
+**Node**, the last item of the menu, lists **My nodes**, **Flash a node**, **Biscuit node** and **JCMK node**. Every node screen has its own layout on both HATs: the Node menu, **My nodes** with the state of each node, a node's screen, **Flash a node**, flashing with its progress bar, adding a wireless node, and both node modes. When flashing ends and the board is back as a node, **OK** adds it and **My nodes** opens with it. **K2** leaves it for later.
 
 With a 6 GHz USB adapter, the Pi can be the 6 GHz node of a Biscuit, Biscuit Pro or Biscuit Ultra, or of justcallmekoko's ESP32 Dual Band Wardriver in Core mode.
 
@@ -253,6 +281,8 @@ With a 6 GHz USB adapter, the Pi can be the 6 GHz node of a Biscuit, Biscuit Pro
 | Waveshare 1.44inch LCD HAT | Waveshare 1.3inch LCD HAT |
 | --- | --- |
 | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/diy/128/node-menu.png" width="256" alt="The Node menu on the 1.44inch HAT: My nodes, Flash a node, Biscuit node and JCMK node"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/diy/240/node-menu.png" width="240" alt="The Node menu on the 1.3inch HAT: My nodes, Flash a node, Biscuit node and JCMK node"> |
+| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/diy/128/nodes.png" width="256" alt="My nodes on the 1.44inch HAT: a new node and a node of your own, with a line under the list that says OK adds the new node"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/diy/240/nodes.png" width="240" alt="My nodes on the 1.3inch HAT: a new node to add, and a node that scans"> |
+| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/diy/128/flashed.png" width="256" alt="Flashing done on the 1.44inch HAT: OK adds the node"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/diy/240/flashed.png" width="240" alt="Flashing done on the 1.3inch HAT: OK adds the node"> |
 | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/diy/128/biscuit-node.png" width="256" alt="Biscuit Node on the 1.44inch HAT while it scans: 148 networks heard on 6 GHz, 131 sent and 17 waiting"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/diy/240/biscuit-node.png" width="240" alt="Biscuit Node on the 1.3inch HAT while it scans: 148 networks heard on 6 GHz, 131 sent and 17 waiting"> |
 | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/diy/128/jcmk-node.png" width="256" alt="JCMK Node on the 1.44inch HAT while it scans: 96 networks heard on 6 GHz, 88 sent and 4 waiting"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/diy/240/jcmk-node.png" width="240" alt="JCMK Node on the 1.3inch HAT while it scans: 96 networks heard on 6 GHz, 88 sent and 4 waiting"> |
 
@@ -265,7 +295,7 @@ Stop the wardrive before you switch the Pi off, so that its log is saved and sen
 | | CardputerZero version | DIY version |
 | --- | --- | --- |
 | Install | From the CardputerZero AppStore (share code **WARD**), or with one command | With a ready SD card image for your HAT, or with the Pi package on Raspberry Pi OS |
-| Package | `quartermaster`, downloaded as `quartermaster.deb` | `quartermaster-pi`, downloaded as `quartermaster-pi_1.4.10_all.deb` |
+| Package | `quartermaster`, downloaded as `quartermaster.deb` | `quartermaster-pi`, downloaded as `quartermaster-pi_1.4.17_all.deb` |
 | Updates | From the AppStore | From the newest Pi release: its package or its image |
 | GPS | A USB GPS, the Cap LoRa-1262, a Grove GPS or gpsd | A USB GPS or gpsd |
 | LoRa mesh and LoRaWAN | With the Cap LoRa-1262 | None |
@@ -300,7 +330,7 @@ Stop the wardrive before you switch the Pi off, so that its log is saved and sen
 
 **Your computer refuses to connect after you flashed the card again.** The Pi made new SSH keys. Run `ssh-keygen -R quartermaster.local` on your computer once, then connect again.
 
-**You forgot your new password.** Write the card again. Writing erases the card. First download your saved drives from the phone setup page under **Keys**. The page lists your 60 newest drives, and it needs only the PIN on the screen, not the password.
+**You forgot your new password.** Write the card again. Writing erases the card. First download your saved drives from the phone setup page under **Settings > Keys**. The page lists your 60 newest drives, and it needs only the PIN on the screen, not the password.
 
 **No GPS fix.** Open **Hardware** and move to the GPS card.
 
@@ -322,7 +352,7 @@ Stop the wardrive before you switch the Pi off, so that its log is saved and sen
 | --- | --- |
 | Restart the Pi once | Restart the Pi with `sudo reboot`. |
 | Update Quartermaster | [Install the new Pi package](#install-the-new-pi-package), then restart the Pi. |
-| Reinstall Quartermaster | Run the commands of step 3 of the [manual install](#install-on-a-card-you-already-use), but type the last one with `--reinstall`: `sha256sum --check SHA256SUMS && sudo apt install --reinstall ./quartermaster-pi_1.4.10_all.deb`. Then restart the Pi. |
+| Reinstall Quartermaster | Run the commands of step 3 of the [manual install](#install-on-a-card-you-already-use), but type the last one with `--reinstall`: `sha256sum --check SHA256SUMS && sudo apt install --reinstall ./quartermaster-pi_1.4.17_all.deb`. Then restart the Pi. |
 | Radio helper not found. Reinstall the Pi package from GitHub. | Run `sudo systemctl enable --now quartermaster-radio.socket`. If the message stays, reinstall the Pi package as the line above shows. |
 
 [[Troubleshooting]] has more.
@@ -349,11 +379,11 @@ The release tag holds the source of this version. On Raspberry Pi OS or Debian T
 
 ```sh
 sudo apt install git python3 dpkg
-git clone --branch pi-v1.4.10 --depth 1 https://github.com/valleytechsolutions/Quartermaster.git
+git clone --branch pi-v1.4.17 --depth 1 https://github.com/valleytechsolutions/Quartermaster.git
 cd Quartermaster
 python3 tools/build_deb.py --target pi
 sudo raspi-config nonint do_spi 0
-sudo apt install ./build/quartermaster-pi_1.4.10_all.deb
+sudo apt install ./build/quartermaster-pi_1.4.17_all.deb
 ```
 
 The Pi package is written to `build/`. Then choose the display setting and the service as in steps 4 and 5 of [Install on a card you already use](#install-on-a-card-you-already-use), and restart the Pi.

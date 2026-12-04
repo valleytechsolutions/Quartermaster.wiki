@@ -1,6 +1,6 @@
 Quartermaster is a wardriving app for the M5Stack CardputerZero and for DIY Raspberry Pi handhelds with a Waveshare 1.44inch or 1.3inch LCD HAT. Plug in your radios and a GPS, press one key, and drive. Quartermaster scans on every radio at the same time, counts each device once, and writes logs in the format WiGLE expects. When the handheld is back online, the logs go to WiGLE, WDGWars and Wardrift by themselves.
 
-This wiki is for **Quartermaster 1.4.18**. The CardputerZero version and the DIY version have their own releases, so their version numbers can differ. The **About** screen shows which version you have. It is the last line of **Settings**.
+This wiki is for **Quartermaster 1.4.19**. The CardputerZero version and the DIY version have their own releases, so their version numbers can differ. The **About** screen shows which version you have. It is the last line of **Settings**.
 
 | CardputerZero | DIY, Waveshare 1.44inch LCD HAT | DIY, Waveshare 1.3inch LCD HAT |
 | --- | --- | --- |
@@ -118,7 +118,7 @@ A proposed RaspyJack menu entry opens the installed Quartermaster app on Cardput
 ## Downloads
 
 - **CardputerZero:** the AppStore, share code **WARD**, or the [CardputerZero package](https://github.com/valleytechsolutions/Quartermaster/releases/latest), the GitHub release with the **Latest** badge. This package is only for the CardputerZero.
-- **DIY Raspberry Pi:** the release [Quartermaster 1.4.18 DIY for Raspberry Pi](https://github.com/valleytechsolutions/Quartermaster/releases/tag/pi-v1.4.18), with a ready SD card image for each HAT and the Pi package.
+- **DIY Raspberry Pi:** the release [Quartermaster 1.4.19 DIY for Raspberry Pi](https://github.com/valleytechsolutions/Quartermaster/releases/tag/pi-v1.4.19), with a ready SD card image for each HAT and the Pi package.
 - **Nodes:** the [Quartermaster Node web flasher](https://valleytechsolutions.github.io/Quartermaster/flasher/), for ESP32-C5, C3, C6 and S3 boards, in Chrome or Edge on a computer or Chrome on Android.
 
 [Project README](https://github.com/valleytechsolutions/Quartermaster#readme) · [[Credits and license|Credits]]

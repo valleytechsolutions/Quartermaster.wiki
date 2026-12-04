@@ -47,7 +47,7 @@ The settings folder, `~/.config/quartermaster`, holds:
 - **Safe after a crash.** After a crash or a power cut, Quartermaster finishes that log the next time it opens, and says "Finished the log of your last wardrive."
 - **Very long drives.** Quartermaster keeps at most 25,000 devices in memory, or 35,000 with **Full track**. Then a device that has not been heard for 2 minutes is let go. It stays in the log and the summary. If it is heard again later, it counts as a new device, so the counters and the summary can list it twice.
 
-Every log starts with a line that names the app and the device, such as `WigleWifi-1.6,appRelease=Quartermaster 1.4.18,model=CardputerZero,...`.
+Every log starts with a line that names the app and the device, such as `WigleWifi-1.6,appRelease=Quartermaster 1.4.19,model=CardputerZero,...`.
 
 ## The Logs screen
 

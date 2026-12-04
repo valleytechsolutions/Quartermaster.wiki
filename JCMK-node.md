@@ -2,7 +2,7 @@ JCMK node mode makes Quartermaster a **6 GHz node** for [justcallmekoko](https:/
 
 Quartermaster joins the core as an **external 6 GHz node**, as justcallmekoko's own Pager node does (the C5 Wardriver node payload for the Hak5 Pager, in his [Hak5 Pager payloads](https://github.com/justcallmekoko/wifipineapplepager-payloads)). The core lists it on its **Nodes** screen as **6G EXT**.
 
-This page is for Quartermaster 1.4.18, on the CardputerZero and on a DIY Raspberry Pi. JCMK node mode is new in 1.4.10. For an overview of both node modes, see [[6 GHz node mode|6-GHz-node-mode]].
+This page is for Quartermaster 1.4.19, on the CardputerZero and on a DIY Raspberry Pi. JCMK node mode is new in 1.4.10. For an overview of both node modes, see [[6 GHz node mode|6-GHz-node-mode]].
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/jcmk.png" width="320" alt="The JCMK Node screen before the node is started: what to do, with the JCMK logo">
@@ -228,7 +228,7 @@ The chip matters, not the brand. Different versions sold under the same name can
 | The Node menu says **Stopped** | Open **Node > JCMK node** and read the red message. See [When node mode cannot run](#when-node-mode-cannot-run). |
 | "No 6 GHz channels on the USB adapter" on a Pi | Set the Pi's own Wi-Fi country. See [On a DIY Raspberry Pi](#on-a-diy-raspberry-pi). |
 | A wardrive or Recon will not start | Node mode is on. Open **Node > JCMK node** and press **OK** to stop it (**S** while it lists cores). |
-| There is no **Node** tile, or no **JCMK node** in it | You have a version older than 1.4.10. Check **Settings > About**, and update to 1.4.18. |
+| There is no **Node** tile, or no **JCMK node** in it | You have a version older than 1.4.10. Check **Settings > About**, and update to 1.4.19. |
 
 If you report a problem, attach `~/quartermaster/errors.log` and say which Dual Band Wardriver firmware and which adapter you use. [Quartermaster issues](https://github.com/valleytechsolutions/Quartermaster/issues)
 

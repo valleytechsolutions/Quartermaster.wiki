@@ -1,4 +1,4 @@
-This page lists every setting in Quartermaster 1.4.19 and explains themes, alert tones, Drive Alerts, Recon, adult devices, Flock camera detection, Deep scan and Power guard. It is written for the CardputerZero first. The last part, **On a DIY Pi**, says what is different on a Raspberry Pi with a Waveshare HAT.
+This page lists every setting in Quartermaster 1.4.23 and explains themes, alert tones, Drive Alerts, Recon, adult devices, Flock camera detection, Deep scan and Power guard. It is written for the CardputerZero first. The last part, **On a DIY Pi**, says what is different on a Raspberry Pi with a Waveshare HAT.
 
 The defaults work well. You only need to change a setting when you want something different.
 
@@ -135,6 +135,7 @@ See [How Drive Alerts work](#how-drive-alerts-work) below for how alerts work.
 | **Alert from** | **Medium evidence**, Strong only, Weak hints | The evidence needed before Recon alerts you. |
 | **Alert sound** | **On**, Off | Turns Recon sounds on or off. Flock, body camera and adult device alerts use their tones from **Alert me about**. Other alerts use the Recon beep. |
 | **Watch list** | A list | The kinds of device Recon looks for. By default 14 of 17: all but Proximity beacons, Smart speakers and Adult devices. |
+| **Fox hunt sound** | **Medium**, Loud, Quiet, Off | How loud a [fox hunt](#fox-hunt) beeps. **V** changes it during a hunt. |
 
 ## SCREEN
 
@@ -241,7 +242,7 @@ Turn Drive Alerts on or off with **Settings > Alerts while wardriving**. They ar
 
 ![Alert me about: each kind with its tone and switch](https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/alert-types.png)
 
-Fresh settings use **Crow caw** for Flock cameras, **Siren** for Axon body cams, **Ping** for Meta glasses, **Oo la la** for adult devices and **Blip** for the other kinds. An upgrade keeps every saved tone. The one exception: if adult devices still have **Wolf whistle**, their old tone, 1.4.19 gives them **Oo la la**.
+Fresh settings use **Crow caw** for Flock cameras, **Siren** for Axon body cams, **Ping** for Meta glasses, **Oo la la** for adult devices and **Blip** for the other kinds. An upgrade keeps every saved tone. The one exception: if adult devices still have **Wolf whistle**, their old tone, 1.4.23 gives them **Oo la la**.
 
 ### The 17 alert tones
 
@@ -318,7 +319,7 @@ Recon is a separate mode that only looks for cameras, trackers and other surveil
 1. On the menu, press **R**. The first screen shows your radios, how many kinds it watches, the GPS and where flagged devices are logged.
 2. To pick what Recon looks for, press **T** before you start. In the watch list, **OK** turns a kind on or off, and **A** turns all on.
 3. Press **Space** or **OK** to start.
-4. Press **OK** on a device for its details. Press **OK** again for the signal finder: a big meter to walk toward the device.
+4. Press **OK** on a device for its details. Press **OK** again to [fox hunt](#fox-hunt) it, or **T** for the signal finder: a big meter to walk toward the device while Recon keeps running.
 
 | Key | What it does |
 | --- | --- |
@@ -327,7 +328,9 @@ Recon is a separate mode that only looks for cameras, trackers and other surveil
 | **A** | Show only flagged devices, or all devices heard |
 | **S** | Sort by threat, signal or most recent |
 | **OK** | Details of a device |
-| **OK** again (in details) | The signal finder. **R** resets the peak. |
+| **H** | Fox hunt the device the list has chosen |
+| **OK** again (in details) | Fox hunt the device |
+| **T** (in details) | The signal finder. **R** resets the peak. |
 | **Esc** | Back to the menu. Recon keeps running. |
 
 ![Recon with four flagged devices](https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/recon.png)
@@ -337,6 +340,39 @@ Each match is graded as a **Weak indicator**, **Medium evidence** or **Strong si
 On other screens, a Recon alert shows as a card at the bottom (or top), like Drive Alerts. **Del** hides it. A device that stays nearby alerts once, and again only after it has been gone for 15 minutes, or when it starts to follow you. Recon uses the Flock, body camera and adult device tones and mutes from **Alert me about**. Other kinds use the Recon beep. **Settings > Alert sound** turns Recon sounds on or off.
 
 Recon and Drive Alerts save their findings in separate files on the device. See [[Logs and uploads|Logs-and-uploads]].
+
+## Fox hunt
+
+New in 1.4.23. Pick a device in Recon and press **H**, or open its details and press **OK**. Recon stops, so that every radio can listen for that one device, and the fox hunt screen opens. Walk, and watch the heat.
+
+| | |
+| --- | --- |
+| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/fox-hunt-0.png" width="320" alt="Fox hunt at VERY COLD, with snow falling"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/fox-hunt-3.png" width="320" alt="Fox hunt at WARMER, with a sun"> |
+| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/fox-hunt-6.png" width="320" alt="Fox hunt at HOLY MOLY!, with flames and a flashing frame"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/fox-hunt-map.png" width="320" alt="The fox hunt map, with the trail walked and the hottest spot ringed"> |
+
+- **The heat scale** goes **VERY COLD**, **COLD**, **WARM**, **WARMER**, **HOT**, **VERY HOT** and **HOLY MOLY!** The big word says where you are, the gauge and the small arrow over the scale show how far through that level, and every level has its own look: snow when it is very cold, a sun when it is warm, heat haze when it is hot, flames when it is very hot, and a flashing frame when you are right on top of it.
+- **Up close**, **HOLY MOLY!** has a bar of its own that fills from **STEPS AWAY** through **WITHIN REACH** to **RIGHT HERE**, so the last few steps still tell you hotter or colder.
+- **The beeps** come faster and higher as you get closer, from one slow beep every second and a half to nearly a steady tone, and a short fanfare plays when you reach **HOLY MOLY!** No sound means the device is not being heard. **V** goes through Medium, Loud, Quiet and Off.
+- **The numbers**: the smoothed signal in dBm, whether it is getting **WARMER** or **COLDER**, and the strongest signal so far. With a GPS fix, the peak line also says how far away and in which direction the hottest spot is. **R** resets the peak and the trail.
+- **The map** (**M**): with a GPS fix, every few meters you walk is drawn, north up, in the color of the heat heard there. A ring marks the hottest spot, and a dotted line leads from you to it. Walk a loop around the area and the map shows which side is hot.
+- **D** lists the radios that listen and how often each hears the device. **Esc** ends the hunt and starts Recon again.
+
+Which radios listen:
+
+- **A Wi-Fi device** is heard best by a USB adapter, such as an AC1200, in monitor mode on the device's own channel, which hears every beacon it sends, about ten a second. The hunt sets this up by itself, whatever **Deep scan** is set to, and puts the adapter back when it ends. Every other adapter that covers the device's band scans for it too, the built-in Wi-Fi included.
+- **A Bluetooth device** is heard by the built-in Bluetooth and by any USB Bluetooth adapter at once, read ten times a second.
+- The radio that hears the device most often steers the meter. If it goes quiet, the next one takes over. An adapter plugged in or pulled out during a hunt joins or leaves it within a few seconds.
+
+Good to know:
+
+- Readings are smoothed, so the meter moves about a second after you do. Turn slowly, and stop for a moment when it changes.
+- Your body blocks the signal. If it gets colder when you turn around, the device is behind you.
+- Wi-Fi devices send louder than Bluetooth ones, so their levels sit higher: **HOLY MOLY!** starts at -40 dBm for Wi-Fi and -48 dBm for Bluetooth.
+- Phones, AirTags and many trackers change their Bluetooth address every 15 minutes or so. When such a device goes quiet for 6 seconds, the screen says **SEARCHING** and the hunt listens for a new address that advertises just as the device did. When it finds one, it says "It changed its address. Still following it." If several lookalikes are around, it waits for the one whose signal matches the last reading.
+- The fox hunt only listens. Nothing is sent to the device.
+- On a DIY Pi, **OK** twice in Recon still opens the signal finder. The fox hunt comes to the square screens in a later version.
+
+The fox hunt follows [ChimeraBLE](https://github.com/MatthewKuKanich/ChimeraBLE) by Matthew Kukanich and the Fox Hunt of [POOM](https://github.com/The-POOM/the_poom). See [[Credits]].
 
 ## Adult devices
 

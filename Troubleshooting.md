@@ -1,4 +1,4 @@
-Something not working? Start at the top of this page. Most problems show up on the **Hardware** screen, in plain words. This page is for Quartermaster 1.4.19, on the CardputerZero first. The part **On a DIY Pi** near the end covers the Raspberry Pi.
+Something not working? Start at the top of this page. Most problems show up on the **Hardware** screen, in plain words. This page is for Quartermaster 1.4.23, on the CardputerZero first. The part **On a DIY Pi** near the end covers the Raspberry Pi.
 
 ## Start here
 
@@ -382,7 +382,7 @@ On a ready image, `cat /etc/quartermaster/image-release` also shows the HAT the 
 | --- | --- |
 | Restart the Pi once, such as "Restart the Pi once so the new permission applies." | Restart the Pi with `sudo reboot`. |
 | Update Quartermaster | Install the newest Pi package: run only step 3 of [Assemble and install manually](https://github.com/valleytechsolutions/Quartermaster/blob/main/docs/diy.md#assemble-and-install-manually), then restart the Pi. |
-| Reinstall Quartermaster | Run the commands of step 3 of [Assemble and install manually](https://github.com/valleytechsolutions/Quartermaster/blob/main/docs/diy.md#assemble-and-install-manually), but type the last one with `--reinstall`: `sha256sum --check SHA256SUMS && sudo apt install --reinstall ./quartermaster-pi_1.4.19_all.deb`. Then restart the Pi. Without `--reinstall`, apt does nothing when this version is already installed. |
+| Reinstall Quartermaster | Run the commands of step 3 of [Assemble and install manually](https://github.com/valleytechsolutions/Quartermaster/blob/main/docs/diy.md#assemble-and-install-manually), but type the last one with `--reinstall`: `sha256sum --check SHA256SUMS && sudo apt install --reinstall ./quartermaster-pi_1.4.23_all.deb`. Then restart the Pi. Without `--reinstall`, apt does nothing when this version is already installed. |
 | Radio helper not found. Reinstall the Pi package from GitHub. | Run `sudo systemctl enable --now quartermaster-radio.socket`. If the message stays, reinstall the Pi package as the line above shows. |
 
 ## Asking for help

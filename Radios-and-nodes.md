@@ -1,6 +1,6 @@
 Quartermaster finds your radios by itself and scans on all of them at the same time. This page covers Wi-Fi adapters and bands, the **Node** menu, your own ESP32 nodes (plugged in or wireless), Quartermaster as a 6 GHz node of a Biscuit or a Dual Band Wardriver, aircraft, and LoRa mesh.
 
-It is written for Quartermaster 1.4.19. To see your version, open **Settings** and go to its last line, **About**. An older version may not have the **Node** tile yet. See [Older versions](#older-versions).
+It is written for Quartermaster 1.4.23. To see your version, open **Settings** and go to its last line, **About**. An older version may not have the **Node** tile yet. See [Older versions](#older-versions).
 
 | Radio | What it adds | CardputerZero | DIY Raspberry Pi |
 | --- | --- | --- | --- |
@@ -140,7 +140,7 @@ On a DIY Pi, every node screen has its own layout on both HATs: the Node menu, *
 
 ### Older versions
 
-The CardputerZero AppStore can give you an older version than 1.4.19. In versions before 1.4.10, **Nodes**, **Flash a node** and **Biscuit node** are in **Settings**. From 1.4.0, the last tile of the menu is **Biscuit Node**, with the key **B**. JCMK node mode is new in 1.4.10. Before 1.4.17, a flashed board is added under **Node > My nodes**, not from the flashing screen. On a DIY Pi, **My nodes**, a node's screen, **Flash a node**, the flashing screen and adding a wireless node then show the CardputerZero layout. To update, see [[CardputerZero installation|CardputerZero-installation]], or get the [newest CardputerZero package](https://github.com/valleytechsolutions/Quartermaster/releases/latest) (AppStore share code **WARD**). For a DIY Pi, see the [Raspberry Pi release pi-v1.4.19](https://github.com/valleytechsolutions/Quartermaster/releases/tag/pi-v1.4.19) and [[DIY Raspberry Pi|DIY-Raspberry-Pi]].
+The CardputerZero AppStore can give you an older version than 1.4.23. In versions before 1.4.10, **Nodes**, **Flash a node** and **Biscuit node** are in **Settings**. From 1.4.0, the last tile of the menu is **Biscuit Node**, with the key **B**. JCMK node mode is new in 1.4.10. Before 1.4.17, a flashed board is added under **Node > My nodes**, not from the flashing screen. On a DIY Pi, **My nodes**, a node's screen, **Flash a node**, the flashing screen and adding a wireless node then show the CardputerZero layout. To update, see [[CardputerZero installation|CardputerZero-installation]], or get the [newest CardputerZero package](https://github.com/valleytechsolutions/Quartermaster/releases/latest) (AppStore share code **WARD**). For a DIY Pi, see the [Raspberry Pi release pi-v1.4.23](https://github.com/valleytechsolutions/Quartermaster/releases/tag/pi-v1.4.23) and [[DIY Raspberry Pi|DIY-Raspberry-Pi]].
 
 ## ESP32 nodes
 
@@ -176,7 +176,7 @@ Good to know:
 
 - **Bluetooth** on a node halves its time for Wi-Fi. Boards without extra memory (PSRAM), such as the Stamp-C5, may scan Wi-Fi only.
 - **Power:** a node takes about 150 mA, and up to 350 mA. Wireless nodes take no power from the CardputerZero or the Pi at all.
-- The node firmware that comes with Quartermaster 1.4.19 is version **1.2.1**. **Node > Flash a node** offers the update.
+- The node firmware that comes with Quartermaster 1.4.23 is version **1.2.1**. **Node > Flash a node** offers the update.
 
 ## Flash a node
 
@@ -445,7 +445,7 @@ The cap only fits the CardputerZero. A DIY Pi has no **LoRa mesh** setting, no *
 
 1. Nothing to install.
 2. Restart the CardputerZero once after the first install.
-3. Fit the cap **before** you switch on. Quartermaster checks once, when it opens, that the radio on the cap answers.
+3. Fit the cap. Quartermaster checks that the radio on the cap answers when it opens, and on **Auto** it keeps looking while the cap is not found: a cap fitted while Quartermaster runs is found within about 10 seconds, during a wardrive too, and says "LoRa cap found". The wardrive then listens on it, whichever GPS gives the position, such as a USB GPS. M5Stack does not make its caps for plugging in while switched on, so fit it with the Cardputer off when you can.
 4. **Settings > LoRa mesh** is on **Auto**, so every wardrive listens when the cap was found. **On** always listens and says when the cap is missing. **Off** never listens.
 5. Set **Settings > Country**. Quartermaster asks the first time you start a wardrive with the cap.
 
@@ -498,6 +498,19 @@ LoRaWAN is used by sensors and meters that report over long distances. It is off
 3. Wardrive with the cap. Quartermaster also listens for LoRaWAN messages for 30 seconds after each Meshtastic and MeshCore turn.
 
 Quartermaster alerts once per network operator, such as The Things Network, Helium or a utility, not once per device. The content stays encrypted and is never read. LoRaWAN devices are not written to the mesh file and are not uploaded. It listens on one channel and one data rate only (903.9 MHz in the US, 868.1 MHz in Europe, 916.8 MHz in Australia, New Zealand and Brazil, 922.1 MHz in South Korea), so networks that use other channels or slower rates may not be heard.
+
+## Plugging in and pulling out during a wardrive
+
+From 1.4.23 you can plug in or pull out a device while a wardrive runs. The wardrive keeps going, and a short notice says what changed:
+
+| Device | Pulled out | Plugged back in |
+| --- | --- | --- |
+| A USB Wi-Fi adapter | "MT7921AU adapter removed." Its channels go to the adapters that are left. | "MT7921AU adapter plugged in." It scans within a few seconds. |
+| The GPS | "GPS lost. Rows wait for a fix." | "GPS found." Any GPS that is plugged in is used. |
+| The RTL-SDR stick | "RTL-SDR stick removed. Aircraft paused." | "RTL-SDR stick plugged in." Aircraft are heard again within about 5 seconds. |
+| The Cap LoRa-1262 | "LoRa cap removed. LoRa paused." | "LoRa cap found. Mesh nodes are logged." LoRa listens again within about 5 seconds. |
+
+The notice names the adapter by its chip, as the Hardware screen does. When several devices change at once, such as a USB hub pulled out, the notice says "3 devices changed. See Hardware." What a device heard before it was pulled out stays in the wardrive.
 
 ## More help
 

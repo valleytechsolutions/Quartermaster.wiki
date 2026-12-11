@@ -1,6 +1,6 @@
 Quartermaster finds your radios by itself and scans on all of them at the same time. This page covers Wi-Fi adapters and bands, the **Node** menu, your own ESP32 nodes (plugged in or wireless), Quartermaster as a 6 GHz node of a Biscuit or a Dual Band Wardriver, aircraft, and LoRa mesh.
 
-It is written for Quartermaster 1.4.23. To see your version, open **Settings** and go to its last line, **About**. An older version may not have the **Node** tile yet. See [Older versions](#older-versions).
+It is written for Quartermaster 1.5.2. To see your version, open **Settings** and go to its last line, **About**. An older version may not have the **Node** tile yet. See [Older versions](#older-versions).
 
 | Radio | What it adds | CardputerZero | DIY Raspberry Pi |
 | --- | --- | --- | --- |
@@ -11,6 +11,7 @@ It is written for Quartermaster 1.4.23. To see your version, open **Settings** a
 | A 6 GHz USB adapter in node mode | Quartermaster becomes the 6 GHz node of a Biscuit or a Dual Band Wardriver | Yes | Yes |
 | RTL-SDR stick (RTL2832U) | Aircraft (ADS-B) | Yes | Yes |
 | M5Stack Cap LoRa-1262 | Meshtastic and MeshCore nodes, LoRaWAN alerts, and a GPS | Yes | No. The cap only fits the CardputerZero. |
+| USB-EXPANSION board on the top port | One more USB socket. See [[Top port USB board|Top-port-USB-board]]. | Yes | No. A Pi has no top port. |
 | GPS | The position of everything you log | A USB GPS, gpsd, the Cap LoRa-1262 or a Grove GPS unit | A USB GPS or gpsd |
 
 ## Check your radios on the Hardware screen
@@ -140,7 +141,7 @@ On a DIY Pi, every node screen has its own layout on both HATs: the Node menu, *
 
 ### Older versions
 
-The CardputerZero AppStore can give you an older version than 1.4.23. In versions before 1.4.10, **Nodes**, **Flash a node** and **Biscuit node** are in **Settings**. From 1.4.0, the last tile of the menu is **Biscuit Node**, with the key **B**. JCMK node mode is new in 1.4.10. Before 1.4.17, a flashed board is added under **Node > My nodes**, not from the flashing screen. On a DIY Pi, **My nodes**, a node's screen, **Flash a node**, the flashing screen and adding a wireless node then show the CardputerZero layout. To update, see [[CardputerZero installation|CardputerZero-installation]], or get the [newest CardputerZero package](https://github.com/valleytechsolutions/Quartermaster/releases/latest) (AppStore share code **WARD**). For a DIY Pi, see the [Raspberry Pi release pi-v1.4.23](https://github.com/valleytechsolutions/Quartermaster/releases/tag/pi-v1.4.23) and [[DIY Raspberry Pi|DIY-Raspberry-Pi]].
+The CardputerZero AppStore can give you an older version than 1.5.2. In versions before 1.4.10, **Nodes**, **Flash a node** and **Biscuit node** are in **Settings**. From 1.4.0, the last tile of the menu is **Biscuit Node**, with the key **B**. JCMK node mode is new in 1.4.10. Before 1.4.17, a flashed board is added under **Node > My nodes**, not from the flashing screen. On a DIY Pi, **My nodes**, a node's screen, **Flash a node**, the flashing screen and adding a wireless node then show the CardputerZero layout. To update, see [[CardputerZero installation|CardputerZero-installation]], or get the [newest CardputerZero package](https://github.com/valleytechsolutions/Quartermaster/releases/latest) (AppStore share code **WARD**). For a DIY Pi, see the [Raspberry Pi release pi-v1.5.2](https://github.com/valleytechsolutions/Quartermaster/releases/tag/pi-v1.5.2) and [[DIY Raspberry Pi|DIY-Raspberry-Pi]].
 
 ## ESP32 nodes
 
@@ -176,7 +177,7 @@ Good to know:
 
 - **Bluetooth** on a node halves its time for Wi-Fi. Boards without extra memory (PSRAM), such as the Stamp-C5, may scan Wi-Fi only.
 - **Power:** a node takes about 150 mA, and up to 350 mA. Wireless nodes take no power from the CardputerZero or the Pi at all.
-- The node firmware that comes with Quartermaster 1.4.23 is version **1.2.1**. **Node > Flash a node** offers the update.
+- The node firmware that comes with Quartermaster 1.5.2 is version **1.2.1**. **Node > Flash a node** offers the update.
 
 ## Flash a node
 
@@ -501,7 +502,7 @@ Quartermaster alerts once per network operator, such as The Things Network, Heli
 
 ## Plugging in and pulling out during a wardrive
 
-From 1.4.23 you can plug in or pull out a device while a wardrive runs. The wardrive keeps going, and a short notice says what changed:
+From 1.5.2 you can plug in or pull out a device while a wardrive runs. The wardrive keeps going, and a short notice says what changed:
 
 | Device | Pulled out | Plugged back in |
 | --- | --- | --- |

@@ -1,4 +1,4 @@
-**Quartermaster 1.4.23**
+**Quartermaster 1.5.2**
 
 - [[Home]]
 
@@ -11,6 +11,7 @@
 
 - [[First drive and controls|First-drive-and-controls]]
 - [[Radios and nodes|Radios-and-nodes]]
+- [[Top port USB board|Top-port-USB-board]]
 - [[Settings and alerts|Settings-and-alerts]]
 - [[Logs and uploads|Logs-and-uploads]]
 - [[Stats]]

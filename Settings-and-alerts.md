@@ -1,4 +1,4 @@
-This page lists every setting in Quartermaster 1.4.23 and explains themes, alert tones, Drive Alerts, Recon, adult devices, Flock camera detection, Deep scan and Power guard. It is written for the CardputerZero first. The last part, **On a DIY Pi**, says what is different on a Raspberry Pi with a Waveshare HAT.
+This page lists every setting in Quartermaster 1.5.2 and explains themes, alert tones, Drive Alerts, Recon, adult devices, Flock camera detection, Deep scan and Power guard. It is written for the CardputerZero first. The last part, **On a DIY Pi**, says what is different on a Raspberry Pi with a Waveshare HAT.
 
 The defaults work well. You only need to change a setting when you want something different.
 
@@ -115,7 +115,7 @@ See [How Drive Alerts work](#how-drive-alerts-work) below for how alerts work.
 | Setting | Choices | What it does |
 | --- | --- | --- |
 | **Alerts while wardriving** | **On**, Off | Warns you about the devices you pick while you wardrive, from what the scan already hears. |
-| **Alert me about** | A list | Which kinds of device alert, and the tone of each. By default 4 of 21: Flock cameras, Axon body cams, Meta glasses and My alerts. |
+| **Alert me about** | A list | Which kinds of device alert, and the tone of each. By default 5 of 22: Flock cameras, Axon body cams, Meta glasses, My alerts and KARR car alarms. |
 | **Alert tones** | **On**, Off | Off shows alerts on screen without a sound. |
 | **Tone volume** | Loud, **Medium**, Quiet | How loud alert tones play, in wardrive alerts and in Recon. |
 | **Alert position** | **Bottom**, Top | Where alert banners show, in wardrive alerts and in Recon. |
@@ -134,7 +134,7 @@ See [How Drive Alerts work](#how-drive-alerts-work) below for how alerts work.
 | **Show devices from** | **Weak hints**, Medium evidence, Strong only | The weakest evidence listed in Recon. |
 | **Alert from** | **Medium evidence**, Strong only, Weak hints | The evidence needed before Recon alerts you. |
 | **Alert sound** | **On**, Off | Turns Recon sounds on or off. Flock, body camera and adult device alerts use their tones from **Alert me about**. Other alerts use the Recon beep. |
-| **Watch list** | A list | The kinds of device Recon looks for. By default 14 of 17: all but Proximity beacons, Smart speakers and Adult devices. |
+| **Watch list** | A list | The kinds of device Recon looks for. By default 15 of 18: all but Proximity beacons, Smart speakers and Adult devices. |
 | **Fox hunt sound** | **Medium**, Loud, Quiet, Off | How loud a [fox hunt](#fox-hunt) beeps. **V** changes it during a hunt. |
 
 ## SCREEN
@@ -196,9 +196,9 @@ A match is broadcast evidence. It is not proof that a device is recording, who o
 
 ![A Flock camera alert banner on the wardrive screen](https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/wardrive-alert.png)
 
-### The 21 kinds of device
+### The 22 kinds of device
 
-The first 20 are SquachWatch's detection types, with its names and in its order. **Adult devices** is Quartermaster's own.
+The first 20 are SquachWatch's detection types, with its names and in its order. **Adult devices** and **KARR car alarms** are Quartermaster's own.
 
 | Kind | What it covers | Drive Alerts default | In Recon |
 | --- | --- | --- | --- |
@@ -223,6 +223,7 @@ The first 20 are SquachWatch's detection types, with its names and in its order.
 | My alerts | Your own names and addresses | On | Wardrive only |
 | Smart speakers | Sonos, HomePod, and Echo or Google speakers in setup | Off | Off |
 | Adult devices | Connected adult toys and the remotes of LoveSpouse toys. Its alert says ADULT DEVICE. See [Adult devices](#adult-devices) | Off | Off |
+| KARR car alarms | The remote module of a KARR Security car alarm, which car dealers fit to the cars they sell. See [KARR car alarms](#karr-car-alarms) | On | On |
 
 Turn Drive Alerts on or off with **Settings > Alerts while wardriving**. They are on by default.
 
@@ -242,7 +243,7 @@ Turn Drive Alerts on or off with **Settings > Alerts while wardriving**. They ar
 
 ![Alert me about: each kind with its tone and switch](https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/alert-types.png)
 
-Fresh settings use **Crow caw** for Flock cameras, **Siren** for Axon body cams, **Ping** for Meta glasses, **Oo la la** for adult devices and **Blip** for the other kinds. An upgrade keeps every saved tone. The one exception: if adult devices still have **Wolf whistle**, their old tone, 1.4.23 gives them **Oo la la**.
+Fresh settings use **Crow caw** for Flock cameras, **Siren** for Axon body cams, **Ping** for Meta glasses, **Oo la la** for adult devices and **Blip** for the other kinds. An upgrade keeps every saved tone. The one exception: if adult devices still have **Wolf whistle**, their old tone, 1.5.2 gives them **Oo la la**.
 
 ### The 17 alert tones
 
@@ -343,7 +344,7 @@ Recon and Drive Alerts save their findings in separate files on the device. See 
 
 ## Fox hunt
 
-New in 1.4.23. Pick a device in Recon and press **H**, or open its details and press **OK**. Recon stops, so that every radio can listen for that one device, and the fox hunt screen opens. Walk, and watch the heat.
+New in 1.5.2. Pick a device in Recon and press **H**, or open its details and press **OK**. Recon stops, so that every radio can listen for that one device, and the fox hunt screen opens. Walk, and watch the heat.
 
 | | |
 | --- | --- |
@@ -373,6 +374,16 @@ Good to know:
 - On a DIY Pi, **OK** twice in Recon still opens the signal finder. The fox hunt comes to the square screens in a later version.
 
 The fox hunt follows [ChimeraBLE](https://github.com/MatthewKuKanich/ChimeraBLE) by Matthew Kukanich and the Fox Hunt of [POOM](https://github.com/The-POOM/the_poom). See [[Credits]].
+
+## KARR car alarms
+
+**KARR car alarms** covers the remote module of a KARR Security car alarm. Car dealers fit these modules to the cars they sell. This kind is new in 1.5.2 and is on from the start, in Drive Alerts and in Recon. Its alert says **KARR car alarm** and its tone is **Blip**, which you can change in **Settings > Alert me about**.
+
+- A module is known by its Bluetooth name: `QT ` and eight characters for the Bluetooth model, `DR ` and eight characters for the model with Bluetooth and a cellular modem. The pattern comes from the wardriving survey in the paper "BLE Theft Auto" by researchers at UC San Diego.
+- The match is on the name alone, so it is graded medium: another device could use such a name. Quartermaster only listens. It never connects to a module and never sends it anything.
+- A module alerts once it has been heard twice, at least two seconds apart.
+- A car lot can have dozens of them. When more than 15 new ones are heard within a minute, the kind goes quiet for five minutes, as for every kind.
+- An update from an older version switches this kind on once. Switched off after that, it stays off.
 
 ## Adult devices
 

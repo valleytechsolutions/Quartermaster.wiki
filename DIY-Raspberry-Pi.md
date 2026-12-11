@@ -1,4 +1,4 @@
-A Raspberry Pi, a GPS and one of the two Waveshare joystick LCD HATs that RaspyJack uses make a standalone Quartermaster. This page is for the DIY version, **Quartermaster 1.4.23 DIY for Raspberry Pi**. It has the same screens as the CardputerZero version and nearly the same settings, with the joystick and three buttons as controls.
+A Raspberry Pi, a GPS and one of the two Waveshare joystick LCD HATs that RaspyJack uses make a standalone Quartermaster. This page is for the DIY version, **Quartermaster 1.5.2 DIY for Raspberry Pi**. It has the same screens as the CardputerZero version and nearly the same settings, with the joystick and three buttons as controls.
 
 Have an M5Stack CardputerZero instead? See [[CardputerZero installation|CardputerZero-installation]].
 
@@ -29,16 +29,16 @@ Both HATs plug straight onto the 40-pin header and have a joystick and three but
 Each Raspberry Pi release has two ready SD card images, one for each HAT. They start straight into Quartermaster, and you do not need to type any commands.
 
 1. Install the newest [Raspberry Pi Imager](https://www.raspberrypi.com/software/) on your computer.
-2. Download [quartermaster.rpi-imager-manifest](https://github.com/valleytechsolutions/Quartermaster/releases/download/pi-v1.4.23/quartermaster.rpi-imager-manifest) and open it. It is a small file that tells Imager where the two images are. Imager starts with the Quartermaster images in its list.
+2. Download [quartermaster.rpi-imager-manifest](https://github.com/valleytechsolutions/Quartermaster/releases/download/pi-v1.5.2/quartermaster.rpi-imager-manifest) and open it. It is a small file that tells Imager where the two images are. Imager starts with the Quartermaster images in its list.
 
    If opening the file does not start Imager, open Imager yourself. Click **App Options**, then **Edit** beside **Content Repository**. Choose **Use custom file**, pick the file you downloaded and click **Apply & Restart**.
 3. Choose your Pi model and click **Next**.
-4. Click **Quartermaster 1.4.23**, choose the image for your HAT and click **Next**. Imager downloads the image for you.
+4. Click **Quartermaster 1.5.2**, choose the image for your HAT and click **Next**. Imager downloads the image for you.
 
    | Your HAT | Image to choose |
    | --- | --- |
-   | 1.44inch HAT (128×128) | **Quartermaster 1.4.23 for the Waveshare 1.44inch LCD HAT (128×128)** |
-   | 1.3inch HAT (240×240) | **Quartermaster 1.4.23 for the Waveshare 1.3inch LCD HAT (240×240)** |
+   | 1.44inch HAT (128×128) | **Quartermaster 1.5.2 for the Waveshare 1.44inch LCD HAT (128×128)** |
+   | 1.3inch HAT (240×240) | **Quartermaster 1.5.2 for the Waveshare 1.3inch LCD HAT (240×240)** |
 5. Choose your microSD card, 8 GB or more, and click **Next**.
 6. Imager shows its setup pages one after another. Go through them with **Next**. You can leave a page empty, except **Localisation**: there **Next** works only after you choose a city. Fill in these two pages:
    - **Localisation**: choose your capital city. This sets your Wi-Fi country, so the Pi scans every Wi-Fi channel your country allows.
@@ -50,7 +50,7 @@ Each Raspberry Pi release has two ready SD card images, one for each HAT. They s
 7. Write the card. With the Pi powered off, seat the HAT on the 40-pin header with pin 1 lined up, and plug in the GPS. On a Zero, use the micro-USB port marked **USB** for data and **PWR IN** for power.
 8. Put the card in the Pi and switch it on. The first start takes a few minutes, and the Pi may restart once. Then the Quartermaster menu shows on the HAT.
 
-The image files are also in the release, under **Assets**, each named after its HAT: `quartermaster-pi-1.4.23-waveshare-1.44inch-lcd-hat.img.xz` and `quartermaster-pi-1.4.23-waveshare-1.3inch-lcd-hat.img.xz`. You need them only to write a card without the Imager list. See **Flashing an image file yourself** under [Good to know](#good-to-know).
+The image files are also in the release, under **Assets**, each named after its HAT: `quartermaster-pi-1.5.2-waveshare-1.44inch-lcd-hat.img.xz` and `quartermaster-pi-1.5.2-waveshare-1.3inch-lcd-hat.img.xz`. You need them only to write a card without the Imager list. See **Flashing an image file yourself** under [Good to know](#good-to-know).
 
 ### Log in to the Pi
 
@@ -98,15 +98,15 @@ Use these steps instead of a ready image if you want Quartermaster on a card tha
 
 1. With the Pi powered off, line up pin 1 and seat the HAT on the 40-pin header. Plug in the GPS. On a Zero, use the micro-USB port marked **USB** for data and **PWR IN** for power.
 2. For a new build, write **Raspberry Pi OS Lite (Trixie)** to the microSD card. A Zero 2 W, 3B, 3B+ or 4B can use 32-bit or 64-bit. The original Zero W needs 32-bit. In Raspberry Pi Imager, set a username, a network and SSH. If your card already runs Raspberry Pi OS Bookworm with the standard Raspberry Pi repositories, you can install on that card. Start at step 3. [Raspberry Pi OS downloads](https://www.raspberrypi.com/software/operating-systems/)
-3. Start the Pi and log in over SSH with the user you set in Imager, as [Log in to the Pi](#log-in-to-the-pi) shows. Then run these commands on the Pi. The first one makes a folder for this version and moves into it. The others download the Pi package and its checksum from the release [Quartermaster 1.4.23 DIY for Raspberry Pi](https://github.com/valleytechsolutions/Quartermaster/releases/tag/pi-v1.4.23), switch on SPI for the screen, and install the package.
+3. Start the Pi and log in over SSH with the user you set in Imager, as [Log in to the Pi](#log-in-to-the-pi) shows. Then run these commands on the Pi. The first one makes a folder for this version and moves into it. The others download the Pi package and its checksum from the release [Quartermaster 1.5.2 DIY for Raspberry Pi](https://github.com/valleytechsolutions/Quartermaster/releases/tag/pi-v1.5.2), switch on SPI for the screen, and install the package.
 
    ```sh
-   mkdir -p ~/quartermaster-pi-1.4.23 && cd ~/quartermaster-pi-1.4.23
-   release=https://github.com/valleytechsolutions/Quartermaster/releases/download/pi-v1.4.23
-   wget "$release/quartermaster-pi_1.4.23_all.deb" "$release/SHA256SUMS"
+   mkdir -p ~/quartermaster-pi-1.5.2 && cd ~/quartermaster-pi-1.5.2
+   release=https://github.com/valleytechsolutions/Quartermaster/releases/download/pi-v1.5.2
+   wget "$release/quartermaster-pi_1.5.2_all.deb" "$release/SHA256SUMS"
    sudo apt update
    sudo raspi-config nonint do_spi 0
-   sha256sum --check SHA256SUMS && sudo apt install ./quartermaster-pi_1.4.23_all.deb
+   sha256sum --check SHA256SUMS && sudo apt install ./quartermaster-pi_1.5.2_all.deb
    ```
 
    Check that the checksum command reports `OK`. The install only runs when it does. Each version gets its own folder, so the files of an older version are never checked or installed by mistake.
@@ -183,7 +183,7 @@ This keeps your logs, settings and upload keys.
 2. Log in to the Pi and run the commands of step 3 under [Install on a card you already use](#install-on-a-card-you-already-use).
 3. Restart the Pi with `sudo reboot`.
 
-On a ready image, skip steps 4 and 5 there, because the image has already done them. The commands on this page fetch version 1.4.23. The guide of each Pi release has the commands for its own version.
+On a ready image, skip steps 4 and 5 there, because the image has already done them. The commands on this page fetch version 1.5.2. The guide of each Pi release has the commands for its own version.
 
 From 1.4.17, Quartermaster notices when a newer version is installed while it is open. It saves your work, starts the new version by itself and says "Updated from X to Y." During a wardrive, Recon, a flash or node mode it waits: it says "Quartermaster X is installed. It starts when you stop." and restarts once you stop.
 
@@ -295,7 +295,7 @@ Stop the wardrive before you switch the Pi off, so that its log is saved and sen
 | | CardputerZero version | DIY version |
 | --- | --- | --- |
 | Install | From the CardputerZero AppStore (share code **WARD**), or with one command | With a ready SD card image for your HAT, or with the Pi package on Raspberry Pi OS |
-| Package | `quartermaster`, downloaded as `quartermaster.deb` | `quartermaster-pi`, downloaded as `quartermaster-pi_1.4.23_all.deb` |
+| Package | `quartermaster`, downloaded as `quartermaster.deb` | `quartermaster-pi`, downloaded as `quartermaster-pi_1.5.2_all.deb` |
 | Updates | From the AppStore | From the newest Pi release: its package or its image |
 | GPS | A USB GPS, the Cap LoRa-1262, a Grove GPS or gpsd | A USB GPS or gpsd |
 | LoRa mesh and LoRaWAN | With the Cap LoRa-1262 | None |
@@ -352,7 +352,7 @@ Stop the wardrive before you switch the Pi off, so that its log is saved and sen
 | --- | --- |
 | Restart the Pi once | Restart the Pi with `sudo reboot`. |
 | Update Quartermaster | [Install the new Pi package](#install-the-new-pi-package), then restart the Pi. |
-| Reinstall Quartermaster | Run the commands of step 3 of the [manual install](#install-on-a-card-you-already-use), but type the last one with `--reinstall`: `sha256sum --check SHA256SUMS && sudo apt install --reinstall ./quartermaster-pi_1.4.23_all.deb`. Then restart the Pi. |
+| Reinstall Quartermaster | Run the commands of step 3 of the [manual install](#install-on-a-card-you-already-use), but type the last one with `--reinstall`: `sha256sum --check SHA256SUMS && sudo apt install --reinstall ./quartermaster-pi_1.5.2_all.deb`. Then restart the Pi. |
 | Radio helper not found. Reinstall the Pi package from GitHub. | Run `sudo systemctl enable --now quartermaster-radio.socket`. If the message stays, reinstall the Pi package as the line above shows. |
 
 [[Troubleshooting]] has more.
@@ -379,11 +379,11 @@ The release tag holds the source of this version. On Raspberry Pi OS or Debian T
 
 ```sh
 sudo apt install git python3 dpkg
-git clone --branch pi-v1.4.23 --depth 1 https://github.com/valleytechsolutions/Quartermaster.git
+git clone --branch pi-v1.5.2 --depth 1 https://github.com/valleytechsolutions/Quartermaster.git
 cd Quartermaster
 python3 tools/build_deb.py --target pi
 sudo raspi-config nonint do_spi 0
-sudo apt install ./build/quartermaster-pi_1.4.23_all.deb
+sudo apt install ./build/quartermaster-pi_1.5.2_all.deb
 ```
 
 The Pi package is written to `build/`. Then choose the display setting and the service as in steps 4 and 5 of [Install on a card you already use](#install-on-a-card-you-already-use), and restart the Pi.

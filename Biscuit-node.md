@@ -2,7 +2,7 @@ Biscuit node mode makes Quartermaster a **6 GHz node** for a **Biscuit**, **Bisc
 
 Quartermaster joins the Biscuit as a **Hak5 Pager node**. To the Biscuit, it looks and talks like the Biscuit Pager node for the Hak5 Pager by GSHD and [CodeHedge](https://github.com/CodeHedge), so the Biscuit treats every Quartermaster the same way.
 
-This page is for Quartermaster 1.4.23, on the CardputerZero and on a DIY Raspberry Pi. For an overview of both node modes, see [[6 GHz node mode|6-GHz-node-mode]].
+This page is for Quartermaster 1.5.2, on the CardputerZero and on a DIY Raspberry Pi. For an overview of both node modes, see [[6 GHz node mode|6-GHz-node-mode]].
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/biscuit.png" width="320" alt="The Biscuit Node screen before the node is started: what to do, and what the node reports as">
@@ -204,7 +204,7 @@ The chip matters, not the brand. Different versions sold under the same name can
 | The Node menu says **Stopped** | Open **Node > Biscuit node** and read the red message. See [When node mode cannot run](#when-node-mode-cannot-run). |
 | "No 6 GHz channels on the USB adapter" on a Pi | Set the Pi's own Wi-Fi country. See [On a DIY Raspberry Pi](#on-a-diy-raspberry-pi). |
 | A wardrive or Recon will not start | Node mode is on. Open **Node > Biscuit node** and press **OK** to stop it. |
-| There is no **Node** tile, or no **Biscuit node** in it | You have a version older than 1.4.10. Check **Settings > About**. In versions from 1.4.0, the last tile is **Biscuit Node** (key **B**). From 1.2.12, the mode is under **Settings > Biscuit node**. Update to 1.4.23. |
+| There is no **Node** tile, or no **Biscuit node** in it | You have a version older than 1.4.10. Check **Settings > About**. In versions from 1.4.0, the last tile is **Biscuit Node** (key **B**). From 1.2.12, the mode is under **Settings > Biscuit node**. Update to 1.5.2. |
 
 If you report a problem, attach `~/quartermaster/errors.log` and say which Biscuit, which firmware and which adapter you use. [Quartermaster issues](https://github.com/valleytechsolutions/Quartermaster/issues)
 

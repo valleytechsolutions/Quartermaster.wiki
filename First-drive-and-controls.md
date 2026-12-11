@@ -1,4 +1,4 @@
-This page walks you through your first wardrive with Quartermaster 1.4.23: the menu, the GPS, starting a drive and stopping it. It is written for the CardputerZero first. Where a DIY Raspberry Pi works differently, look for the parts marked **On a DIY Pi**.
+This page walks you through your first wardrive with Quartermaster 1.5.2: the menu, the GPS, starting a drive and stopping it. It is written for the CardputerZero first. Where a DIY Raspberry Pi works differently, look for the parts marked **On a DIY Pi**.
 
 You need no extra Wi-Fi adapter to start. The built-in Wi-Fi, the built-in Bluetooth and a GPS are a full wardriver. Quartermaster only listens. It never joins a network and never pairs with a Bluetooth device.
 

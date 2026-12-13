@@ -2,6 +2,8 @@ Quartermaster is a wardriving app for the M5Stack CardputerZero and for DIY Rasp
 
 This wiki is for **Quartermaster 1.5.2**. The CardputerZero version and the DIY version have their own releases, so their version numbers can differ. The **About** screen shows which version you have. It is the last line of **Settings**.
 
+Testing the next update? See [[1.5.3 Radio Preview|Radio-1.5.3-preview]] for public LoRa messaging, radio selection, spectrum checks and recording protection. It is an optional hardware-test preview; stable and the stores remain on 1.5.2.
+
 | CardputerZero | DIY, Waveshare 1.44inch LCD HAT | DIY, Waveshare 1.3inch LCD HAT |
 | --- | --- | --- |
 | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/home.png" width="300" alt="The CardputerZero menu: eight tiles, from Wardrive to Node"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/diy/128/menu.png" width="160" alt="The DIY menu on the 1.44inch HAT, with Wardrive chosen"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/diy/240/menu.png" width="160" alt="The DIY menu on the 1.3inch HAT, with Wardrive chosen"> |

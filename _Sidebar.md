@@ -6,6 +6,7 @@
 
 - [[CardputerZero installation|CardputerZero-installation]]
 - [[DIY Raspberry Pi|DIY-Raspberry-Pi]]
+- [[1.5.3 Radio Preview|Radio-1.5.3-preview]]
 
 **Use it**
 

@@ -13,6 +13,7 @@
 - [[First drive and controls|First-drive-and-controls]]
 - [[Radios and nodes|Radios-and-nodes]]
 - [[Top port USB board|Top-port-USB-board]]
+- [[CardConverter V2 integration|CardConverter-V2]]
 - [[Settings and alerts|Settings-and-alerts]]
 - [[Logs and uploads|Logs-and-uploads]]
 - [[Stats]]

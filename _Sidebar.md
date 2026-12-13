@@ -14,6 +14,7 @@
 - [[Radios and nodes|Radios-and-nodes]]
 - [[Top port USB board|Top-port-USB-board]]
 - [[CardConverter V2 integration|CardConverter-V2]]
+- [[BabelFin comparison and bench checks|BabelFin]]
 - [[Settings and alerts|Settings-and-alerts]]
 - [[Logs and uploads|Logs-and-uploads]]
 - [[Stats]]

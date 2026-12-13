@@ -143,9 +143,9 @@ On a DIY Pi, every node screen has its own layout on both HATs: the Node menu, *
 
 The CardputerZero AppStore can give you an older version than 1.5.3. In versions before 1.4.10, **Nodes**, **Flash a node** and **Biscuit node** are in **Settings**. From 1.4.0, the last tile of the menu is **Biscuit Node**, with the key **B**. JCMK node mode is new in 1.4.10. Before 1.4.17, a flashed board is added under **Node > My nodes**, not from the flashing screen. On a DIY Pi, **My nodes**, a node's screen, **Flash a node**, the flashing screen and adding a wireless node then show the CardputerZero layout. To update, see [[CardputerZero installation|CardputerZero-installation]], or get the [newest CardputerZero package](https://github.com/valleytechsolutions/Quartermaster/releases/latest) (AppStore share code **WARD**). For a DIY Pi, see the [Raspberry Pi release pi-v1.5.3](https://github.com/valleytechsolutions/Quartermaster/releases/tag/pi-v1.5.3) and [[DIY Raspberry Pi|DIY-Raspberry-Pi]].
 
-## CardConverter V2 work
+## CardConverter V2 and BabelFin work
 
-The first target is the JustCallMeKoko C5 Flipper adapter. This is planned support, with an unresolved UART direction issue in the published converter mapping. See [[CardConverter V2 integration|CardConverter-V2]] for the pin review, firmware requirements and acceptance steps. A matching connector does not make an accessory a Quartermaster Node.
+The first target is the JustCallMeKoko C5 Flipper adapter. CardConverter V2 and Rabbit-Labs BabelFin publish matching 18-pin routes. The complete connection to the C5 RX/TX pins remains unverified. See [[CardConverter V2 integration|CardConverter-V2]] for the implementation plan and [[BabelFin comparison and bench checks|BabelFin]] for the read-only diagnostic and different auxiliary socket mappings. There is no new live UART mode in this phase.
 
 ## ESP32 nodes
 

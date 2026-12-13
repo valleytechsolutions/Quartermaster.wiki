@@ -1,6 +1,6 @@
 **Stats** shows your own numbers and ranks on WiGLE, WDGWars and Wardrift, right on the handheld. The first page has all three sites. Then each site has a full page of its own. WiGLE and WDGWars are read with the upload keys you already have. Wardrift asks you to sign in once with your Wardrift account.
 
-This page is for Quartermaster 1.5.2, on the CardputerZero and on a DIY Raspberry Pi. It is written for the CardputerZero first. The part **On a DIY Pi** near the end covers the Raspberry Pi.
+This page is for Quartermaster 1.5.3, on the CardputerZero and on a DIY Raspberry Pi. It is written for the CardputerZero first. The part **On a DIY Pi** near the end covers the Raspberry Pi.
 
 > **Which version do you have?** The **About** screen shows it. About is the last line of **Settings**. Stats is new in 1.4.17. Older versions have no Stats. Their menu has a **Keys** tile instead. See [[CardputerZero installation|CardputerZero-installation]] or [[DIY Raspberry Pi|DIY-Raspberry-Pi]] to update.
 
@@ -199,10 +199,10 @@ The Wardrift logo on the Stats pages belongs to [Wardrift](https://wardrift.net)
 - **The pages.** Move the joystick left and right to go through the four pages. The dots beside the title show which page you are on.
 - **The first page.** Move the joystick up and down to choose a site, and press **OK** to open its page. The 1.3inch HAT also has room for how much each site grew this week.
 - **The page of a site.** The numbers are a list. Move the joystick up and down to scroll through it. The gold line at the right edge shows where you are in the list. When the numbers are saved ones, the list starts with the reason and with how old they are.
-- **K3** offers **Refresh**, which is **R** on the CardputerZero. On the Wardrift page it also offers **Sign out**, which is **D**, or **Erase** after Wardrift ended the sign-in. **Pan details** shows the CardputerZero page at its real size. The bottom line of a page names **K3** whenever it has something to offer there.
+- Holding **K3** offers **Refresh**, which is **R** on the CardputerZero. On the Wardrift page it also offers **Sign out**, which is **D**, or **Erase** after Wardrift ended the sign-in. **Pan details** shows the CardputerZero page at its real size. The bottom line of a page names **K3** whenever it has something to offer there.
 - **K2** goes back to the menu.
 
-**Link a site on a Pi.** On the page of a site without a key, **OK** opens **Keys** on the right line. On the Wardrift page, **OK** opens the box for your username, then the box for your password. Press **K3** for the keyboard on the screen, or type on a USB keyboard. On the keyboard, **✓** does what **OK** does. After a wrong password, your username is still in its box, so you only type the password again.
+**Link a site on a Pi.** On the page of a site without a key, **OK** opens **Keys** on the right line. On the Wardrift page, **OK** opens the box for your username, then the box for your password. Hold **K3** for the keyboard on the screen, or type on a USB keyboard. On the keyboard, **✓** does what **OK** does. After a wrong password, your username is still in its box, so you only type the password again.
 
 **Keys** itself is in **Settings**: open **Settings**, move the joystick up twice and press **OK**. Before 1.4.17, Keys was an item of the menu.
 
@@ -255,7 +255,7 @@ Stats says in a short message what went wrong, or what to wait for. Here is what
 
 **K does nothing on the menu.** From 1.4.17, **Keys** is in **Settings**, the line above **About**. Press **S** and move up twice. See [Where to find it](#where-to-find-it).
 
-**On a DIY Pi,** the messages are the same. To ask a site again, press **K3** and choose **Refresh**. To join a network, log in to the Pi and run `sudo nmtui`.
+**On a DIY Pi,** the messages are the same. To ask a site again, hold **K3** and choose **Refresh**. To join a network, log in to the Pi and run `sudo nmtui`.
 
 If you report a problem, attach `~/quartermaster/errors.log`, and never `stats.json` or `accounts.json`. [Quartermaster issues](https://github.com/valleytechsolutions/Quartermaster/issues)
 

@@ -1,4 +1,4 @@
-This page walks you through your first wardrive with Quartermaster 1.5.2: the menu, the GPS, starting a drive and stopping it. It is written for the CardputerZero first. Where a DIY Raspberry Pi works differently, look for the parts marked **On a DIY Pi**.
+This page walks you through your first wardrive with Quartermaster 1.5.3: the menu, the GPS, starting a drive and stopping it. It is written for the CardputerZero first. Where a DIY Raspberry Pi works differently, look for the parts marked **On a DIY Pi**.
 
 You need no extra Wi-Fi adapter to start. The built-in Wi-Fi, the built-in Bluetooth and a GPS are a full wardriver. Quartermaster only listens. It never joins a network and never pairs with a Bluetooth device.
 
@@ -17,7 +17,7 @@ You need no extra Wi-Fi adapter to start. The built-in Wi-Fi, the built-in Bluet
 | **W** | **Wardrive** | Start a wardrive, or go back to the one that is running. |
 | **R** | **Recon** | Look for cameras, trackers and other surveillance gear. See [Settings and alerts](/valleytechsolutions/Quartermaster/wiki/Settings-and-alerts). |
 | **L** | **Logs** | Your saved wardrives. See [Logs and uploads](/valleytechsolutions/Quartermaster/wiki/Logs-and-uploads). |
-| **U** | **Uploads** | What has been sent to WiGLE, WDGWars and Wardrift. |
+| **A** | **Radio** | Aircraft, public LoRa messaging, SDR Listen, receiver checks and Spectrum. Upload status and controls remain under **Logs**. |
 | **H** | **Hardware** | Everything that is plugged in, and any problem with it. |
 | **S** | **Settings** | Every setting. See [Settings and alerts](/valleytechsolutions/Quartermaster/wiki/Settings-and-alerts). |
 | **T** | **Stats** | Your own numbers and ranks on WiGLE, WDGWars and Wardrift. See [Your stats](#your-stats) below and [Stats](/valleytechsolutions/Quartermaster/wiki/Stats). |
@@ -197,10 +197,10 @@ Set **Settings > Start wardrive on launch** to **Yes**. Quartermaster then skips
 
 The battery level is at the top of every screen. You get a notice at 20 % and at 10 %.
 
-- At 5 %, after 15 seconds off the charger, a running wardrive is saved in full at once and keeps recording. It keeps saving every few seconds from then on.
+- On CardputerZero, at 5 % or less off the charger, an emergency alarm sounds and an active wardrive saves and stops. The message reports whether saving succeeded. Plug in or charge above 5 % before starting another drive. Quiet does not silence this protection.
 - At 3 %, a running wardrive is saved and Quartermaster closes, so the Cardputer can switch off safely. Plug in a charger in time and it stays open.
 
-**On a DIY Pi:** a Pi has no battery of its own. The battery level shows only when the Pi's power supply reports a battery to Linux. Without one, there are no battery notices and no early saving.
+**On a DIY Pi:** a Pi has no battery of its own. The battery level shows only when the Pi's power supply reports a battery to Linux. The earlier behavior is retained: at 5 %, after 15 seconds off the charger, a running wardrive saves and keeps recording, with further saves every few seconds. Without a reported battery, there are no battery notices and no early saving.
 
 ## Your stats
 
@@ -221,7 +221,7 @@ Stats has four pages. The first has all three sites, each with its main number a
 
 WiGLE and WDGWars answer with the keys you already use for uploads. Wardrift's upload key cannot read stats, so the Wardrift page asks you to sign in once with your Wardrift account. Only the sign-in is kept on the device, never the password. The sites are asked only while Stats is open. Without internet, the pages show the numbers they read last, with how old they are. [[Stats]] explains every number, how to sign in to Wardrift and what is kept on the device.
 
-**On a DIY Pi:** **Stats** is in the menu list, where **Keys** was. Move the joystick left and right through the four pages. On the first page, move up and down to choose a site, and press **OK** to open its page. On the page of a site, move up and down to scroll through its numbers. **K3** offers **Refresh** and, on the Wardrift page, **Sign out**. **K2** goes back to the menu.
+**On a DIY Pi:** **Stats** is in the menu list, where **Keys** was. Move the joystick left and right through the four pages. On the first page, move up and down to choose a site, and press **OK** to open its page. On the page of a site, move up and down to scroll through its numbers. Holding **K3** offers **Refresh** and, on the Wardrift page, **Sign out**. **K2** goes back to the menu.
 
 | Waveshare 1.44inch LCD HAT | Waveshare 1.3inch LCD HAT |
 | --- | --- |
@@ -262,25 +262,26 @@ The Waveshare HATs have a joystick and three buttons. The line at the bottom of 
 | **F X Z C** or the arrow keys | Move the joystick |
 | **OK** (Enter) | Press the joystick, or press **K1** |
 | **Esc** | **K2** |
-| A letter key, **Space**, **Tab** or **Del** | Press **K3** and choose from the list |
+| A letter key, **Space**, **Tab** or **Del** | Hold **K3** and choose from the list |
+| Return Home without ending the drive | Tap **K3** |
 
-**The K3 list.** **K3** opens a list of the actions of the screen you are on. On the CardputerZero these actions have their own letter keys. Move to an action and press **OK**. **K2** or **K3** closes the list. For example, **K3** on the menu offers **Start wardrive**, or **Stop wardrive** while one runs.
+**The K3 list.** Hold **K3** for 0.6 seconds to open actions. On the CardputerZero these actions have their own letter keys. Move to an action and press **OK**. **K2** closes the list. Tapping **K3** returns Home without stopping a drive. From Home, hold **K3** and choose **Check controls** to test each direction and button.
 
-**Pan details.** The screens you use most have their own layout for the small square screen. Other screens, such as **Uploads**, **Recon** and the alert list, show the CardputerZero screen at its real size, so only part of it fits. Press **K3**, choose **Pan details**, then move the joystick to look across the screen. Press **K2** when you are done. On a screen with its own small layout, **Pan details** shows the CardputerZero version of it, which has more details.
+**Pan details.** The screens you use most have their own layout for the small square screen. Other screens, such as **Uploads**, **Recon** and the alert list, show the CardputerZero screen at its real size, so only part of it fits. Hold **K3**, choose **Pan details**, then move the joystick to look across the screen. Press **K2** when you are done. On a screen with its own small layout, **Pan details** shows the CardputerZero version of it, which has more details.
 
-**Typing.** In a text box, press **K3** to open a keyboard on the screen. Move to a character and press **OK** to type it. **⌫** erases a character and **✓** saves. **K3** or **K2** closes the keyboard. With the keyboard closed, **OK** saves and **K2** cancels.
+**Typing.** In a text box, hold **K3** to open a keyboard on the screen. Move to a character and press **OK** to type it. **⌫** erases a character and **✓** saves. **K2** closes the keyboard. With the keyboard closed, **OK** saves and **K2** cancels.
 
-**A USB keyboard** works too, with the same keys as on the CardputerZero, except that its **Tab** does what **K3** does, and up and down work like the joystick. Plug it in before you switch the Pi on, because Quartermaster looks for a keyboard only when it starts.
+**A USB keyboard** works too, with the same keys as on the CardputerZero, except that its **Tab** opens actions, like holding **K3**, and up and down work like the joystick. Plug it in before you switch the Pi on, because Quartermaster looks for a keyboard only when it starts.
 
 ### A wardrive on a Pi
 
-1. On the menu, choose **Wardrive** and press **OK**. You can also press **K3** and choose **Start wardrive**.
+1. On the menu, choose **Wardrive** and press **OK**. You can also hold **K3** and choose **Start wardrive**.
 2. Until the GPS has a fix, the screen says **Waiting for GPS fix**.
 3. Then the screen shows the timer, **GPS fix** or **No fix**, and three counts: **Wi-Fi**, **Bluetooth** and **Rows**. At the bottom are the devices heard last. When something is wrong, a warning shows there instead, such as "GPS fix lost. Logging pauses until it is back."
 4. Move the joystick left or right to show all devices, only Wi-Fi, or only Bluetooth. **Filter** in the **K3** list does the same.
 5. **K2** goes back to the menu while the wardrive keeps running. Choose **Wardrive** again to come back to it.
 
-The band counts, **DEEP** and the alert count are only on the CardputerZero layout. To see them, press **K3** and choose **Pan details**.
+The band counts, **DEEP** and the alert count are only on the CardputerZero layout. To see them, hold **K3** and choose **Pan details**.
 
 | Waveshare 1.44inch LCD HAT | Waveshare 1.3inch LCD HAT |
 | --- | --- |
@@ -303,7 +304,7 @@ When the text is long, move the joystick up and down to read all of it.
 | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/diy/128/stop.png" width="256" alt="The stop question on the 1.44inch HAT, with Stop + save picked"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/diy/240/stop.png" width="240" alt="The stop question on the 1.3inch HAT, with Stop + save picked"> |
 | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/diy/128/stop-no-save.png" width="256" alt="The stop question on the 1.44inch HAT, with Stop, don't save picked"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/diy/240/stop-no-save.png" width="240" alt="The stop question on the 1.3inch HAT, with Stop, don't save picked"> |
 
-After **Stop + save**, a summary shows every number of the wardrive and where its log went. Move the joystick up or down when it does not all fit. **K3** offers **Logs**, **Uploads** and **New wardrive**. **OK** or **K2** goes back to the menu. When no upload keys are saved, the summary says "Add your upload keys under Settings > Keys."
+After **Stop + save**, a summary shows every number of the wardrive and where its log went. Move the joystick up or down when it does not all fit. Holding **K3** offers **Logs**, **Uploads** and **New wardrive**. **OK** or **K2** goes back to the menu. When no upload keys are saved, the summary says "Add your upload keys under Settings > Keys."
 
 ### Quitting on a Pi
 

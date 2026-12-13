@@ -2,7 +2,7 @@ Biscuit node mode makes Quartermaster a **6 GHz node** for a **Biscuit**, **Bisc
 
 Quartermaster joins the Biscuit as a **Hak5 Pager node**. To the Biscuit, it looks and talks like the Biscuit Pager node for the Hak5 Pager by GSHD and [CodeHedge](https://github.com/CodeHedge), so the Biscuit treats every Quartermaster the same way.
 
-This page is for Quartermaster 1.5.2, on the CardputerZero and on a DIY Raspberry Pi. For an overview of both node modes, see [[6 GHz node mode|6-GHz-node-mode]].
+This page is for Quartermaster 1.5.3, on the CardputerZero and on a DIY Raspberry Pi. For an overview of both node modes, see [[6 GHz node mode|6-GHz-node-mode]].
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/biscuit.png" width="320" alt="The Biscuit Node screen before the node is started: what to do, and what the node reports as">
@@ -142,7 +142,7 @@ You can add QUARTERMASTER after it. The node then reports as `Pager:v1.1.0 QUART
 **On a DIY Pi:**
 
 1. Open **Node > Biscuit node**. The node must be off.
-2. Press **K3** and choose **Name**. Do the same again to take QUARTERMASTER off.
+2. Hold **K3** and choose **Name**. Do the same again to take QUARTERMASTER off.
 
 Good to know:
 
@@ -161,8 +161,8 @@ Node mode works the same way on a Pi with a 6 GHz USB adapter. Choose **Node**, 
 | Open Biscuit node | **F** / **X** to **Biscuit node**, then **OK** | Joystick to **Biscuit node**, then **OK** |
 | Start or stop node mode | **OK** | **OK** (press the joystick or **K1**) |
 | Go back, node keeps running | **Esc** | **K2** |
-| Add or take off QUARTERMASTER (node off) | **N** | **K3** > **Name** |
-| See the CardputerZero layout, with **Updates** | Always shown | **K3** > **Pan details**, then move the joystick. **K2** ends it. |
+| Add or take off QUARTERMASTER (node off) | **N** | hold **K3** > **Name** |
+| See the CardputerZero layout, with **Updates** | Always shown | hold **K3** > **Pan details**, then move the joystick. **K2** ends it. |
 
 The square screens show one column. While the node waits for the Biscuit, the screen says what to do next. Once it has joined, it names the Biscuit, and while it scans it shows **6 GHz heard**, **Sent**, **Waiting** and the 6 GHz channel. The 1.44inch screen has room for seven short lines, so a line that does not fit whole is left out. The 1.3inch screen also says what the node reports as.
 
@@ -196,7 +196,7 @@ The chip matters, not the brand. Different versions sold under the same name can
 | Problem | What to try |
 | --- | --- |
 | The Biscuit manager app does not find Quartermaster | 1. Check that the Biscuit Node screen says **Waiting**. If it says **Off** or **Stopped**, press **OK** to start. 2. Check that the Biscuit is on, in **Extended** node mode, with firmware v1.7.0 or newer. 3. If you added Quartermaster before version 1.4.8, remove the old node in the Biscuit manager app and add it again from Nearby. From 1.4.8 the node sends from a new address that starts like a Pager's. 4. If the node reports as `Pager:v1.1.0 QUARTERMASTER`, go back to **Pager**. |
-| The Biscuit lists Quartermaster, but not as a Pager | Go back to the name **Pager** (**N** on the CardputerZero, **K3** > **Name** on a Pi, with the node off). |
+| The Biscuit lists Quartermaster, but not as a Pager | Go back to the name **Pager** (**N** on the CardputerZero, hold **K3** > **Name** on a Pi, with the node off). |
 | The screen says **Secure mode** | Set the Biscuit to Extended node mode. |
 | The screen says **Old firmware** | Update the Biscuit to v1.7.0 or newer. |
 | The screen says **Joined** but nothing is scanned | Start a wardrive on the Biscuit. The screen then says **Scanning**. |
@@ -204,7 +204,7 @@ The chip matters, not the brand. Different versions sold under the same name can
 | The Node menu says **Stopped** | Open **Node > Biscuit node** and read the red message. See [When node mode cannot run](#when-node-mode-cannot-run). |
 | "No 6 GHz channels on the USB adapter" on a Pi | Set the Pi's own Wi-Fi country. See [On a DIY Raspberry Pi](#on-a-diy-raspberry-pi). |
 | A wardrive or Recon will not start | Node mode is on. Open **Node > Biscuit node** and press **OK** to stop it. |
-| There is no **Node** tile, or no **Biscuit node** in it | You have a version older than 1.4.10. Check **Settings > About**. In versions from 1.4.0, the last tile is **Biscuit Node** (key **B**). From 1.2.12, the mode is under **Settings > Biscuit node**. Update to 1.5.2. |
+| There is no **Node** tile, or no **Biscuit node** in it | You have a version older than 1.4.10. Check **Settings > About**. In versions from 1.4.0, the last tile is **Biscuit Node** (key **B**). From 1.2.12, the mode is under **Settings > Biscuit node**. Update to 1.5.3. |
 
 If you report a problem, attach `~/quartermaster/errors.log` and say which Biscuit, which firmware and which adapter you use. [Quartermaster issues](https://github.com/valleytechsolutions/Quartermaster/issues)
 
@@ -232,7 +232,7 @@ Quartermaster tells the Biscuit it is a Pager node, `Pager:v1.1.0`. That is the 
 
 **Can it show QUARTERMASTER on the Biscuit?**
 
-It can report as `Pager:v1.1.0 QUARTERMASTER`. Press **N** on the Biscuit Node screen while the node is off (**K3** > **Name** on a Pi). The Biscuit decides how it lists a node, so go back to **Pager** if it does not find Quartermaster or does not list it as a Pager.
+It can report as `Pager:v1.1.0 QUARTERMASTER`. Press **N** on the Biscuit Node screen while the node is off (hold **K3** > **Name** on a Pi). The Biscuit decides how it lists a node, so go back to **Pager** if it does not find Quartermaster or does not list it as a Pager.
 
 **Does Quartermaster send anything on 6 GHz?**
 

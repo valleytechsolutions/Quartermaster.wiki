@@ -47,7 +47,7 @@ The settings folder, `~/.config/quartermaster`, holds:
 - **Safe after a crash.** After a crash or a power cut, Quartermaster finishes that log the next time it opens, and says "Finished the log of your last wardrive."
 - **Very long drives.** Quartermaster keeps at most 25,000 devices in memory, or 35,000 with **Full track**. Then a device that has not been heard for 2 minutes is let go. It stays in the log and the summary. If it is heard again later, it counts as a new device, so the counters and the summary can list it twice.
 
-Every log starts with a line that names the app and the device, such as `WigleWifi-1.6,appRelease=Quartermaster 1.5.2,model=CardputerZero,...`.
+Every log starts with a line that names the app and the device, such as `WigleWifi-1.6,appRelease=Quartermaster 1.5.3,model=CardputerZero,...`.
 
 ## The Logs screen
 
@@ -246,14 +246,14 @@ The Pi uses the Wi-Fi network you entered in Raspberry Pi Imager. To join anothe
 
 ### Where Keys is on a Pi
 
-Open **Settings**, move the joystick up twice to **Keys** and press **OK**. On the **Uploads** screen, **K3** offers **Keys** too. Before 1.4.17, **Keys** was an item of the menu list. Its place there now belongs to [[Stats]].
+Open **Settings**, move the joystick up twice to **Keys** and press **OK**. On the **Uploads** screen, holding **K3** offers **Keys** too. Before 1.4.17, **Keys** was an item of the menu list. Its place there now belongs to [[Stats]].
 
 ### Add keys from your phone on a Pi
 
 1. Open **Settings > Keys**.
 2. Press **OK** on **Phone / PC setup**. The screen shows a QR code with the PIN under it.
 3. Scan the code with your phone, which must be on the same network as the Pi. The page opens straight away.
-4. On a computer, press **K3** and choose **Address and PIN**. Type the address into a browser, then the PIN.
+4. On a computer, hold **K3** and choose **Address and PIN**. Type the address into a browser, then the PIN.
 5. Paste your keys and press **Save keys**. The screen says **Keys saved**.
 6. Press **K2** to close the screen. The page closes with it. While the address and PIN show, the first **K2** goes back to the QR code, so press **K2** twice.
 
@@ -267,17 +267,17 @@ While the Pi is not on a network, the screen says "Connect the Pi and phone to t
 ### Type keys on a Pi
 
 1. In **Keys**, move to a key and press **OK**.
-2. Press **K3** for the keyboard on the screen, or type on a USB keyboard. What you type shows as dots.
+2. Hold **K3** for the keyboard on the screen, or type on a USB keyboard. What you type shows as dots.
 3. Press **✓** on the keyboard to save.
 
-On a key, **K3** offers **Test**, and **Remove** for a key that is saved. Under the list you see whether that key is saved, or **Not set**, and what its last test said. The **Keys** line in **Settings** says how many of the 3 sites have a key, such as **1 of 3 set**.
+On a key, holding **K3** offers **Test**, and **Remove** for a key that is saved. Under the list you see whether that key is saved, or **Not set**, and what its last test said. The **Keys** line in **Settings** says how many of the 3 sites have a key, such as **1 of 3 set**.
 
 ### Logs and Uploads on a Pi
 
-- **Logs** lists your logs by date, newest first. The line under the list shows the size of the log you are on, with **REC** for the log being written now and **AIR** for an aircraft file. It also says **refused** when a site refused that log, or **waiting** when an upload is still to go. **K3** offers **Upload now**.
-- The upload marks of each site are only on the CardputerZero layout. To see them, press **K3** and choose **Pan details**.
-- **OK** opens a log. There, **K3** offers **Upload again** and **Delete**.
-- **Uploads** shows the CardputerZero layout. **OK** uploads now, and **K3** offers **Test keys** and **Keys**.
+- **Logs** lists your logs by date, newest first. The line under the list shows the size of the log you are on, with **REC** for the log being written now and **AIR** for an aircraft file. It also says **refused** when a site refused that log, or **waiting** when an upload is still to go. Holding **K3** offers **Upload now**.
+- The upload marks of each site are only on the CardputerZero layout. To see them, hold **K3** and choose **Pan details**.
+- **OK** opens a log. There, holding **K3** offers **Upload again** and **Delete**.
+- **Uploads** shows the CardputerZero layout. **OK** uploads now, and holding **K3** offers **Test keys** and **Keys**.
 - After a wardrive, when **Settings > Send logs** is on **Only when asked**, the summary says "Automatic uploads are off. Open Uploads to send it." When no site that takes the log has a key, it says "Add your upload keys under Settings > Keys."
 
 | Waveshare 1.44inch LCD HAT | Waveshare 1.3inch LCD HAT |

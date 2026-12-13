@@ -43,7 +43,7 @@ In the Node menu, the line beside each mode says what it is doing: **Off**, or a
 | | Biscuit node | JCMK node |
 | --- | --- | --- |
 | **The other device** | A Biscuit, Biscuit Pro or Biscuit Ultra from [BiscuitShop](https://biscuitshop.us) | justcallmekoko's [ESP32 Dual Band Wardriver](https://github.com/justcallmekoko/ESP32DualBandWardriver), also called the C5 Wardriver |
-| **What you need on Quartermaster** | A 6 GHz USB adapter with an MT7921AU or MT7925U chip. This wiki follows Quartermaster 1.5.2. Versions from 1.2.12 have the mode too, in another place (see [Older versions](#older-versions)). | A 6 GHz USB adapter with an MT7921AU or MT7925U chip, and Quartermaster 1.4.10 or newer |
+| **What you need on Quartermaster** | A 6 GHz USB adapter with an MT7921AU or MT7925U chip. This wiki follows Quartermaster 1.5.3. Versions from 1.2.12 have the mode too, in another place (see [Older versions](#older-versions)). | A 6 GHz USB adapter with an MT7921AU or MT7925U chip, and Quartermaster 1.4.10 or newer |
 | **Firmware on the other device** | v1.7.0 or newer, the release that added Pager nodes | v2.4.1 or newer, so that the core confirms each network it gets. justcallmekoko's Pager node needs it too. |
 | **How to set up the other device** | **Extended** node mode. Secure node mode does not take Pager nodes. | **Core** mode, with **ESP-NOW encryption off** |
 | **Works like** | The Biscuit Pager node for the Hak5 Pager by GSHD and [CodeHedge](https://github.com/CodeHedge) | justcallmekoko's own Pager node, the C5 Wardriver node payload in his [Hak5 Pager payloads](https://github.com/justcallmekoko/wifipineapplepager-payloads) |
@@ -54,7 +54,7 @@ In the Node menu, the line beside each mode says what it is doing: **Off**, or a
 | **When it talks to the other device** | Once a second, for a moment, on 2.4 GHz channel 6 | About every 1.5 seconds, for a moment, on 2.4 GHz channel 6 |
 | **Encryption** | The Biscuit must be in Extended node mode. In Secure node mode the screen says **Secure mode**. | ESP-NOW encryption must be off on the core. Its 6 GHz nodes only work with it off, as with the Pager node. Otherwise the screen says **Encryption on**, and nothing is sent. |
 | **Who logs the networks** | The Biscuit, with its own GPS | The Dual Band Wardriver, with its own GPS |
-| **The name it reports** | `Pager:v1.1.0`. **N** on its screen (**K3** > **Name** on a Pi) can add QUARTERMASTER after it. | Nothing to set |
+| **The name it reports** | `Pager:v1.1.0`. **N** on its screen (hold **K3** > **Name** on a Pi) can add QUARTERMASTER after it. | Nothing to set |
 | **One node mode at a time** | Yes. Stop JCMK node mode first. | Yes. Stop Biscuit node mode first. |
 | **What waits while it runs** | A wardrive and Recon | A wardrive and Recon |
 
@@ -117,13 +117,13 @@ More about adapters: [[Radios and nodes|Radios-and-nodes]] and the [Wi-Fi adapte
 - **A wardrive and Recon wait while node mode runs,** because node mode scans 6 GHz and nothing else. If you start a wardrive or Recon, the CardputerZero says, for example, "Biscuit node mode is on. Stop it under Node." A Pi says "Biscuit node mode is on. Stop it under Node > Biscuit node first."
 - **Node mode does not start during a wardrive or Recon.** Quartermaster says "Stop the wardrive first: node mode scans 6 GHz only." or "Stop Recon first: node mode scans 6 GHz only."
 - **You can leave the screen.** Press **Esc** on the CardputerZero or **K2** on a Pi. Node mode keeps running, and the menu shows its state under the **Node** tile.
-- **To stop node mode,** open its screen again and press **OK**. On the JCMK Node screen, while it lists cores, press **S** instead (**K3** > **Stop node** on a Pi). The adapter goes back to normal.
+- **To stop node mode,** open its screen again and press **OK**. On the JCMK Node screen, while it lists cores, press **S** instead (hold **K3** > **Stop node** on a Pi). The adapter goes back to normal.
 - **Closing Quartermaster stops node mode** and puts the adapter back. The next time you open Quartermaster, start node mode again.
 - **If node mode cannot start,** its screen shows the reason in red and the Node menu says **Stopped**. Each detailed page lists every message and what to do.
 
 ## Older versions
 
-The CardputerZero AppStore can give you an older version than 1.5.2. The **About** screen shows which version you have. In older versions:
+The CardputerZero AppStore can give you an older version than 1.5.3. The **About** screen shows which version you have. In older versions:
 
 - Biscuit node mode first came in version 1.2.12, under **Settings > Biscuit node**.
 - From 1.4.0, the last tile of the menu is **Biscuit Node**, with the key **B**, and the name on the Biscuit is also a setting, **Settings > Name on the Biscuit**.
@@ -133,7 +133,7 @@ The CardputerZero AppStore can give you an older version than 1.5.2. The **About
 - Before 1.4.17, node mode says "The 6 GHz adapter is in use for a network." for every 6 GHz adapter it cannot use. Check that the adapter is not connected to a network and has an MT7921AU or MT7925U chip.
 - Before 1.4.17, pulling out the adapter while node mode runs can show "OSError: [Errno 100] Network is down". Plug the adapter back in and start node mode again.
 
-To update, see [[CardputerZero installation|CardputerZero-installation]], or get the newest package from the [CardputerZero release](https://github.com/valleytechsolutions/Quartermaster/releases/latest) (AppStore share code **WARD**). For a DIY Pi, use the [Raspberry Pi release pi-v1.5.2](https://github.com/valleytechsolutions/Quartermaster/releases/tag/pi-v1.5.2) and see [[DIY Raspberry Pi|DIY-Raspberry-Pi]].
+To update, see [[CardputerZero installation|CardputerZero-installation]], or get the newest package from the [CardputerZero release](https://github.com/valleytechsolutions/Quartermaster/releases/latest) (AppStore share code **WARD**). For a DIY Pi, use the [Raspberry Pi release pi-v1.5.3](https://github.com/valleytechsolutions/Quartermaster/releases/tag/pi-v1.5.3) and see [[DIY Raspberry Pi|DIY-Raspberry-Pi]].
 
 ## The detailed guides
 

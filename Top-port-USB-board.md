@@ -1,6 +1,6 @@
 A USB-EXPANSION board puts one more USB socket on the top port of the CardputerZero. This page shows how to fit it, how to switch it on in Quartermaster, and what works on it.
 
-This page is for Quartermaster 1.5.2 on the CardputerZero. A DIY Raspberry Pi has no top port and does not need the board.
+This page is for Quartermaster 1.5.3 on the CardputerZero. A DIY Raspberry Pi has no top port and does not need the board.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/top-usb-board.jpg" width="480" alt="A USB-EXPANSION board on the top port of a CardputerZero, with a USB Wi-Fi adapter in its socket">

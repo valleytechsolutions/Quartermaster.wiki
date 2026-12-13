@@ -1,4 +1,4 @@
-**Quartermaster 1.5.3 Radio Preview 1 is an optional hardware-test release.** Stable and the CardputerZero/Gh0st stores remain on 1.5.2 while physical testing is completed.
+**This page documents the earlier 1.5.3 Radio Preview 1.** Use [[Radio in 1.5.3|Radio-1.5.3]] and the [stable CardputerZero release](https://github.com/valleytechsolutions/Quartermaster/releases/tag/v1.5.3) for the current update. Physical radio and display verification limits remain documented in the release.
 
 Download the packages and checksum-verified installation commands from the [preview release](https://github.com/valleytechsolutions/Quartermaster/releases/tag/radio-preview.1). Save and stop your drive, then quit Quartermaster before updating. Reopen it afterward.
 
@@ -7,7 +7,7 @@ Download the packages and checksum-verified installation commands from the [prev
 | CardputerZero, stock OS or Gh0st OS | `quartermaster.deb` |
 | Existing DIY Raspberry Pi installation with either Waveshare HAT | `quartermaster-pi.deb` |
 
-These are application packages, not SD-card images. The Debian version is `1.5.3~rc.1`; About shows `1.5.3`. The preview upgrades normally from `1.5.2-0.5` and Consolidated Preview 2 and sorts below the future stable `1.5.3`.
+These historical preview assets are application packages, not SD-card images. Their Debian version is `1.5.3~rc.1`; About shows `1.5.3`. Stable `1.5.3` sorts above this preview and can replace it through a normal upgrade.
 
 ## Public LoRa messaging
 

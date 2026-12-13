@@ -2,7 +2,7 @@ JCMK node mode makes Quartermaster a **6 GHz node** for [justcallmekoko](https:/
 
 Quartermaster joins the core as an **external 6 GHz node**, as justcallmekoko's own Pager node does (the C5 Wardriver node payload for the Hak5 Pager, in his [Hak5 Pager payloads](https://github.com/justcallmekoko/wifipineapplepager-payloads)). The core lists it on its **Nodes** screen as **6G EXT**.
 
-This page is for Quartermaster 1.5.2, on the CardputerZero and on a DIY Raspberry Pi. JCMK node mode is new in 1.4.10. For an overview of both node modes, see [[6 GHz node mode|6-GHz-node-mode]].
+This page is for Quartermaster 1.5.3, on the CardputerZero and on a DIY Raspberry Pi. JCMK node mode is new in 1.4.10. For an overview of both node modes, see [[6 GHz node mode|6-GHz-node-mode]].
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/jcmk.png" width="320" alt="The JCMK Node screen before the node is started: what to do, with the JCMK logo">
@@ -65,7 +65,7 @@ Quartermaster's own GPS is not used. The core logs with its own GPS.
 
 Good to know:
 
-- **While the cores are listed, OK picks one.** To stop the node instead, press **S** on the CardputerZero, or **K3** > **Stop node** on a Pi.
+- **While the cores are listed, OK picks one.** To stop the node instead, press **S** on the CardputerZero, or hold **K3** > **Stop node** on a Pi.
 - **No core listed yet?** The screen says "Looking for cores on channel 6. Set the Dual Band Wardriver to Core mode with ESP-NOW encryption off." Check the core and keep it near.
 - **A core that stops answering** leaves the list after about 10 seconds. If the core you are on stops answering just as you press **OK**, the screen says "That core stopped answering. Pick one again." and picks nothing.
 - **Many cores?** The CardputerZero lists four at a time. When more answer, the bottom line says how many, such as **6 answered**.
@@ -92,7 +92,7 @@ Good to know:
 ## Leave it running, or stop it
 
 - **To leave the screen,** press **Esc** (**K2** on a Pi). Node mode keeps running, and the menu shows its state under the **Node** tile.
-- **To stop node mode,** open **Node > JCMK node** again and press **OK**. While the screen says **Pick a core**, **OK** picks a core instead, so press **S** to stop (**K3** > **Stop node** on a Pi). The screen says **Stopping**, and the adapter goes back to normal.
+- **To stop node mode,** open **Node > JCMK node** again and press **OK**. While the screen says **Pick a core**, **OK** picks a core instead, so press **S** to stop (hold **K3** > **Stop node** on a Pi). The screen says **Stopping**, and the adapter goes back to normal.
 - **Closing Quartermaster** also stops node mode and puts the adapter back. Start it again the next time you open Quartermaster. It joins the same core.
 
 While node mode runs, a wardrive and Recon wait: node mode scans 6 GHz and nothing else. Stop it first. Only one node mode runs at a time, so stop [[Biscuit node|Biscuit-node]] mode before you start this one.
@@ -110,7 +110,7 @@ Every start joins the core you picked. While the node is off, the JCMK Node scre
 **On a DIY Pi:**
 
 1. Stop the node if it runs.
-2. On the JCMK Node screen, press **K3** and choose **New core**.
+2. On the JCMK Node screen, hold **K3** and choose **New core**.
 3. Press **OK** to start. The screen lists the cores again.
 
 If you press **P** while the node runs, Quartermaster says "Stop the node to pick another core."
@@ -123,8 +123,8 @@ While node mode runs, the big colored word on the JCMK Node screen is the state:
 | --- | --- | --- |
 | **Off** (in the Node menu) | Node mode is not running. The screen shows the heading **JCMK Node** and what to do. | Press **OK** to start. |
 | **Starting** | "Putting the 6 GHz adapter in node mode." | Wait a moment. |
-| **Pick a core** | "The cores that answer are listed. Pick yours and press OK." | Choose your core with **F** and **X** (the joystick on a Pi) and press **OK**. If no core is listed, set the Dual Band Wardriver to Core mode with ESP-NOW encryption off. **S** stops the node (**K3** > **Stop node** on a Pi). |
-| **Waiting** | "Set the core to Core mode with ESP-NOW encryption off." The core does not answer. | Turn the core on, set it to Core mode with ESP-NOW encryption off, and keep it near. To pick another core, stop the node and press **P** (**K3** > **New core** on a Pi). |
+| **Pick a core** | "The cores that answer are listed. Pick yours and press OK." | Choose your core with **F** and **X** (the joystick on a Pi) and press **OK**. If no core is listed, set the Dual Band Wardriver to Core mode with ESP-NOW encryption off. **S** stops the node (hold **K3** > **Stop node** on a Pi). |
+| **Waiting** | "Set the core to Core mode with ESP-NOW encryption off." The core does not answer. | Turn the core on, set it to Core mode with ESP-NOW encryption off, and keep it near. To pick another core, stop the node and press **P** (hold **K3** > **New core** on a Pi). |
 | **Scanning** | "Scanning 6 GHz for the core. It lists this node as 6G EXT." | Start a wardrive on the Dual Band Wardriver. |
 | **Encryption on** | "Turn ESP-NOW encryption off on the core. Its 6 GHz nodes need it off." The core talks to its own nodes encrypted. Nothing is sent while it is on. | Turn ESP-NOW encryption off on the core. A core with encryption on and no nodes of its own shows **Not confirmed** instead. |
 | **Not confirmed** | "The core confirms nothing. Turn its encryption off, or update it to v2.4.1 or newer." | A core with ESP-NOW encryption on never confirms networks, and neither does firmware older than v2.4.1. Turn encryption off, or update the Dual Band Wardriver. Quartermaster keeps sending every network, without waiting. |
@@ -180,11 +180,11 @@ Node mode works the same way on a Pi with a 6 GHz USB adapter. Choose **Node**, 
 | Start node mode | **OK** | **OK** (press the joystick or **K1**) |
 | Move through the cores | **F** and **X** (or the arrow keys) | Joystick up and down |
 | Pick your core | **OK** | **OK** |
-| Stop while the cores are listed | **S** | **K3** > **Stop node** |
+| Stop while the cores are listed | **S** | hold **K3** > **Stop node** |
 | Stop once a core is picked | **OK** | **OK** |
 | Go back, node keeps running | **Esc** | **K2** |
-| Pick another core next time (node off) | **P** | **K3** > **New core** |
-| See the CardputerZero layout, with **Updates** and each core's signal | Always shown | **K3** > **Pan details**, then move the joystick. **K2** ends it. |
+| Pick another core next time (node off) | **P** | hold **K3** > **New core** |
+| See the CardputerZero layout, with **Updates** and each core's signal | Always shown | hold **K3** > **Pan details**, then move the joystick. **K2** ends it. |
 
 The square screens show one column. While the cores are listed, they show their addresses. While the node scans, they show the state, the core, **6 GHz heard**, **Sent**, **Waiting** and the 6 GHz channel. The 1.44inch screen has room for seven short lines, so a line that does not fit whole is left out. **New core** is in the **K3** list only while the node is off and a core is saved.
 
@@ -218,9 +218,9 @@ The chip matters, not the brand. Different versions sold under the same name can
 
 | Problem | What to try |
 | --- | --- |
-| **Pick a core** lists no core | 1. Turn the Dual Band Wardriver on and set it to **Core** mode. 2. Turn **ESP-NOW encryption off** on it. 3. Keep it near Quartermaster. 4. Wait a few seconds. Press **S** (**K3** > **Stop node** on a Pi) to stop looking. |
+| **Pick a core** lists no core | 1. Turn the Dual Band Wardriver on and set it to **Core** mode. 2. Turn **ESP-NOW encryption off** on it. 3. Keep it near Quartermaster. 4. Wait a few seconds. Press **S** (hold **K3** > **Stop node** on a Pi) to stop looking. |
 | Two or more cores are listed | Compare the addresses with the one on your core's **Nodes** screen, and pick that one. On the CardputerZero, the list also shows how strong each core is heard. |
-| The screen stays on **Waiting** | The core does not answer. Turn it on, set it to Core mode with ESP-NOW encryption off, and keep it near. If you picked the wrong core, stop the node, press **P** (**K3** > **New core** on a Pi) and start again. |
+| The screen stays on **Waiting** | The core does not answer. Turn it on, set it to Core mode with ESP-NOW encryption off, and keep it near. If you picked the wrong core, stop the node, press **P** (hold **K3** > **New core** on a Pi) and start again. |
 | The screen says **Encryption on** | Turn ESP-NOW encryption off on the core. Nothing is sent while it is on. |
 | The screen says **Not confirmed** | Turn ESP-NOW encryption off on the core, or update the Dual Band Wardriver to v2.4.1 or newer. |
 | The core does not show **6G EXT** | Check that Quartermaster's screen says **Scanning**, and that you picked the right core. |
@@ -228,7 +228,7 @@ The chip matters, not the brand. Different versions sold under the same name can
 | The Node menu says **Stopped** | Open **Node > JCMK node** and read the red message. See [When node mode cannot run](#when-node-mode-cannot-run). |
 | "No 6 GHz channels on the USB adapter" on a Pi | Set the Pi's own Wi-Fi country. See [On a DIY Raspberry Pi](#on-a-diy-raspberry-pi). |
 | A wardrive or Recon will not start | Node mode is on. Open **Node > JCMK node** and press **OK** to stop it (**S** while it lists cores). |
-| There is no **Node** tile, or no **JCMK node** in it | You have a version older than 1.4.10. Check **Settings > About**, and update to 1.5.2. |
+| There is no **Node** tile, or no **JCMK node** in it | You have a version older than 1.4.10. Check **Settings > About**, and update to 1.5.3. |
 
 If you report a problem, attach `~/quartermaster/errors.log` and say which Dual Band Wardriver firmware and which adapter you use. [Quartermaster issues](https://github.com/valleytechsolutions/Quartermaster/issues)
 
@@ -256,7 +256,7 @@ A core shows its own address on its **Nodes** screen.
 
 **Do I have to pick the core every time?**
 
-No. You pick it once, and every later start joins the same core. To pick another one, press **P** while the node is off (**K3** > **New core** on a Pi).
+No. You pick it once, and every later start joins the same core. To pick another one, press **P** while the node is off (hold **K3** > **New core** on a Pi).
 
 **Why must ESP-NOW encryption be off?**
 

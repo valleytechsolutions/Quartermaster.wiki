@@ -1,6 +1,16 @@
-This page lists every setting in Quartermaster 1.5.2 and explains themes, alert tones, Drive Alerts, Recon, adult devices, Flock camera detection, Deep scan and Power guard. It is written for the CardputerZero first. The last part, **On a DIY Pi**, says what is different on a Raspberry Pi with a Waveshare HAT.
+This page covers Quartermaster 1.5.3 settings, themes, alert tones, recording protection, Drive Alerts, Recon, adult devices, Flock camera detection, Deep scan and Power guard. It is written for the CardputerZero first. The last part, **On a DIY Pi**, says what is different on a Raspberry Pi with a Waveshare HAT.
 
 The defaults work well. You only need to change a setting when you want something different.
+
+## Recording protection in 1.5.3
+
+Warnings about low storage, read-only storage and recording failures appear across screens. **Storage sounds** defaults to **On**. A write-failure warning means new records may not be saved; check storage and the saved log before continuing an important recording.
+
+**GPS fix sounds** defaults to **Off**. When enabled, it sounds after 15 seconds of sustained fix loss following a usable fix, and confirms restoration after 3 seconds of stable recovery. Visual notices remain available with sounds off. Location logging still follows the selected GPS requirements.
+
+On CardputerZero, 5% battery or less off the charger triggers an emergency alarm and saves and stops the wardrive. The message distinguishes a successful save from a failure. Plug in or charge above 5% before starting again. **Quiet** leaves battery protection and enabled storage/GPS warning sounds available. DIY battery behavior remains unchanged.
+
+**KARR car alarms** is available under **Alert me about**. Choosing or previewing its sound does not confirm a physical detection. Detection uses the existing evidence and repeat rules.
 
 ## How Settings works
 
@@ -50,6 +60,7 @@ See [[Radios and nodes|Radios-and-nodes]], [[6 GHz node mode|6-GHz-node-mode]], 
 | **USB hub power** | **Auto**, Hub has power | Pick Hub has power if your USB hub has its own power supply plugged in, even if the hub says it does not. |
 | **Weakest signal kept** | **Everything**, -90 dBm, -85 dBm, -80 dBm, -70 dBm | Ignores sightings weaker than this. (dBm is signal strength: -50 is strong, -90 is weak.) |
 | **Bluetooth scan** | **On**, Off | Logs Bluetooth LE and classic devices. |
+| **Bluetooth radio** | **Auto**, USB only, Built-in only | Selects the Bluetooth controller outside collection. Auto preserves the existing selection behavior; attached scanner nodes remain independent. |
 | **Random BLE addresses** | **Log**, Skip | Phones change their Bluetooth address often. Skip keeps logs smaller. |
 | **Bluetooth check** | 0.5 s, **1 s**, 2 s, 5 s | How often Bluetooth results are read. |
 | **Aircraft (ADS-B)** | **Auto**, On, Off | Logs aircraft with an RTL-SDR stick. Auto listens when one is plugged in. The aircraft viewer on the Hardware screen works with any choice when no wardrive runs. |
@@ -507,7 +518,7 @@ What is different on a Pi:
 - **Send logs** on **Automatic** sends finished logs whenever the Pi is online.
 - **Check for updates** asks GitHub for a newer Pi release. It does not ask the AppStore.
 - **Keys** is the setting before **About**. **OK** opens the Keys screen. From the first setting, move the joystick up twice to reach it. See [Where Keys is on a Pi](/valleytechsolutions/Quartermaster/wiki/Logs-and-uploads#where-keys-is-on-a-pi) in Logs and uploads.
-- **About** is the last setting. **OK** opens it. On that screen, **K3** offers **Tips**.
+- **About** is the last setting. **OK** opens it. On that screen, holding **K3** offers **Tips**.
 - **Theme** changes the colors of the square screens too.
 - The lists, such as **Ignored networks**, **My alerts** and **Alert me about**, show the CardputerZero layout. Their letter keys are in the **K3** list, such as **Add** and **Remove**.
 - The HATs have no speaker. Alert tones play on the Pi's default sound output, if there is one. Alerts always show on the screen.
@@ -516,23 +527,23 @@ What is different on a Pi:
 
 | On the CardputerZero | On a DIY Pi |
 | --- | --- |
-| **Del** while a banner shows | **K3**, then **Dismiss alert** |
-| **Q** while a banner shows | **K3**, then **Quiet 10 min** |
-| **Q** on the wardrive screen during a quiet time | **K3**, then **End quiet** |
-| **A** on the wardrive screen | **K3**, then **Alerts** |
-| **N** on an alert's details screen | **K3**, then **No alerts** |
+| **Del** while a banner shows | Hold **K3**, then **Dismiss alert** |
+| **Q** while a banner shows | Hold **K3**, then **Quiet 10 min** |
+| **Q** on the wardrive screen during a quiet time | Hold **K3**, then **End quiet** |
+| **A** on the wardrive screen | Hold **K3**, then **Alerts** |
+| **N** on an alert's details screen | Hold **K3**, then **No alerts** |
 | **Z** / **C** in **Alert me about** | Move the joystick left or right |
-| **P**, **T** and **D** in **Alert me about** | **K3**, then **Play**, **Mute** or **Defaults** |
-| **A** and **D** in **My alerts** | **K3**, then **Add** or **Remove** |
-| **D** in **No alerts for** | **K3**, then **Remove** |
+| **P**, **T** and **D** in **Alert me about** | Hold **K3**, then **Play**, **Mute** or **Defaults** |
+| **A** and **D** in **My alerts** | Hold **K3**, then **Add** or **Remove** |
+| **D** in **No alerts for** | Hold **K3**, then **Remove** |
 | **R** on the menu | Choose **Recon** and press **OK** |
-| **Space** in Recon | **K3**, then **Start** or **Stop** |
-| **T** in Recon, before starting | **K3**, then **Watch list**. In the watch list, **K3** offers **All on**. |
-| **A** in Recon | **K3**, then **All** or **Flagged** |
-| **S** in Recon | **K3**, then the sort, such as **Threat** |
-| **R** in the signal finder | **K3**, then **Reset peak** |
+| **Space** in Recon | Hold **K3**, then **Start** or **Stop** |
+| **T** in Recon, before starting | Hold **K3**, then **Watch list**. In the watch list, holding **K3** offers **All on**. |
+| **A** in Recon | Hold **K3**, then **All** or **Flagged** |
+| **S** in Recon | Hold **K3**, then the sort, such as **Threat** |
+| **R** in the signal finder | Hold **K3**, then **Reset peak** |
 
-Recon, the alert list and the alert settings lists show the CardputerZero layout on a Pi. Press **K3** and choose **Pan details** to look across them.
+Recon, the alert list and the alert settings lists show the CardputerZero layout on a Pi. Hold **K3** and choose **Pan details** to look across them.
 
 | Waveshare 1.44inch LCD HAT | Waveshare 1.3inch LCD HAT |
 | --- | --- |

@@ -1,6 +1,6 @@
 Quartermaster finds your radios by itself and scans on all of them at the same time. This page covers Wi-Fi adapters and bands, the **Node** menu, your own ESP32 nodes (plugged in or wireless), Quartermaster as a 6 GHz node of a Biscuit or a Dual Band Wardriver, aircraft, and LoRa mesh.
 
-It is written for Quartermaster 1.5.2. To see your version, open **Settings** and go to its last line, **About**. An older version may not have the **Node** tile yet. See [Older versions](#older-versions).
+It is written for Quartermaster 1.5.3. To see your version, open **Settings** and go to its last line, **About**. An older version may not have the **Node** tile yet. See [Older versions](#older-versions).
 
 | Radio | What it adds | CardputerZero | DIY Raspberry Pi |
 | --- | --- | --- | --- |
@@ -131,7 +131,7 @@ The Node menu has four parts:
 
 The line under the **Node** tile says what is going on: the state of a node mode while one runs, new nodes to add (such as **1 new**), how many nodes you have (such as **3 nodes**), or **ESP32 · 6 GHz** when you have none. In the Node menu, the right side of each entry shows its own state, such as how many nodes you have, **Flashing**, or **Off**.
 
-On a DIY Pi, every node screen has its own layout on both HATs: the Node menu, **My nodes** with the state of each node, a node's screen, **Flash a node**, flashing with its progress bar, adding a wireless node, and both node modes. Every step uses the joystick and **OK**, and **K2** goes back. A node's screen says in full what is wrong with the node, such as why the hub would not add it, or that the hub is unplugged. To type a node's name, press **K3** for the keyboard on the screen. **K3** also offers **Pan details**, which shows the wider CardputerZero layout of the same screen.
+On a DIY Pi, every node screen has its own layout on both HATs: the Node menu, **My nodes** with the state of each node, a node's screen, **Flash a node**, flashing with its progress bar, adding a wireless node, and both node modes. Every step uses the joystick and **OK**, and **K2** goes back. A node's screen says in full what is wrong with the node, such as why the hub would not add it, or that the hub is unplugged. To type a node's name, hold **K3** for the keyboard on the screen. Holding **K3** also offers **Pan details**, which shows the wider CardputerZero layout of the same screen.
 
 | Waveshare 1.44inch LCD HAT | Waveshare 1.3inch LCD HAT |
 | --- | --- |
@@ -141,7 +141,7 @@ On a DIY Pi, every node screen has its own layout on both HATs: the Node menu, *
 
 ### Older versions
 
-The CardputerZero AppStore can give you an older version than 1.5.2. In versions before 1.4.10, **Nodes**, **Flash a node** and **Biscuit node** are in **Settings**. From 1.4.0, the last tile of the menu is **Biscuit Node**, with the key **B**. JCMK node mode is new in 1.4.10. Before 1.4.17, a flashed board is added under **Node > My nodes**, not from the flashing screen. On a DIY Pi, **My nodes**, a node's screen, **Flash a node**, the flashing screen and adding a wireless node then show the CardputerZero layout. To update, see [[CardputerZero installation|CardputerZero-installation]], or get the [newest CardputerZero package](https://github.com/valleytechsolutions/Quartermaster/releases/latest) (AppStore share code **WARD**). For a DIY Pi, see the [Raspberry Pi release pi-v1.5.2](https://github.com/valleytechsolutions/Quartermaster/releases/tag/pi-v1.5.2) and [[DIY Raspberry Pi|DIY-Raspberry-Pi]].
+The CardputerZero AppStore can give you an older version than 1.5.3. In versions before 1.4.10, **Nodes**, **Flash a node** and **Biscuit node** are in **Settings**. From 1.4.0, the last tile of the menu is **Biscuit Node**, with the key **B**. JCMK node mode is new in 1.4.10. Before 1.4.17, a flashed board is added under **Node > My nodes**, not from the flashing screen. On a DIY Pi, **My nodes**, a node's screen, **Flash a node**, the flashing screen and adding a wireless node then show the CardputerZero layout. To update, see [[CardputerZero installation|CardputerZero-installation]], or get the [newest CardputerZero package](https://github.com/valleytechsolutions/Quartermaster/releases/latest) (AppStore share code **WARD**). For a DIY Pi, see the [Raspberry Pi release pi-v1.5.3](https://github.com/valleytechsolutions/Quartermaster/releases/tag/pi-v1.5.3) and [[DIY Raspberry Pi|DIY-Raspberry-Pi]].
 
 ## ESP32 nodes
 
@@ -177,7 +177,7 @@ Good to know:
 
 - **Bluetooth** on a node halves its time for Wi-Fi. Boards without extra memory (PSRAM), such as the Stamp-C5, may scan Wi-Fi only.
 - **Power:** a node takes about 150 mA, and up to 350 mA. Wireless nodes take no power from the CardputerZero or the Pi at all.
-- The node firmware that comes with Quartermaster 1.5.2 is version **1.2.1**. **Node > Flash a node** offers the update.
+- The node firmware that comes with Quartermaster 1.5.3 is version **1.3.0**. **Node > Flash a node** offers the update.
 
 ## Flash a node
 
@@ -284,7 +284,7 @@ Press **OK** on a node in **Node > My nodes**:
 
 | Row | What it does |
 | --- | --- |
-| **Name** | The name shown in lists and on the Hardware screen. On a Pi, press **K3** for the keyboard on the screen. |
+| **Name** | The name shown in lists and on the Hardware screen. On a Pi, hold **K3** for the keyboard on the screen. |
 | **Bluetooth** | Lets the node scan Bluetooth too. This halves its time for Wi-Fi. |
 | **Light** | Which light the board has. A node uses no light until you choose one. |
 | **Identify** | Blinks its light for 5 seconds, to tell it from the others. |
@@ -408,7 +408,7 @@ You do not need to install readsb. If a readsb or dump1090 that you set up yours
 The viewer shows the aircraft the stick hears right now, with or without a wardrive.
 
 - **On the CardputerZero:** open **Hardware**. When the RTL-SDR card says "Ready" or "Running", press **A**. **OK** on an aircraft shows all it sent, and **OK** again shows its route on a map. **Tab** changes the order. **S** starts a capture and **S** again ends it. **L** lists the captures, and **D** there deletes one.
-- **On a DIY Pi:** open **Hardware** and move to the card **Radio for aircraft (RTL-SDR)**. Press **K3** and choose **Aircraft**. In the viewer, **K3** offers **Save capture** (or **End capture**), **Sort** and **Captures**. In the list of captures, **K3** offers **Delete**.
+- **On a DIY Pi:** open **Hardware** and move to the card **Radio for aircraft (RTL-SDR)**. Hold **K3** and choose **Aircraft**. In the viewer, holding **K3** offers **Save capture** (or **End capture**), **Sort** and **Captures**. In the list of captures, holding **K3** offers **Delete**.
 
 Captures are saved in `~/quartermaster/aircraft` and are never uploaded. During a wardrive, the viewer reads the same frames the wardrive hears, so it takes nothing from the wardrive. Starting a wardrive closes the viewer first.
 
@@ -440,7 +440,7 @@ More: [Aircraft and LoRa mesh](https://github.com/valleytechsolutions/Quartermas
 
 ## LoRa mesh (CardputerZero only)
 
-With the **M5Stack Cap LoRa-1262** fitted, Quartermaster also logs the Meshtastic and MeshCore nodes around you (small long-range radios people use to chat without phone networks), for **WDGWars and Wardrift**. WiGLE does not take them. Quartermaster only listens. It never sends anything on LoRa.
+With the **M5Stack Cap LoRa-1262** fitted or a supported USB LoRa radio connected, Quartermaster logs nearby Meshtastic and MeshCore nodes for **WDGWars and Wardrift**. WiGLE does not take them. A wardrive only listens. Outside collection, **Radio > LoRa > Messaging** supports public messages after sending is explicitly enabled. See [[Radio in 1.5.3|Radio-1.5.3]] for MeshStick/Glytch setup, cap/USB selection, fixed-network listening and MeshCore time requirements.
 
 The cap only fits the CardputerZero. A DIY Pi has no **LoRa mesh** setting, no **LoRaWAN networks** alert and no LoRa card on the Hardware screen, and its wardrives make no mesh files.
 
@@ -459,7 +459,7 @@ The country picks the band:
 | Australia | 919.875 MHz | 915.800 MHz |
 | New Zealand | 919.875 MHz | 917.375 MHz |
 | South Korea | 922.875 MHz | |
-| Brazil | 903.875 MHz | |
+| Brazil | 903.875 MHz | 923.125 MHz, receive-only |
 
 The cap cannot reach the bands of other countries (such as Japan, Taiwan or India), and has no band for the country choice **Anywhere else**. There it does not listen, and the Hardware screen says "No LoRa band for this country". Where there are both Meshtastic and MeshCore, Quartermaster listens to each in turn, 30 seconds at a time.
 

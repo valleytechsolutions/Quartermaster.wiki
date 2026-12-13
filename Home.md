@@ -1,8 +1,8 @@
 Quartermaster is a wardriving app for the M5Stack CardputerZero and for DIY Raspberry Pi handhelds with a Waveshare 1.44inch or 1.3inch LCD HAT. Plug in your radios and a GPS, press one key, and drive. Quartermaster scans on every radio at the same time, counts each device once, and writes logs in the format WiGLE expects. When the handheld is back online, the logs go to WiGLE, WDGWars and Wardrift by themselves.
 
-This wiki is for **Quartermaster 1.5.2**. The CardputerZero version and the DIY version have their own releases, so their version numbers can differ. The **About** screen shows which version you have. It is the last line of **Settings**.
+This wiki is for **Quartermaster 1.5.3**. The CardputerZero version and the DIY version have their own releases, so their version numbers can differ. The **About** screen shows which version you have. It is the last line of **Settings**.
 
-Testing the next update? See [[1.5.3 Radio Preview|Radio-1.5.3-preview]] for public LoRa messaging, radio selection, spectrum checks and recording protection. It is an optional hardware-test preview; stable and the stores remain on 1.5.2.
+See [[Radio in 1.5.3|Radio-1.5.3]] for public LoRa messaging, radio selection, short spectrum checks and the remaining hardware-verification limits. The release also includes recording protection and the updated Waveshare controls.
 
 | CardputerZero | DIY, Waveshare 1.44inch LCD HAT | DIY, Waveshare 1.3inch LCD HAT |
 | --- | --- | --- |
@@ -33,7 +33,8 @@ Both versions do all of this, except LoRa mesh and a GPS on the Cap LoRa-1262 or
 - **Nodes.** Small ESP32-C5, C3, C6 and S3 boards scan Wi-Fi beside your adapters, and Quartermaster shares the channels out between them. You can use up to 20 nodes: up to 8 plugged in and up to 17 wireless through one hub node.
 - **A 6 GHz node for a Biscuit or a Dual Band Wardriver.** With a 6 GHz USB adapter, Quartermaster can add the 6 GHz band to another wardriver. See [The two 6 GHz node modes](#the-two-6-ghz-node-modes) below.
 - **Aircraft.** Plug in an RTL-SDR stick and the aircraft around you are logged. The aircraft viewer lists them live and shows the route each one flew.
-- **LoRa mesh.** On the CardputerZero, fit the Cap LoRa-1262 and the Meshtastic and MeshCore nodes around you are logged. It only listens and never sends.
+- **LoRa mesh and public messaging.** On the CardputerZero, use the Cap LoRa-1262 or a compatible MeshStick, MeshToad or Glytch USB radio. A wardrive only listens and logs mesh nodes. Outside collection, **Radio > LoRa > Messaging** can receive and, once enabled, send public Meshtastic or MeshCore messages.
+- **Short spectrum checks.** **Radio > Spectrum** offers bounded receive-only band checks with RTL-SDR or HackRF-compatible USB hardware. Collection has priority; continuous SDR sweeping during wardriving is not enabled.
 - **GPS from anything.** A USB receiver or gpsd, and on the CardputerZero also the Cap LoRa-1262 or a Grove GPS unit. Quartermaster finds it by itself.
 
 **Logs and uploads**
@@ -50,7 +51,7 @@ Both versions do all of this, except LoRa mesh and a GPS on the Cap LoRa-1262 or
 - **Recon.** A separate mode that watches for cameras, trackers such as AirTags, Remote ID drones and more. It grades the evidence, warns you, tells you if a device seems to follow you, and has a signal finder and a [fox hunt](/valleytechsolutions/Quartermaster/wiki/Settings-and-alerts#fox-hunt) to walk it down. Recon and a wardrive never run at the same time.
 - **Deep scan.** Off until you turn it on. A spare USB adapter listens in monitor mode during a wardrive or Recon. It adds every network it hears to the log and finds Flock cameras from their probes. With it on, Recon and Drive Alerts also hear drones that send Remote ID over Wi-Fi.
 - **Four themes.** **Settings > Theme** offers **Dark**, **Light**, **BWM** and **WDGWars**. The change shows at once, also during a wardrive.
-- **The battery in view.** The level is at the top of every screen. At 5% a running wardrive is saved in full and keeps recording. A DIY Pi does this only when its power supply reports a battery.
+- **Recording protection.** On CardputerZero, 5% battery or less off the charger sounds an alarm, saves and stops the wardrive. Storage failures and low space produce prominent warnings; GPS warning sounds are optional. A DIY Pi retains its earlier low-battery saving behavior when its power supply reports a battery.
 
 | Dark | Light |
 | --- | --- |
@@ -115,12 +116,12 @@ The project's [user guide](https://github.com/valleytechsolutions/Quartermaster/
 
 ## Quartermaster inside RaspyJack
 
-A proposed RaspyJack menu entry opens the installed Quartermaster app on CardputerZero or either Waveshare HAT. On a build containing the change, select **Payload > Reconnaissance > Quartermaster**. Choose **Quit** on Quartermaster's menu to return to RaspyJack. Availability in an official RaspyJack release depends on upstream review and packaging. [RaspyJack contribution and release status](https://github.com/7h30th3r0n3/Raspyjack/pull/114)
+RaspyJack's Quartermaster menu entry opens the installed app on CardputerZero or either Waveshare HAT. Select **Payload > Reconnaissance > Quartermaster**. Choose **Quit** on Quartermaster's menu to return to RaspyJack. The 1.5.3 bundle and shared Waveshare display update are in [RaspyJack PR #124](https://github.com/7h30th3r0n3/Raspyjack/pull/124); availability in an official RaspyJack release depends on upstream review and packaging.
 
 ## Downloads
 
 - **CardputerZero:** the AppStore, share code **WARD**, or the [CardputerZero package](https://github.com/valleytechsolutions/Quartermaster/releases/latest), the GitHub release with the **Latest** badge. This package is only for the CardputerZero.
-- **DIY Raspberry Pi:** the release [Quartermaster 1.5.2 DIY for Raspberry Pi](https://github.com/valleytechsolutions/Quartermaster/releases/tag/pi-v1.5.2), with a ready SD card image for each HAT and the Pi package.
+- **DIY Raspberry Pi:** the release [Quartermaster 1.5.3 DIY for Raspberry Pi](https://github.com/valleytechsolutions/Quartermaster/releases/tag/pi-v1.5.3), with a ready SD card image for each HAT and the Pi package.
 - **Nodes:** the [Quartermaster Node web flasher](https://valleytechsolutions.github.io/Quartermaster/flasher/), for ESP32-C5, C3, C6 and S3 boards, in Chrome or Edge on a computer or Chrome on Android.
 
 [Project README](https://github.com/valleytechsolutions/Quartermaster#readme) · [[Credits and license|Credits]]

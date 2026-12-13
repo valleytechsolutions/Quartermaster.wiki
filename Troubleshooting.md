@@ -1,4 +1,4 @@
-Something not working? Start at the top of this page. Most problems show up on the **Hardware** screen, in plain words. This page is for Quartermaster 1.5.2, on the CardputerZero first. The part **On a DIY Pi** near the end covers the Raspberry Pi.
+Something not working? Start at the top of this page. Most problems show up on the **Hardware** screen, in plain words. This page is for Quartermaster 1.5.3, on the CardputerZero first. The part **On a DIY Pi** near the end covers the Raspberry Pi.
 
 ## Start here
 
@@ -297,7 +297,7 @@ Aircraft and mesh files never go to WiGLE. With **Settings > Send logs** on **On
 
 A site's logo that stays a badge with two letters is not a fault. The WiGLE and WDGWars logos are read the first time that site sends your stats, and tried again after an hour when that did not work. A site you have no key for keeps its badge, and so does a site that is busy or does not accept your key.
 
-On a DIY Pi, the messages are the same. To join a network, log in to the Pi and run `sudo nmtui`. To ask a site again, press **K3** and choose **Refresh**.
+On a DIY Pi, the messages are the same. To join a network, log in to the Pi and run `sudo nmtui`. To ask a site again, hold **K3** and choose **Refresh**.
 
 ## On a DIY Pi
 
@@ -330,7 +330,7 @@ If your computer refuses to connect after you flashed the card again, the Pi mad
 
 ### Keys and the phone setup on a Pi
 
-- **Keys** is no longer in the menu list. Since 1.4.17 it is in **Settings**, the setting before **About**. From the first setting, move the joystick up twice. On the **Uploads** screen, **K3** offers **Keys** too. **Stats** took its place in the menu list.
+- **Keys** is no longer in the menu list. Since 1.4.17 it is in **Settings**, the setting before **About**. From the first setting, move the joystick up twice. On the **Uploads** screen, holding **K3** offers **Keys** too. **Stats** took its place in the menu list.
 - "Connect the Pi and phone to the same network.": the phone setup screen says this while the Pi is not on a network. Log in and run `sudo nmtui` to join one. See [[Logs and uploads|Logs-and-uploads]].
 
 ### No GPS fix on a Pi
@@ -382,7 +382,7 @@ On a ready image, `cat /etc/quartermaster/image-release` also shows the HAT the 
 | --- | --- |
 | Restart the Pi once, such as "Restart the Pi once so the new permission applies." | Restart the Pi with `sudo reboot`. |
 | Update Quartermaster | Install the newest Pi package: run only step 3 of [Assemble and install manually](https://github.com/valleytechsolutions/Quartermaster/blob/main/docs/diy.md#assemble-and-install-manually), then restart the Pi. |
-| Reinstall Quartermaster | Run the commands of step 3 of [Assemble and install manually](https://github.com/valleytechsolutions/Quartermaster/blob/main/docs/diy.md#assemble-and-install-manually), but type the last one with `--reinstall`: `sha256sum --check SHA256SUMS && sudo apt install --reinstall ./quartermaster-pi_1.5.2_all.deb`. Then restart the Pi. Without `--reinstall`, apt does nothing when this version is already installed. |
+| Reinstall Quartermaster | Run the commands of step 3 of [Assemble and install manually](https://github.com/valleytechsolutions/Quartermaster/blob/main/docs/diy.md#assemble-and-install-manually), but type the last one with `--reinstall`: `sha256sum --check SHA256SUMS && sudo apt install --reinstall ./quartermaster-pi_1.5.3_all.deb`. Then restart the Pi. Without `--reinstall`, apt does nothing when this version is already installed. |
 | Radio helper not found. Reinstall the Pi package from GitHub. | Run `sudo systemctl enable --now quartermaster-radio.socket`. If the message stays, reinstall the Pi package as the line above shows. |
 
 ## Asking for help

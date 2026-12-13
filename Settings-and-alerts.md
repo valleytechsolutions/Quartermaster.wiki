@@ -549,6 +549,12 @@ Recon, the alert list and the alert settings lists show the CardputerZero layout
 | --- | --- |
 | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/diy/128/alert.png" width="256" alt="A wardrive on the 1.44inch HAT with an alert box that says Flock camera"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/diy/240/alert.png" width="240" alt="A wardrive on the 1.3inch HAT with an alert box that says Flock camera"> |
 
+## Draft GPIO adapter settings
+
+[Draft PR #25](https://github.com/valleytechsolutions/Quartermaster/pull/25) adds CardputerZero-only **Top board**, **Adapter module** and **Top board status** settings. These are not in the stable store release. Standard keeps the existing connector behavior. BabelFin and CardConverter V2 reserve the shared pins, start with power off and pause top USB, LoRa-cap probing and Cap/Grove GPS. The C5 Node module option uses Quartermaster Node firmware at 921600 baud after deliberate power-on; None leaves module data disabled. Saved choices take effect next launch, and hardware is changed with the Cardputer powered off.
+
+See [[BabelFin settings and bench checks|BabelFin]] for the C5 firmware choice, USB first-install steps, manual power controls and physical acceptance procedure. Marauder is a different protocol. This draft does not change the firmware already available in the stock or Gh0st stores.
+
 ## More detail
 
 The project's own pages: [Settings](https://github.com/valleytechsolutions/Quartermaster/blob/main/docs/guide/settings.md) · [Drive Alerts and Recon](https://github.com/valleytechsolutions/Quartermaster/blob/main/docs/guide/alerts.md) · [Deep scan](https://github.com/valleytechsolutions/Quartermaster/blob/main/docs/guide/deep-scan.md) · [Power and USB hubs](https://github.com/valleytechsolutions/Quartermaster/blob/main/docs/guide/power.md)

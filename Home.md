@@ -108,7 +108,7 @@ Start with [[6 GHz node mode|6-GHz-node-mode]]. It explains both modes step by s
 - [[6 GHz node mode|6-GHz-node-mode]], [[Biscuit node|Biscuit-node]] and [[JCMK node|JCMK-node]] cover Quartermaster as the 6 GHz node of another wardriver.
 - [[Top port USB board|Top-port-USB-board]] explains the Valleytech expansion board, its 10 µF capacitor and how the extra USB socket works.
 - [[CardConverter V2 integration|CardConverter-V2]] records the planned C5 Flipper adapter support and the complete UART connection that needs verification.
-- [[BabelFin comparison and bench checks|BabelFin]] compares the matching 18-pin headers, different auxiliary sockets and read-only host diagnostics.
+- [[BabelFin settings and bench checks|BabelFin]] covers draft adapter/module settings, C5 Node setup, pin maps and bench checks. This support is not in the stable store release.
 - [[Settings and alerts|Settings-and-alerts]] explains the settings, Drive Alerts and Recon.
 - [[Logs and uploads|Logs-and-uploads]] covers the files, backups, phone setup, and sending logs to WiGLE, WDGWars and Wardrift.
 - [[Stats]] shows your own numbers and ranks on WiGLE, WDGWars and Wardrift, and how to sign in to Wardrift.

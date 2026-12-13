@@ -145,7 +145,7 @@ The CardputerZero AppStore can give you an older version than 1.5.3. In versions
 
 ## CardConverter V2 and BabelFin work
 
-The first target is the JustCallMeKoko C5 Flipper adapter. CardConverter V2 and Rabbit-Labs BabelFin publish matching 18-pin routes. The complete connection to the C5 RX/TX pins remains unverified. See [[CardConverter V2 integration|CardConverter-V2]] for the implementation plan and [[BabelFin settings and bench checks|BabelFin]] for the read-only diagnostic and different auxiliary socket mappings. [Draft PR #25](https://github.com/valleytechsolutions/Quartermaster/pull/25) adds opt-in board selection and a C5 Quartermaster Node UART profile, with manual power and shared-pin reservation. Marauder is not supported by that protocol. Physical acceptance remains outstanding; the stable release and stores are unchanged.
+The first target is the JustCallMeKoko C5 Flipper adapter. CardConverter V2 and Rabbit-Labs BabelFin publish matching 18-pin routes. UART communication through the assembled hardware still needs a physical test. See [[CardConverter V2 integration|CardConverter-V2]] for the implementation plan and [[BabelFin settings and bench checks|BabelFin]] for the read-only diagnostic and different auxiliary socket mappings. [Draft PR #25](https://github.com/valleytechsolutions/Quartermaster/pull/25) adds opt-in board selection and a C5 Quartermaster Node UART profile, with manual power and shared-pin reservation. Marauder is not supported by that protocol. Physical acceptance remains outstanding; the stable release and stores are unchanged.
 
 ## ESP32 nodes
 

@@ -1,6 +1,8 @@
 Quartermaster is a wardriving app for the M5Stack CardputerZero and for DIY Raspberry Pi handhelds with a Waveshare 1.44inch or 1.3inch LCD HAT. Plug in your radios and a GPS, press one key, and drive. Quartermaster scans on every radio at the same time, counts each device once, and writes logs in the format WiGLE expects. When the handheld is back online, the logs go to WiGLE, WDGWars and Wardrift by themselves.
 
-This wiki is for **Quartermaster 1.5.3**. The CardputerZero version and the DIY version have their own releases, so their version numbers can differ. The **About** screen shows which version you have. It is the last line of **Settings**.
+This wiki is for **Quartermaster 1.5.4**. The CardputerZero version and the DIY version have their own releases, so their version numbers can differ. The **About** screen shows which version you have. It is the last line of **Settings**.
+
+Version 1.5.4 adds [[PALPack]] and other optional CardputerZero board profiles, plus [[Waveshare display rotation|Waveshare-display-rotation]] and experimental [[HG HAT|HG-HAT]] status for Zero 2 W. Standard remains the CardputerZero default.
 
 See [[Radio in 1.5.3|Radio-1.5.3]] for public LoRa messaging, radio selection, short spectrum checks and the remaining hardware-verification limits. The release also includes recording protection and the updated Waveshare controls.
 
@@ -107,10 +109,10 @@ Start with [[6 GHz node mode|6-GHz-node-mode]]. It explains both modes step by s
 - [[Radios and nodes|Radios-and-nodes]] covers Wi-Fi adapters and bands, your own ESP32 nodes, aircraft and the LoRa cap.
 - [[6 GHz node mode|6-GHz-node-mode]], [[Biscuit node|Biscuit-node]] and [[JCMK node|JCMK-node]] cover Quartermaster as the 6 GHz node of another wardriver.
 - [[Top port USB board|Top-port-USB-board]] explains the Valleytech expansion board, its 10 µF capacitor and how the extra USB socket works.
-- [[CardConverter V2 integration|CardConverter-V2]] covers draft C5 Flipper adapter support, connector routing and the physical acceptance plan.
-- [[BabelFin settings and bench checks|BabelFin]] covers draft adapter/module settings, C5 Node setup, pin maps and bench checks. This support is not in the stable store release.
-- [[PALPack for CardputerZero|PALPack]] covers the draft USB-scanner/GPIO-GPS arrangement and power qualification.
-- [[Waveshare display rotation|Waveshare-display-rotation]] and [[HG HAT for Zero 2 W|HG-HAT]] cover separate DIY-only draft features.
+- [[CardConverter V2 integration|CardConverter-V2]] covers experimental C5 Flipper adapter support, connector routing and the physical acceptance plan.
+- [[BabelFin settings and bench checks|BabelFin]] covers experimental adapter/module settings, C5 Node setup, pin maps and bench checks. These board profiles are opt-in and physically unverified.
+- [[PALPack for CardputerZero|PALPack]] covers the experimental USB-scanner/GPIO-GPS arrangement and power qualification.
+- [[Waveshare display rotation|Waveshare-display-rotation]] and [[HG HAT for Zero 2 W|HG-HAT]] cover separate DIY-only features.
 - [[Settings and alerts|Settings-and-alerts]] explains the settings, Drive Alerts and Recon.
 - [[Logs and uploads|Logs-and-uploads]] covers the files, backups, phone setup, and sending logs to WiGLE, WDGWars and Wardrift.
 - [[Stats]] shows your own numbers and ranks on WiGLE, WDGWars and Wardrift, and how to sign in to Wardrift.
@@ -121,12 +123,12 @@ The project's [user guide](https://github.com/valleytechsolutions/Quartermaster/
 
 ## Quartermaster inside RaspyJack
 
-RaspyJack's Quartermaster menu entry opens the installed app on CardputerZero or either Waveshare HAT. Select **Payload > Reconnaissance > Quartermaster**. Choose **Quit** on Quartermaster's menu to return to RaspyJack. The 1.5.3 bundle and shared Waveshare display update are in [RaspyJack PR #124](https://github.com/7h30th3r0n3/Raspyjack/pull/124); availability in an official RaspyJack release depends on upstream review and packaging.
+RaspyJack's Quartermaster menu entry opens the installed app on CardputerZero or either Waveshare HAT. Select **Payload > Reconnaissance > Quartermaster**. Choose **Quit** on Quartermaster's menu to return to RaspyJack. The 1.5.4 bundle and shared Waveshare display update are in [RaspyJack PR #124](https://github.com/7h30th3r0n3/Raspyjack/pull/124); availability in an official RaspyJack release depends on upstream review and packaging.
 
 ## Downloads
 
 - **CardputerZero:** the AppStore, share code **WARD**, or the [CardputerZero package](https://github.com/valleytechsolutions/Quartermaster/releases/latest), the GitHub release with the **Latest** badge. This package is only for the CardputerZero.
-- **DIY Raspberry Pi:** the release [Quartermaster 1.5.3 DIY for Raspberry Pi](https://github.com/valleytechsolutions/Quartermaster/releases/tag/pi-v1.5.3), with a ready SD card image for each HAT and the Pi package.
+- **DIY Raspberry Pi:** the release [Quartermaster 1.5.4 DIY for Raspberry Pi](https://github.com/valleytechsolutions/Quartermaster/releases/tag/pi-v1.5.4), with a ready SD card image for each HAT and the Pi package.
 - **Nodes:** the [Quartermaster Node web flasher](https://valleytechsolutions.github.io/Quartermaster/flasher/), for ESP32-C5, C3, C6 and S3 boards, in Chrome or Edge on a computer or Chrome on Android.
 
 [Project README](https://github.com/valleytechsolutions/Quartermaster#readme) · [[Credits and license|Credits]]

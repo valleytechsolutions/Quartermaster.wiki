@@ -1,9 +1,6 @@
 # PALPack on CardputerZero
 
-[Implementation: draft PR #25](https://github.com/valleytechsolutions/Quartermaster/pull/25).
-
-**Development support, CardputerZero only.** This profile is in the GPIO-board draft, not the
-published 1.5.3 package. It implements the first PALPack arrangement: **XIAO ESP32-C5 scanner
+**Experimental support from 1.5.4, CardputerZero only.** It implements the first PALPack arrangement: **XIAO ESP32-C5 scanner
 over USB, onboard GPS over the top connector's hardware UART**. Physical power, assembly,
 antenna and sustained-drive acceptance remain pending. The two Waveshare DIY profiles and
 R36MAX cannot activate this profile.
@@ -48,7 +45,7 @@ Flash through the XIAO USB connection with the Zero and other board connections 
 as required by the board's verified power arrangement. This does not require a new Node binary
 or GPS forwarding firmware. The current Node firmware does not forward GPS, and transmits its
 normal Node protocol on its UART too; keeping that UART isolated matters even when using USB.
-See [Nodes](https://github.com/valleytechsolutions/Quartermaster/blob/docs/gpio-board-integration/docs/guide/nodes.md) and the [Node firmware documentation](https://github.com/valleytechsolutions/Quartermaster/blob/docs/gpio-board-integration/firmware/README.md).
+See [Nodes](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.4/docs/guide/nodes.md) and the [Node firmware documentation](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.4/firmware/README.md).
 
 ## Power qualification before connecting
 
@@ -67,7 +64,7 @@ The SMA connectors need the correct pigtails and antennas for their destinations
 connection needs a suitable GNSS antenna; a Wi-Fi antenna is not interchangeable. Two SMA
 connectors do not provide two C5 radios. This integration adds no 6 GHz, LoRa or PPS timing.
 
-## Settings in the draft build
+## Settings in 1.5.4
 
 1. With no drive, Recon, node session or flash running, select **Settings > Top board > PALPack**.
    The star beside the choice means it will apply next launch. **Standard** remains the default.
@@ -122,5 +119,7 @@ promote the profile to stable until the assembled hardware passes the checks abo
 - [CardputerZero EXT connector](https://docs.m5stack.com/en/CardputerZero#ext-254-14p)
 - [Cardputer ADV EXT connector](https://docs.m5stack.com/en/core/Cardputer-Adv#ext-254-14p)
 - [Seeed XIAO ESP32-C5 pin map](https://wiki.seeedstudio.com/xiao_esp32c5_getting_started/)
+
+[Back to the user guide](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.4/docs/guide/README.md)
 
 [[Back to the wiki|Home]]

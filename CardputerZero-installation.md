@@ -2,7 +2,7 @@ This page is for the M5Stack CardputerZero. If your CardputerZero opens to its h
 
 Building a Raspberry Pi handheld instead? The DIY version is installed another way. See [[DIY Raspberry Pi|DIY-Raspberry-Pi]].
 
-This wiki is for Quartermaster 1.5.3. [Check your version](#check-your-version-and-updates) after you install.
+This wiki is for Quartermaster 1.5.4. [Check your version](#check-your-version-and-updates) after you install. On December 14, 2026, version 1.5.4 was verified in the stock AppStore under **WARD**, and its download matched the [release checksums](https://github.com/valleytechsolutions/Quartermaster/releases/download/v1.5.4/SHA256SUMS).
 
 ## Install from the AppStore (easiest)
 
@@ -32,6 +32,8 @@ The same command also updates Quartermaster.
 
 This command is only for the CardputerZero. It always fetches the CardputerZero package, `quartermaster.deb`, from the GitHub release with the **Latest** badge. Never run it on a Raspberry Pi.
 
+**Previous release:** [CardputerZero 1.5.3 and its checksums](https://github.com/valleytechsolutions/Quartermaster/releases/tag/v1.5.3) remain available on GitHub. Before any reinstall or rollback, save a copy of your logs and settings. New board profiles are optional; choose **Standard** and relaunch to return to the normal connector profile.
+
 **Use apt, not dpkg.** Quartermaster needs a few other packages, for example `rtl-sdr` for aircraft and `usb-modeswitch` for some Wi-Fi adapters. `sudo apt install` fetches them for you. The older command `sudo dpkg -i` does not, so parts of Quartermaster may not work. If you already used `dpkg -i`, run `sudo apt install -f` to fetch what is missing.
 
 ## After the first install: restart once
@@ -43,7 +45,7 @@ If you update from version 1.2.6 or older, restart once more, so the USB reset p
 Then open **Quartermaster** from the launcher:
 
 1. A short animation of a ship plays while Quartermaster loads. Press any key while the ship sails to skip it.
-2. The menu shows eight tiles: **Wardrive**, **Recon**, **Logs**, **Uploads**, **Hardware**, **Settings**, **Stats** and **Node**. Press the letter on a tile to jump to it.
+2. The menu shows eight tiles: **Wardrive**, **Recon**, **Logs**, **Radio**, **Hardware**, **Settings**, **Stats** and **Node**. Press the letter on a tile to jump to it. Uploads are available from **Logs**.
 3. Plug in your GPS and press **H** to open **Hardware**. The GPS turns green when it has a fix.
 
 Your upload keys are in **Keys**, the line above **About** at the end of **Settings**. To get there, press **S** on the menu and move up twice. Before 1.4.17, Keys was a tile on the menu, with the key **K**. Its place on the menu now belongs to **Stats**, with the key **T**. See [[Stats]].
@@ -51,6 +53,8 @@ Your upload keys are in **Keys**, the line above **About** at the end of **Setti
 Next, [[record your first drive|First-drive-and-controls]].
 
 ## Install on Gh0st OS
+
+**Catalog status, December 14, 2026:** the signed Gh0st catalog still lists 1.5.3, whose GitHub store package has been retired. The [1.5.4 refresh request](https://github.com/therezor/CardPuterZeroOS/issues/24) is pending the Gh0st maintainer. Use the direct package below while the Store catalog catches up; repeatedly refreshing the handheld cannot update the maintainer's signed catalog.
 
 [Download Quartermaster for Gh0st OS (.deb)](https://github.com/valleytechsolutions/Quartermaster/releases/latest/download/quartermaster.deb). This is the CardputerZero app. You can install it directly on Gh0st Stable while its Store is showing an older version.
 
@@ -70,7 +74,7 @@ If you downloaded the file on a computer, copy `quartermaster.deb` to your home 
 
 **Choose Quartermaster 1.2.5-1 or later.** From that version, the CardputerZero package accepts the Wi-Fi firmware installed by Gh0st OS Stable. Stock M5 installations continue to use the standard Realtek, MediaTek and Atheros packages. The Gh0st firmware bundle covers a subset of external adapters. Check **Hardware** if an adapter fails to start. [CardputerZero 1.2.5-1 release](https://github.com/valleytechsolutions/Quartermaster/releases/tag/v1.2.5-1)
 
-Gh0st OS rebuilds its Store catalog from M5's registry. Refreshing the handheld fetches the version Gh0st OS has published, which can be older than 1.5.3. [Store catalog](https://therezor.github.io/CardPuterZeroOS/store/catalog) · [Gh0st OS Stable backport](https://github.com/therezor/CardPuterZeroOS/pull/5)
+Gh0st OS rebuilds its Store catalog from M5's registry. Refreshing the handheld fetches the version Gh0st OS has published, which can be older than 1.5.4. [Store catalog](https://therezor.github.io/CardPuterZeroOS/store/catalog) · [Gh0st OS Stable backport](https://github.com/therezor/CardPuterZeroOS/pull/5)
 
 Gh0st OS v0.1.0 used M5's AppStore under the **Store** tile. On that version press **5**, enter **WARD**, press **Enter**, then **7** to install. [M5 AppStore controls](https://github.com/CardputerZero/Store/blob/1ceeaed715766d336b1a885f58d03d5e4c33d6fa/README.md#share-code-flow)
 

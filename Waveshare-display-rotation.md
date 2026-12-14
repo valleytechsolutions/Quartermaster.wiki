@@ -1,8 +1,7 @@
 # Rotate a Waveshare DIY display
 
-**Development builds only:** [combined draft PR #25](https://github.com/valleytechsolutions/Quartermaster/pull/25)
-and [DIY-only review PR #26](https://github.com/valleytechsolutions/Quartermaster/pull/26).
-This setting is not in the published 1.5.3 images. Physical display acceptance remains pending.
+**Available from 1.5.4** in the [DIY release](https://github.com/valleytechsolutions/Quartermaster/releases/tag/pi-v1.5.4).
+Physical display acceptance remains pending.
 
 It applies to the **Waveshare 1.44inch LCD HAT (128x128)** and **1.3inch LCD HAT (240x240)**.
 It does not appear on CardputerZero or R36MAX and does not change their display or keyboard.

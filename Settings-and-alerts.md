@@ -1,4 +1,4 @@
-This page covers Quartermaster 1.5.3 settings, themes, alert tones, recording protection, Drive Alerts, Recon, adult devices, Flock camera detection, Deep scan and Power guard. It is written for the CardputerZero first. The last part, **On a DIY Pi**, says what is different on a Raspberry Pi with a Waveshare HAT.
+This page covers Quartermaster 1.5.4 settings, themes, alert tones, recording protection, Drive Alerts, Recon, adult devices, Flock camera detection, Deep scan and Power guard. It is written for the CardputerZero first. The last part, **On a DIY Pi**, says what is different on a Raspberry Pi with a Waveshare HAT.
 
 The defaults work well. You only need to change a setting when you want something different.
 
@@ -551,13 +551,13 @@ Recon, the alert list and the alert settings lists show the CardputerZero layout
 
 ## Draft GPIO adapter settings
 
-[Draft PR #25](https://github.com/valleytechsolutions/Quartermaster/pull/25) adds CardputerZero-only **Top board**, **Adapter module** and **Top board status** settings. These are not in the stable store release. Standard keeps the existing connector behavior. BabelFin and CardConverter V2 reserve the shared pins, start with power off and pause top USB, LoRa-cap probing and Cap/Grove GPS. The C5 Node module option uses Quartermaster Node firmware at 921600 baud after deliberate power-on; None leaves module data disabled. Saved choices take effect next launch, and hardware is changed with the Cardputer powered off.
+Version 1.5.4 adds CardputerZero-only **Top board**, **Adapter module** and **Top board status** settings. These board profiles are experimental and opt-in. Standard keeps the existing connector behavior. BabelFin and CardConverter V2 reserve the shared pins, start with power off and pause top USB, LoRa-cap probing and Cap/Grove GPS. The C5 Node module option uses Quartermaster Node firmware at 921600 baud after deliberate power-on; None leaves module data disabled. Saved choices take effect next launch, and hardware is changed with the Cardputer powered off.
 
-See [[BabelFin settings and bench checks|BabelFin]] for the C5 firmware choice, USB first-install steps, manual power controls and physical acceptance procedure. Marauder is a different protocol. This draft does not change the firmware already available in the stock or Gh0st stores.
+See [[BabelFin settings and bench checks|BabelFin]] for the C5 firmware choice, USB first-install steps, manual power controls and physical acceptance procedure. Marauder is a different protocol. The Standard profile retains the existing connector behavior.
 
-## PALPack and Waveshare development settings
+## PALPack and Waveshare settings
 
-These additions are drafts and do not change the firmware currently in either CardputerZero store.
+These settings are included in 1.5.4. Expansion-board profiles remain experimental and require physical qualification.
 
 | Setting | Platform | Behaviour |
 | --- | --- | --- |

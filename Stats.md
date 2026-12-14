@@ -1,6 +1,6 @@
 **Stats** shows your own numbers and ranks on WiGLE, WDGWars and Wardrift, right on the handheld. The first page has all three sites. Then each site has a full page of its own. WiGLE and WDGWars are read with the upload keys you already have. Wardrift asks you to sign in once with your Wardrift account.
 
-This page is for Quartermaster 1.5.3, on the CardputerZero and on a DIY Raspberry Pi. It is written for the CardputerZero first. The part **On a DIY Pi** near the end covers the Raspberry Pi.
+This page is for Quartermaster 1.5.4, on the CardputerZero and on a DIY Raspberry Pi. It is written for the CardputerZero first. The part **On a DIY Pi** near the end covers the Raspberry Pi.
 
 > **Which version do you have?** The **About** screen shows it. About is the last line of **Settings**. Stats is new in 1.4.17. Older versions have no Stats. Their menu has a **Keys** tile instead. See [[CardputerZero installation|CardputerZero-installation]] or [[DIY Raspberry Pi|DIY-Raspberry-Pi]] to update.
 

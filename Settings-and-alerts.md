@@ -555,6 +555,20 @@ Recon, the alert list and the alert settings lists show the CardputerZero layout
 
 See [[BabelFin settings and bench checks|BabelFin]] for the C5 firmware choice, USB first-install steps, manual power controls and physical acceptance procedure. Marauder is a different protocol. This draft does not change the firmware already available in the stock or Gh0st stores.
 
+## PALPack and Waveshare development settings
+
+These additions are drafts and do not change the firmware currently in either CardputerZero store.
+
+| Setting | Platform | Behaviour |
+| --- | --- | --- |
+| Top board > PALPack | CardputerZero only | USB C5 scanner plus gated GPIO GPS; manual host power; applies next launch |
+| Display rotation | The two Waveshare DIY profiles only | 0/90/180/270 degrees; rotates HAT joystick directions with the view |
+| Expansion board > HG HAT | Waveshare DIY on Raspberry Pi Zero 2 W only | Battery and board status after I2C setup; existing USB GPS and radio discovery |
+
+**Standard** remains the CardputerZero default; **None** and **0 degrees** remain the DIY defaults.
+See [[PALPack]] for its jumper and USB/header power requirements, [[Waveshare rotation|Waveshare-display-rotation]]
+for controls, and [[HG HAT|HG-HAT]] for GPS, I2C, RTC, USB mode and battery limits.
+
 ## More detail
 
 The project's own pages: [Settings](https://github.com/valleytechsolutions/Quartermaster/blob/main/docs/guide/settings.md) · [Drive Alerts and Recon](https://github.com/valleytechsolutions/Quartermaster/blob/main/docs/guide/alerts.md) · [Deep scan](https://github.com/valleytechsolutions/Quartermaster/blob/main/docs/guide/deep-scan.md) · [Power and USB hubs](https://github.com/valleytechsolutions/Quartermaster/blob/main/docs/guide/power.md)

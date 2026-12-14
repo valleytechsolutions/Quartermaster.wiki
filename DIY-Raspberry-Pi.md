@@ -391,6 +391,18 @@ sudo apt install ./build/quartermaster-pi_1.5.3_all.deb
 
 The Pi package is written to `build/`. Then choose the display setting and the service as in steps 4 and 5 of [Install on a card you already use](#install-on-a-card-you-already-use), and restart the Pi.
 
+## Waveshare rotation and HG HAT development support
+
+[Combined draft PR #25](https://github.com/valleytechsolutions/Quartermaster/pull/25), also available as a
+[DIY-only review in PR #26](https://github.com/valleytechsolutions/Quartermaster/pull/26), adds **Settings > WAVESHARE DIY**
+with display rotation and optional HG board status. These settings are not in the published 1.5.3 images.
+The rotation choices are 0, 90, 180 and 270 degrees; the HAT joystick follows the picture.
+HG support targets the **Raspberry Pi Zero 2 W** with either supported Waveshare LCD HAT.
+
+See [[Waveshare display rotation|Waveshare-display-rotation]] and [[HG HAT setup|HG-HAT]]. Physical
+acceptance is still pending. These DIY changes do not apply to CardputerZero; its separate
+[[PALPack]] profile uses a USB scanner and GPIO GPS.
+
 ## Remove the DIY version
 
 ```sh

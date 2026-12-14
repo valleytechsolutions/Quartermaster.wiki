@@ -6,6 +6,8 @@
 
 - [[CardputerZero installation|CardputerZero-installation]]
 - [[DIY Raspberry Pi|DIY-Raspberry-Pi]]
+- [[Waveshare rotation (draft)|Waveshare-display-rotation]]
+- [[HG HAT for Zero 2 W (draft)|HG-HAT]]
 - [[Radio in 1.5.3|Radio-1.5.3]]
 
 **Use it**
@@ -15,6 +17,7 @@
 - [[Top port USB board|Top-port-USB-board]]
 - [[CardConverter V2 integration|CardConverter-V2]]
 - [[BabelFin settings and bench checks|BabelFin]]
+- [[PALPack for CardputerZero (draft)|PALPack]]
 - [[Settings and alerts|Settings-and-alerts]]
 - [[Logs and uploads|Logs-and-uploads]]
 - [[Stats]]

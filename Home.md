@@ -109,6 +109,8 @@ Start with [[6 GHz node mode|6-GHz-node-mode]]. It explains both modes step by s
 - [[Top port USB board|Top-port-USB-board]] explains the Valleytech expansion board, its 10 µF capacitor and how the extra USB socket works.
 - [[CardConverter V2 integration|CardConverter-V2]] covers draft C5 Flipper adapter support, connector routing and the physical acceptance plan.
 - [[BabelFin settings and bench checks|BabelFin]] covers draft adapter/module settings, C5 Node setup, pin maps and bench checks. This support is not in the stable store release.
+- [[PALPack for CardputerZero|PALPack]] covers the draft USB-scanner/GPIO-GPS arrangement and power qualification.
+- [[Waveshare display rotation|Waveshare-display-rotation]] and [[HG HAT for Zero 2 W|HG-HAT]] cover separate DIY-only draft features.
 - [[Settings and alerts|Settings-and-alerts]] explains the settings, Drive Alerts and Recon.
 - [[Logs and uploads|Logs-and-uploads]] covers the files, backups, phone setup, and sending logs to WiGLE, WDGWars and Wardrift.
 - [[Stats]] shows your own numbers and ranks on WiGLE, WDGWars and Wardrift, and how to sign in to Wardrift.

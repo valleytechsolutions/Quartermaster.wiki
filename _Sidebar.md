@@ -1,4 +1,4 @@
-**Quartermaster 1.5.4**
+**Quartermaster 1.5.5**
 
 - [[Home]]
 
@@ -32,3 +32,7 @@
 
 - [[Troubleshooting]]
 - [[Credits]]
+
+- [[USB monitor mode|USB-monitor-mode]]
+- [[Clock and upload recovery|Clock-and-upload-recovery]]
+- [[Power and USB load|Power-and-USB-load]]

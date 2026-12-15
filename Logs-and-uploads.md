@@ -47,7 +47,7 @@ The settings folder, `~/.config/quartermaster`, holds:
 - **Safe after a crash.** After a crash or a power cut, Quartermaster finishes that log the next time it opens, and says "Finished the log of your last wardrive."
 - **Very long drives.** Quartermaster keeps at most 25,000 devices in memory, or 35,000 with **Full track**. Then a device that has not been heard for 2 minutes is let go. It stays in the log and the summary. If it is heard again later, it counts as a new device, so the counters and the summary can list it twice.
 
-Every log starts with a line that names the app and the device, such as `WigleWifi-1.6,appRelease=Quartermaster 1.5.4,model=CardputerZero,...`.
+Every log starts with a line that names the app and the device, such as `WigleWifi-1.6,appRelease=Quartermaster 1.5.5,model=CardputerZero,...`.
 
 ## The Logs screen
 
@@ -325,3 +325,7 @@ scp -r pi@quartermaster.local:quartermaster/aircraft .
 The project's own pages: [Uploads](https://github.com/valleytechsolutions/Quartermaster/blob/main/docs/guide/uploads.md) · [Files and logs](https://github.com/valleytechsolutions/Quartermaster/blob/main/docs/guide/files.md) · [Stats](https://github.com/valleytechsolutions/Quartermaster/blob/main/docs/guide/stats.md)
 
 See also [[First drive and controls|First-drive-and-controls]] · [[Settings and alerts|Settings-and-alerts]] · [[Stats]] · [[Troubleshooting]]
+
+## Clock recovery in 1.5.5
+
+On CardputerZero, **Settings > System clock** shows network-time health and a discrepancy with fresh GPS time. Stop recording before confirming **Enable**. Wait for synchronization before retrying a saved log. [[Clock and upload recovery|Clock-and-upload-recovery]] gives the complete steps and the terminal fallback.

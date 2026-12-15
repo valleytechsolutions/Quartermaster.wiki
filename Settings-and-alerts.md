@@ -1,6 +1,16 @@
-This page covers Quartermaster 1.5.4 settings, themes, alert tones, recording protection, Drive Alerts, Recon, adult devices, Flock camera detection, Deep scan and Power guard. It is written for the CardputerZero first. The last part, **On a DIY Pi**, says what is different on a Raspberry Pi with a Waveshare HAT.
+This page covers Quartermaster 1.5.5 settings, themes, alert tones, recording protection, Drive Alerts, Recon, adult devices, Flock camera detection, Deep scan and Power guard. It is written for the CardputerZero first. The last part, **On a DIY Pi**, says what is different on a Raspberry Pi with a Waveshare HAT.
 
 The defaults work well. You only need to change a setting when you want something different.
+
+## Changes in 1.5.5
+
+Ordinary CardputerZero alert sounds use the calibrated output level confirmed on a device, with buffered playback and smooth preview transitions. System volume and mute still apply. Battery, storage and GPS warnings keep their previous levels.
+
+**Settings > System clock**, under Uploads, shows network time, synchronization and any discrepancy with a fresh GPS timestamp. Stop recording before requesting **Enable**. The screen distinguishes a successful request from actual clock synchronization. See [[Clock and upload recovery|Clock-and-upload-recovery]].
+
+**Settings > USB load warning** offers **1,000 mA** (default) and **1,500 mA** for the estimated-load advisory. It does not change port capacity or the existing Power guard. See [[Power and USB load|Power-and-USB-load]]. These two settings apply to CardputerZero.
+
+**All adapters listen > All USB** adds experimental automatic monitoring on eligible USB adapters when **Deep scan** is On and **Monitor adapter** is Auto. It covers every kernel-enabled 2.4, 5 and 6 GHz frequency across channel rounds. Deep scan stays off by default; turning it off restores ordinary scanning. See [[USB monitor mode|USB-monitor-mode]] for hotplug, channel sharing, CPU fallback and the physical test limits.
 
 ## Recording protection in 1.5.3
 

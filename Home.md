@@ -117,6 +117,7 @@ Start with [[6 GHz node mode|6-GHz-node-mode]]. It explains both modes step by s
 - [[Logs and uploads|Logs-and-uploads]] covers the files, backups, phone setup, and sending logs to WiGLE, WDGWars and Wardrift.
 - [[Stats]] shows your own numbers and ranks on WiGLE, WDGWars and Wardrift, and how to sign in to Wardrift.
 - [[Troubleshooting]] covers blank screens, missing GPS fixes, empty logs, and USB or upload problems.
+- [WiGLE stuck on Waiting with a clock error](Logs-and-uploads#wigle-clock-error) · [Built-in Bluetooth on Gh0st OS](Troubleshooting#built-in-bluetooth-on-gh0st-os)
 - [[Credits]] thanks the people and projects that Quartermaster builds on, and has the license.
 
 The project's [user guide](https://github.com/valleytechsolutions/Quartermaster/blob/main/docs/guide/README.md) has every detail, and the [changelog](https://github.com/valleytechsolutions/Quartermaster/blob/main/CHANGELOG.md) says what each version brought.

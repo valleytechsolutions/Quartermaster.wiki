@@ -30,7 +30,9 @@ Something not working? Start at the top of this page. Most problems show up on t
 | No 5 or 6 GHz networks | Open **Hardware** and check the bands of each adapter. The CardputerZero's built-in Wi-Fi covers 2.4 GHz only. For 6 GHz you need a Wi-Fi 6E adapter, such as one with an MT7921AU or MT7925U chip. Check that **Settings > Wi-Fi bands kept** is on **All**. |
 | Adapters keep dropping off, or the hub disconnects | Not enough power. Use a powered USB hub of 3 to 4 A, fewer adapters, or smaller ones. See [USB power](#usb-power) below. |
 | A message asks you to restart once | The install added permissions that only apply after a restart. Restart the Cardputer once. |
-| Uploads do not go out | Open **Uploads** (**U**). Check the internet connection, **Settings > Send logs** and each site's key. See [Uploads](#uploads) below. |
+| Uploads do not go out | Open **Logs** (**L**), then **Sites** (**S**). Check the internet connection, **Settings > Send logs** and each site's key. See [Uploads](#uploads) below. |
+| WiGLE stays orange and the key test reports a clock error | [Check network time and retry the saved log](Logs-and-uploads#wigle-clock-error). Keep the existing key and log. |
+| Internal Bluetooth appears disabled on Gh0st OS | [Check the system switch and app settings](#built-in-bluetooth-on-gh0st-os). |
 | There is no **Keys** tile on the menu, or **K** does nothing there | Since 1.4.17, **Keys** is in **Settings**, the line above **About**. Press **S**, move up twice with **F** and press **OK**. **K** still opens Keys from the summary of a wardrive and from **Uploads**. The **Stats** tile took its place on the menu. See [Where Keys is](/valleytechsolutions/Quartermaster/wiki/Logs-and-uploads#where-keys-is). |
 | **Stats** shows no numbers, or a message instead | See [Stats](#stats) below. |
 | The phone setup page says **Not on a network** | Join Wi-Fi in the CardputerZero settings first. The screen updates by itself. |
@@ -101,6 +103,20 @@ The Cardputer's USB port gives about 1,000 mA. Many Wi-Fi adapters take much mor
 The fix is almost always a powered USB hub of 3 to 4 A, or fewer or smaller adapters. If your powered hub says it has no power of its own, set **Settings > USB hub power** to **Hub has power**. See [[Settings and alerts|Settings-and-alerts]] for how Power guard works.
 
 ## Bluetooth
+
+### Built-in Bluetooth on Gh0st OS
+
+Gh0st OS ships with Bluetooth off and remembers the radio setting across restarts. If the built-in radio appears disabled, check both the OS and the app.
+
+1. In **Gh0st OS > Settings > Bluetooth**, check the first switch. Turn it on if you want Bluetooth enabled.
+2. In **Quartermaster > Settings**, check **Bluetooth scan** and **Bluetooth radio**. **USB only** excludes the built-in controller. **Auto** allows either type. **Built-in only** selects the internal one.
+3. If Bluetooth works in the OS but Quartermaster cannot access it, check **Gh0st OS > Settings > Apps > Quartermaster > Network**. For isolated apps, turning Network off also removes access to BlueZ, the Linux Bluetooth service. This permission also grants network access. After changing it, fully close and reopen Quartermaster.
+
+In 1.5.3 and 1.5.4, **Bluetooth scanning is enabled** on the Hardware screen reflects the app setting. It does not confirm that the OS has powered the radio. If the problem persists, report the exact Hardware message, the Gh0st OS and Quartermaster versions, and whether the controller appears in Gh0st OS.
+
+[Gh0st OS radio defaults](https://github.com/therezor/CardPuterZeroOS/blob/7c848f586df5f3fee87c8674f5f3a85508b30bc0/docs/beta.md#L74-L77) · [App permissions](https://github.com/therezor/CardPuterZeroOS/blob/7c848f586df5f3fee87c8674f5f3a85508b30bc0/docs/isolation.md#L22-L30)
+
+### Bluetooth messages
 
 | Message | What to do |
 | --- | --- |
@@ -256,7 +272,7 @@ Deep scan, Direct scans, Radio tuning and both node modes use the radio helper t
 | Message | What to do |
 | --- | --- |
 | No internet connection | The Cardputer is offline. It tries again later. |
-| The clock is not set yet. Will try again | It tries again later. |
+| The clock is not set yet. Will try again | [Check network time and retry the saved log](Logs-and-uploads#wigle-clock-error). |
 | Secure connection failed. Will try again | The secure connection to the site could not be made. Check the date and time of the Cardputer, and the Wi-Fi you are on. It tries again later. |
 | No answer in time. Will try again | The site was too slow to answer. It tries again later. |
 | Connection problem: the site closed the connection | The site, or the network on the way, ended the connection. It tries again later. "Connection problem: the answer could not be read" means the same for an answer that came only in part or made no sense. |
@@ -275,7 +291,7 @@ Aircraft and mesh files never go to WiGLE. With **Settings > Send logs** on **On
 | --- | --- |
 | No internet connection | The Cardputer is offline. Join Wi-Fi in the CardputerZero settings, then press **R**. The page keeps the numbers it read last. |
 | No answer in time | The site was too slow. Quartermaster asks again after a minute. |
-| The clock is not set yet | The Cardputer's clock is not set yet. Quartermaster asks again after a minute. |
+| The clock is not set yet | [Check the system clock and network time](Logs-and-uploads#wigle-clock-error). A certificate date error can also cause this message. |
 | Secure connection failed | The secure connection to the site could not be made. Check the date and time of the Cardputer, and the Wi-Fi you are on. Quartermaster asks again after a minute. An upload says the same, with "Will try again". |
 | Connection problem: the site closed the connection | The site, or the network on the way, ended the connection. Quartermaster asks again after a minute. "Connection problem: the answer could not be read" means the same for an answer that came only in part or made no sense. |
 | WiGLE did not accept the name and token | Check your WiGLE API name and token under **Settings > Keys**. |

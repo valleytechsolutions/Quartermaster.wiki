@@ -169,7 +169,7 @@ If a site cannot be reached, Quartermaster tries again later, waiting longer eac
 
 ## The Uploads screen
 
-Press **U** on the menu. The top line says how things stand, for example "Every log has been sent", "2 uploads waiting" or "Add a key to start uploading". Each site shows:
+On current releases, open **Logs** (**L**), then press **S** for **Sites**. Up to 1.4.23, **U** opened **Uploads** from the menu. The top line says how things stand, for example "Every log has been sent", "2 uploads waiting" or "Add a key to start uploading". Each site shows:
 
 - **NO KEY**, **KEY SAVED** or **KEY REFUSED**,
 - how many files were sent, are waiting, or were refused,
@@ -190,7 +190,7 @@ To see what each site did with one file, open the log on the **Logs** screen. Pr
 | Message | Meaning |
 | --- | --- |
 | No internet connection | The Cardputer is offline. It tries again later. |
-| The clock is not set yet. Will try again | The Cardputer's clock is not set yet. It tries again later. |
+| The clock is not set yet. Will try again | The certificate date check failed. [Check the system clock and retry](#wigle-clock-error). |
 | Secure connection failed. Will try again | The secure connection to the site could not be made. Check the date and time of the Cardputer, and the Wi-Fi you are on. It tries again later. |
 | No answer in time. Will try again | The site was too slow to answer. It tries again later. |
 | Connection problem: the site closed the connection | The site, or the network on the way, ended the connection. It tries again later. "Connection problem: the answer could not be read" means the same for an answer that came only in part or made no sense. |
@@ -202,6 +202,23 @@ To see what each site did with one file, open the log on the **Logs** screen. Pr
 | Wardrift is busy with another upload. Will try again | It retries by itself. |
 
 Since 1.4.17, a connection that fails says what happened in plain words, as above. [[Stats]] uses the same words when it cannot reach a site, without "Will try again".
+
+## WiGLE clock error
+
+If a saved log stays orange (**Waiting**), open **Settings > Keys**, highlight the saved WiGLE key and press **T**. If the test says **“The clock is not set yet. Will try again”**, check the device date before changing the key. HTTPS checks certificate dates against the system clock. A GPS timestamp in a log can be correct while that clock is wrong.
+
+1. Save and stop any recording. Connect the device to the internet.
+2. Compare the device date and time with a trusted clock. On the stock CardputerZero, check **Settings > Date & Time > Network Time** in the launcher. Turn it on if it is off. In PuTTY or another SSH terminal, run `timedatectl status` to check the clock and synchronization.
+3. If network time is inactive, this command enables the installed time service and checks its progress after 15 seconds.
+
+   ```sh
+   sudo timedatectl set-ntp true && sleep 15 && timedatectl status
+   ```
+
+4. Look for the correct date and time, **System clock synchronized: yes** and **NTP service: active**. If it still says **no**, wait a minute and run `timedatectl status` again. If it stays unsynchronized, check the internet connection and the OS time service.
+5. Test the saved WiGLE key again. Open **Logs** (**L**). If the file is still waiting, press **U** once to upload. Press **S** for **Sites** or open the log to confirm WiGLE received it. On a Waveshare Pi, hold **K3** in Logs for **Upload now** or **Sites**.
+
+A certificate-date failure leaves the log queued. If the date is correct and the same error persists, the site's certificate may be out of date. Keep certificate verification on. Report the exact message and app version without sharing keys or logs.
 
 ## Copy and back up your files
 

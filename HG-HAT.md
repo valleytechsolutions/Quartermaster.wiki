@@ -1,7 +1,7 @@
 # HG HAT on a Waveshare DIY Quartermaster
 
 Experimental support from 1.5.4 for the **Raspberry Pi Zero 2 W** with the **Waveshare 1.44inch LCD HAT
-(st7735-128)** or **1.3inch LCD HAT (st7789-240)**. Use the 1.5.5 Pi package or images. Physical acceptance is still pending.
+(st7735-128)** or **1.3inch LCD HAT (st7789-240)**. Use the 1.5.7 Pi package or images. Physical acceptance is still pending.
 CardputerZero and R36MAX do not offer or activate this profile.
 
 ## What works through each connection
@@ -34,7 +34,7 @@ Do not run the Pwnagotchi installer on Quartermaster: its plugin, service paths 
 belong to a different application. Quartermaster reads the GPS itself; a second GPS plugin must
 not open the same serial port.
 
-After installing the 1.5.5 Pi package:
+After installing the 1.5.7 Pi package:
 
 1. Stop any active drive. SSH into the Pi over its normal network connection.
 2. Enable I2C and grant the image's application account access:
@@ -163,6 +163,6 @@ reader of that documented interface, with its own existing GPS, Wi-Fi and UI com
 does not redistribute the vendor installer or bundled binary packages.
 
 - [Raspberry Pi RTC overlay reference](https://github.com/raspberrypi/firmware/blob/master/boot/overlays/README)
-- [DIY installation and controls](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.5/docs/diy.md)
+- [DIY installation and controls](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.7/docs/diy.md)
 
 [[Back to the wiki|Home]]

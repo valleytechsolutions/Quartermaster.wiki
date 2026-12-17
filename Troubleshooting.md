@@ -1,4 +1,4 @@
-Something not working? Start at the top of this page. Most problems show up on the **Hardware** screen, in plain words. This page is for Quartermaster 1.5.5, on the CardputerZero first. The part **On a DIY Pi** near the end covers the Raspberry Pi.
+Something not working? Start at the top of this page. Most problems show up on the **Hardware** screen, in plain words. This page is for Quartermaster 1.5.7, on the CardputerZero first. The part **On a DIY Pi** near the end covers the Raspberry Pi.
 
 ## Start here
 
@@ -82,7 +82,7 @@ An adapter that is plugged in but has not started after 10 seconds gets a line o
 
 MT7601U, MT7610U, MT7612U and Ralink adapters need the package `firmware-misc-nonfree`. Install it once, while online, with `sudo apt install firmware-misc-nonfree`, then plug the adapter in again.
 
-The project's [Wi-Fi adapters](https://github.com/valleytechsolutions/Quartermaster/blob/main/docs/guide/wifi-adapters.md) page lists which chips work, and how to check a Realtek adapter.
+The project's [Wi-Fi adapters](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.7/docs/guide/wifi-adapters.md) page lists which chips work, and how to check a Realtek adapter.
 
 ## USB power
 
@@ -322,7 +322,7 @@ On a DIY Pi, the messages are the same. To join a network, log in to the Pi and 
 1. Wait. The first start of a new card takes a few minutes, and the Pi may restart once.
 2. Switch the Pi off. Check that the HAT sits fully on the 40-pin header, with pin 1 lined up.
 3. If you chose **Quit** on the menu, Quartermaster stays closed until the Pi starts again. Restart the Pi.
-4. After a manual install, check that you ran every command of steps 3 to 5 of [Assemble and install manually](https://github.com/valleytechsolutions/Quartermaster/blob/main/docs/diy.md#assemble-and-install-manually) and restarted the Pi.
+4. After a manual install, check that you ran every command of steps 3 to 5 of [Assemble and install manually](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.7/docs/diy.md#assemble-and-install-manually) and restarted the Pi.
 5. Still blank? Log in and read the app's log (see the commands below). A line such as "Cannot open st7735-128 display or controls" says what went wrong.
 
 ### The picture is wrong
@@ -397,8 +397,8 @@ On a ready image, `cat /etc/quartermaster/image-release` also shows the HAT the 
 | Where a message says | What to do on a Pi |
 | --- | --- |
 | Restart the Pi once, such as "Restart the Pi once so the new permission applies." | Restart the Pi with `sudo reboot`. |
-| Update Quartermaster | Install the newest Pi package: run only step 3 of [Assemble and install manually](https://github.com/valleytechsolutions/Quartermaster/blob/main/docs/diy.md#assemble-and-install-manually), then restart the Pi. |
-| Reinstall Quartermaster | Run the commands of step 3 of [Assemble and install manually](https://github.com/valleytechsolutions/Quartermaster/blob/main/docs/diy.md#assemble-and-install-manually), but type the last one with `--reinstall`: `sha256sum --check SHA256SUMS && sudo apt install --reinstall ./quartermaster-pi_1.5.5_all.deb`. Then restart the Pi. Without `--reinstall`, apt does nothing when this version is already installed. |
+| Update Quartermaster | Install the newest Pi package: run only step 3 of [Assemble and install manually](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.7/docs/diy.md#assemble-and-install-manually), then restart the Pi. |
+| Reinstall Quartermaster | Run the commands of step 3 of [Assemble and install manually](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.7/docs/diy.md#assemble-and-install-manually), but type the last one with `--reinstall`: `sha256sum --check SHA256SUMS && sudo apt install --reinstall ./quartermaster-pi_1.5.7_all.deb`. Then restart the Pi. Without `--reinstall`, apt does nothing when this version is already installed. |
 | Radio helper not found. Reinstall the Pi package from GitHub. | Run `sudo systemctl enable --now quartermaster-radio.socket`. If the message stays, reinstall the Pi package as the line above shows. |
 
 ## Asking for help
@@ -413,8 +413,12 @@ If you are still stuck, open an issue on the [project's GitHub page](https://git
 
 Remove your upload keys and any locations you want to keep private before you attach a file. Never attach `accounts.json` or `stats.json`.
 
-The project's own [Troubleshooting](https://github.com/valleytechsolutions/Quartermaster/blob/main/docs/guide/troubleshooting.md) page lists every message of the Hardware screen.
+The project's own [Troubleshooting](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.7/docs/guide/troubleshooting.md) page lists every message of the Hardware screen.
 
 ## Clock and sound improvements in 1.5.5
 
 For a WiGLE certificate-date error, open **Settings > System clock**, stop recording and review the network-time repair. Retest the saved log after synchronization. See [[Clock and upload recovery|Clock-and-upload-recovery]]. The calibrated alert player in 1.5.5 addresses high-level breakup and repeated-preview transitions. Keep the launcher speaker level in mind when comparing loudness.
+
+## Recording and radio diagnostics in 1.5.6
+
+For interrupted recordings, failed saves or retained `.recovery` files, follow [[Recording recovery|Recording-recovery]]. To inspect scan timing and export a report without upload keys or location data, see [[Performance and diagnostics|Performance-and-diagnostics]]. AIR and MESH uploads are available from the filters in **Logs**; [[Logs and uploads|Logs-and-uploads#find-aircraft-and-mesh-uploads]] explains the service results.

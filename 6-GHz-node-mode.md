@@ -10,8 +10,8 @@ There are two node modes, one for each kind of device:
 Both modes are on the **Node** tile of Quartermaster 1.4.10 and newer, on the CardputerZero and on a DIY Raspberry Pi. They work the same way on both.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/home.png" width="320" alt="The CardputerZero menu: eight tiles, the last one is Node, with the Biscuit Shop and JCMK logos">
-  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/node-menu.png" width="320" alt="The Node menu: My nodes, Flash a node, Biscuit node and JCMK node">
+  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/home.png" width="320" alt="The CardputerZero menu: eight tiles, the last one is Node, with the Biscuit Shop and JCMK logos">
+  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/node-menu.png" width="320" alt="The Node menu: My nodes, Flash a node, Biscuit node and JCMK node">
 </p>
 
 ## Where to find it
@@ -30,7 +30,7 @@ In the Node menu, the line beside each mode says what it is doing: **Off**, or a
 
 | Waveshare 1.44inch LCD HAT | Waveshare 1.3inch LCD HAT |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/diy/128/node-menu.png" width="256" alt="The Node menu on the 1.44inch HAT: My nodes, Flash a node, Biscuit node and JCMK node"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/diy/240/node-menu.png" width="240" alt="The Node menu on the 1.3inch HAT: My nodes, Flash a node, Biscuit node and JCMK node"> |
+| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/diy/128/node-menu.png" width="256" alt="The Node menu on the 1.44inch HAT: My nodes, Flash a node, Biscuit node and JCMK node"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/diy/240/node-menu.png" width="240" alt="The Node menu on the 1.3inch HAT: My nodes, Flash a node, Biscuit node and JCMK node"> |
 
 ## Which one do I need?
 
@@ -43,7 +43,7 @@ In the Node menu, the line beside each mode says what it is doing: **Off**, or a
 | | Biscuit node | JCMK node |
 | --- | --- | --- |
 | **The other device** | A Biscuit, Biscuit Pro or Biscuit Ultra from [BiscuitShop](https://biscuitshop.us) | justcallmekoko's [ESP32 Dual Band Wardriver](https://github.com/justcallmekoko/ESP32DualBandWardriver), also called the C5 Wardriver |
-| **What you need on Quartermaster** | A 6 GHz USB adapter with an MT7921AU or MT7925U chip. This wiki follows Quartermaster 1.5.5. Versions from 1.2.12 have the mode too, in another place (see [Older versions](#older-versions)). | A 6 GHz USB adapter with an MT7921AU or MT7925U chip, and Quartermaster 1.4.10 or newer |
+| **What you need on Quartermaster** | A 6 GHz USB adapter with an MT7921AU or MT7925U chip. This wiki follows Quartermaster 1.5.7. Versions from 1.2.12 have the mode too, in another place (see [Older versions](#older-versions)). | A 6 GHz USB adapter with an MT7921AU or MT7925U chip, and Quartermaster 1.4.10 or newer |
 | **Firmware on the other device** | v1.7.0 or newer, the release that added Pager nodes | v2.4.1 or newer, so that the core confirms each network it gets. justcallmekoko's Pager node needs it too. |
 | **How to set up the other device** | **Extended** node mode. Secure node mode does not take Pager nodes. | **Core** mode, with **ESP-NOW encryption off** |
 | **Works like** | The Biscuit Pager node for the Hak5 Pager by GSHD and [CodeHedge](https://github.com/CodeHedge) | justcallmekoko's own Pager node, the C5 Wardriver node payload in his [Hak5 Pager payloads](https://github.com/justcallmekoko/wifipineapplepager-payloads) |
@@ -88,7 +88,7 @@ The built-in Wi-Fi has no 6 GHz. That is true for the CardputerZero and for ever
 
 **Pick a free adapter.** Node mode cannot use an adapter that is connected to a Wi-Fi network. Disconnect it from the network first. If more than one suitable adapter is plugged in, Quartermaster uses one of them, and the node screen shows which one, such as **Adapter wlan1**.
 
-**Power.** A tri-band MT7921AU adapter takes about 600 mA, and up to 900 mA when it starts. The CardputerZero's USB port gives about 1,000 mA. Large adapters with several antennas, such as the ALFA AWUS036AXML, can draw more than the port gives. One ALFA AWUS036AXML did not start on the test device. Small adapters are the safest choice. A powered USB hub helps. [Power and USB hubs](https://github.com/valleytechsolutions/Quartermaster/blob/main/docs/guide/power.md)
+**Power.** A tri-band MT7921AU adapter takes about 600 mA, and up to 900 mA when it starts. The CardputerZero's USB port gives about 1,000 mA. Large adapters with several antennas, such as the ALFA AWUS036AXML, can draw more than the port gives. One ALFA AWUS036AXML did not start on the test device. Small adapters are the safest choice. A powered USB hub helps. [Power and USB hubs](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.7/docs/guide/power.md)
 
 **Your country must allow 6 GHz.** In most countries it does. **Settings > Country** in Quartermaster does not change the Wi-Fi country of the adapters.
 
@@ -101,7 +101,7 @@ The built-in Wi-Fi has no 6 GHz. That is true for the CardputerZero and for ever
 - **On a Pi Zero,** there is only one USB port for data. Plug the adapter into an OTG hub when the Pi has other USB devices too.
 - **In the United States,** 6 GHz may only be scanned by listening. Node mode only listens on 6 GHz.
 
-More about adapters: [[Radios and nodes|Radios-and-nodes]] and the [Wi-Fi adapter guide](https://github.com/valleytechsolutions/Quartermaster/blob/main/docs/guide/wifi-adapters.md).
+More about adapters: [[Radios and nodes|Radios-and-nodes]] and the [Wi-Fi adapter guide](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.7/docs/guide/wifi-adapters.md).
 
 ## Before you start
 
@@ -123,7 +123,7 @@ More about adapters: [[Radios and nodes|Radios-and-nodes]] and the [Wi-Fi adapte
 
 ## Older versions
 
-The CardputerZero AppStore can give you an older version than 1.5.5. The **About** screen shows which version you have. In older versions:
+The CardputerZero AppStore can give you an older version than 1.5.7. The **About** screen shows which version you have. In older versions:
 
 - Biscuit node mode first came in version 1.2.12, under **Settings > Biscuit node**.
 - From 1.4.0, the last tile of the menu is **Biscuit Node**, with the key **B**, and the name on the Biscuit is also a setting, **Settings > Name on the Biscuit**.
@@ -133,7 +133,7 @@ The CardputerZero AppStore can give you an older version than 1.5.5. The **About
 - Before 1.4.17, node mode says "The 6 GHz adapter is in use for a network." for every 6 GHz adapter it cannot use. Check that the adapter is not connected to a network and has an MT7921AU or MT7925U chip.
 - Before 1.4.17, pulling out the adapter while node mode runs can show "OSError: [Errno 100] Network is down". Plug the adapter back in and start node mode again.
 
-To update, see [[CardputerZero installation|CardputerZero-installation]], or get the newest package from the [CardputerZero release](https://github.com/valleytechsolutions/Quartermaster/releases/latest) (AppStore share code **WARD**). For a DIY Pi, use the [Raspberry Pi release pi-v1.5.5](https://github.com/valleytechsolutions/Quartermaster/releases/tag/pi-v1.5.5) and see [[DIY Raspberry Pi|DIY-Raspberry-Pi]].
+To update, see [[CardputerZero installation|CardputerZero-installation]], or get the newest package from the [CardputerZero release](https://github.com/valleytechsolutions/Quartermaster/releases/latest) (AppStore share code **WARD**). For a DIY Pi, use the [Raspberry Pi release pi-v1.5.7](https://github.com/valleytechsolutions/Quartermaster/releases/tag/pi-v1.5.7) and see [[DIY Raspberry Pi|DIY-Raspberry-Pi]].
 
 ## The detailed guides
 
@@ -141,7 +141,7 @@ To update, see [[CardputerZero installation|CardputerZero-installation]], or get
 - [[JCMK node|JCMK-node]]: every step, picking your core, every screen state, the DIY Pi keys, troubleshooting and questions.
 - [[Radios and nodes|Radios-and-nodes]]: adapters and bands, the Node menu, your own ESP32 nodes, wireless nodes, aircraft and LoRa.
 
-The project's own pages: [Biscuit node](https://github.com/valleytechsolutions/Quartermaster/blob/main/docs/guide/biscuit.md) · [JCMK node](https://github.com/valleytechsolutions/Quartermaster/blob/main/docs/guide/jcmk.md) · [Nodes](https://github.com/valleytechsolutions/Quartermaster/blob/main/docs/guide/nodes.md)
+The project's own pages: [Biscuit node](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.7/docs/guide/biscuit.md) · [JCMK node](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.7/docs/guide/jcmk.md) · [Nodes](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.7/docs/guide/nodes.md)
 
 ## Credits
 

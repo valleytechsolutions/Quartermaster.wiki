@@ -1,6 +1,12 @@
-Quartermaster is made by [Valleytech Solutions](https://github.com/valleytechsolutions). It builds on the work and research of many people and projects. This page lists all of them, as the project's [README](https://github.com/valleytechsolutions/Quartermaster#credits) and its [License and credits](https://github.com/valleytechsolutions/Quartermaster/blob/main/docs/guide/license.md) page do.
+Quartermaster is made by [Valleytech Solutions](https://github.com/valleytechsolutions). It builds on the work and research of many people and projects. This page lists all of them, as the project's [README](https://github.com/valleytechsolutions/Quartermaster#credits) and its [License and credits](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.7/docs/guide/license.md) page do.
 
 Naming a person, project or company here is a thank-you for their work. It does not mean that they endorse Quartermaster.
+
+## PINGEQUA Scout Cap
+
+Credit to **[PINGEQUA Lab](https://github.com/pingequalab)** for the [Scout Cap hardware](https://www.pingequa.com/products/cardputer-adv-scout-cap), its board-specific [factory firmware](https://github.com/pingequalab/scout-cap-firmware), and the [official Scout web flasher](https://flash.pingequa.com/devices/scout-cap). The factory firmware builds on **7h30th3r0n3's Evil-M5Project ESP32-C5 companion firmware**; both authors are credited in its [MIT license](https://github.com/pingequalab/scout-cap-firmware/blob/main/LICENSE).
+
+Quartermaster maintains the separate CardputerZero adaptation, detached USB node image and experimental GPIO FLOW image. See [[Scout Cap|Scout-Cap]] for connection choices and the remaining acceptance limits, and [[Scout GPIO protocol|Scout-GPIO-Protocol]] for the transport and source references. These credits do not imply vendor endorsement.
 
 ## The two 6 GHz node modes
 
@@ -18,7 +24,7 @@ Quartermaster can be the 6 GHz node of a Biscuit or of an ESP32 Dual Band Wardri
 - CodeHedge and GSHD made the [Biscuit Pager node for the Hak5 Pager](https://github.com/hak5/wifipineapplepager-payloads/pull/396). In **Biscuit node** mode, Quartermaster works exactly like that Pager node, so a Biscuit, Biscuit Pro or Biscuit Ultra treats it as one. What a Pager node says to a Biscuit comes from their work. See [[Biscuit node|Biscuit-node]].
 - The Biscuit is made by [BiscuitShop](https://biscuitshop.us). The Biscuit Shop logo on the **Node** tile belongs to BiscuitShop.
 
-<img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/home.png" width="320" alt="The Quartermaster menu on a CardputerZero. The last tile, Node, shows the Biscuit Shop and JCMK logos.">
+<img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/home.png" width="320" alt="The Quartermaster menu on a CardputerZero. The last tile, Node, shows the Biscuit Shop and JCMK logos.">
 
 ## Recon and Drive Alerts
 
@@ -57,11 +63,11 @@ Recon and Drive Alerts build on this work and research:
 
 Quartermaster is made by [Valleytech Solutions](https://github.com/valleytechsolutions). The Valleytech Solutions and BWM logos sail on the ship at start-up and sit on the **About** screen of the CardputerZero. **About** is the last line of **Settings**.
 
-<img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/about.png" width="320" alt="The About screen, with the Valleytech Solutions and BWM logos">
+<img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/about.png" width="320" alt="The About screen, with the Valleytech Solutions and BWM logos">
 
 ## License
 
-Quartermaster is licensed under the GNU General Public License version 3 (GPL-3.0) from version 1.2.2. See [LICENSE](https://github.com/valleytechsolutions/Quartermaster/blob/main/LICENSE). Releases before 1.2.2 remain under the MIT License.
+Quartermaster is licensed under the GNU General Public License version 3 (GPL-3.0) from version 1.2.2. See [LICENSE](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.7/LICENSE). Releases before 1.2.2 remain under the MIT License.
 
 In plain words: you may use, share and change Quartermaster. If you share a changed version, you must share its source code under the same license.
 
@@ -69,4 +75,4 @@ Copyright (c) 2026 Valleytech Custom Solutions (Your Pal Kal).
 
 The Inter and JetBrains Mono fonts are included under the SIL Open Font License. Their license files are next to the fonts.
 
-The Quartermaster Node firmware images include ESP-IDF and other open source parts. Their licenses are in [quartermaster/assets/node-firmware-notices.txt](https://github.com/valleytechsolutions/Quartermaster/blob/main/quartermaster/assets/node-firmware-notices.txt).
+The Quartermaster Node firmware images include ESP-IDF and other open source parts. Their licenses are in [quartermaster/assets/node-firmware-notices.txt](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.7/quartermaster/assets/node-firmware-notices.txt).

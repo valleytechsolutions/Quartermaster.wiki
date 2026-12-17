@@ -2,7 +2,7 @@ This page is for the M5Stack CardputerZero. If your CardputerZero opens to its h
 
 Building a Raspberry Pi handheld instead? The DIY version is installed another way. See [[DIY Raspberry Pi|DIY-Raspberry-Pi]].
 
-This wiki covers Quartermaster 1.5.5. [Check your version](#check-your-version-and-updates) after installing. The official stock listing is **WARD**; the [GitHub release](https://github.com/valleytechsolutions/Quartermaster/releases/tag/v1.5.5) provides the same CardputerZero package and its checksums.
+This wiki covers Quartermaster 1.5.7. [Check your version](#check-your-version-and-updates) after installing. The official stock listing is **WARD**; the [GitHub release](https://github.com/valleytechsolutions/Quartermaster/releases/tag/v1.5.7) provides the same CardputerZero package and its checksums.
 
 ## Install from the AppStore (easiest)
 
@@ -25,14 +25,14 @@ New versions reach GitHub first, and the AppStore after a review. To get the new
 3. Paste this command and press **Enter**. Type your password if it asks for it.
 
 ```sh
-wget -qO /tmp/quartermaster.deb https://github.com/valleytechsolutions/Quartermaster/releases/latest/download/quartermaster.deb && sudo apt install -y /tmp/quartermaster.deb
+(cd "$(mktemp -d)" && chmod 755 . && wget -q https://github.com/valleytechsolutions/Quartermaster/releases/download/v1.5.7/quartermaster.deb https://github.com/valleytechsolutions/Quartermaster/releases/download/v1.5.7/SHA256SUMS && sha256sum --check --ignore-missing SHA256SUMS && sudo apt install -y --no-remove "$PWD/quartermaster.deb")
 ```
 
 The same command also updates Quartermaster.
 
-This command is only for the CardputerZero. It always fetches the CardputerZero package, `quartermaster.deb`, from the GitHub release with the **Latest** badge. Never run it on a Raspberry Pi.
+This command is only for the CardputerZero. It downloads the CardputerZero 1.5.7 package into a new temporary folder and checks the published SHA-256 before installation. Never run it on a Raspberry Pi.
 
-**Previous release:** [CardputerZero 1.5.3 and its checksums](https://github.com/valleytechsolutions/Quartermaster/releases/tag/v1.5.3) remain available on GitHub. Before any reinstall or rollback, save a copy of your logs and settings. New board profiles are optional; choose **Standard** and relaunch to return to the normal connector profile.
+**Previous release:** [CardputerZero 1.5.6 and its checksums](https://github.com/valleytechsolutions/Quartermaster/releases/tag/v1.5.6) remain available on GitHub. Before any reinstall or rollback, save a copy of your logs and settings. Accessory profiles remain optional. Returning ordinary accessory settings to **Standard** does not remove the separate Scout boot setup; use its [guarded disable procedure](Scout-GPIO-Flow#updates-and-disabling-the-host-setup) if it was enabled.
 
 **Use apt, not dpkg.** Quartermaster needs a few other packages, for example `rtl-sdr` for aircraft and `usb-modeswitch` for some Wi-Fi adapters. `sudo apt install` fetches them for you. The older command `sudo dpkg -i` does not, so parts of Quartermaster may not work. If you already used `dpkg -i`, run `sudo apt install -f` to fetch what is missing.
 
@@ -54,7 +54,7 @@ Next, [[record your first drive|First-drive-and-controls]].
 
 ## Install on Gh0st OS
 
-**[Gh0st OS 0.6.0 and newer](https://github.com/therezor/CardPuterZeroOS/releases/tag/v0.6.0)** read the stock M5 catalog directly. Quartermaster 1.5.5 is verified in that feed, and its download matches the release checksum. Refresh Store and update Quartermaster. **Older Gh0st versions using the separate signed catalog** may need the [maintainer's refresh](https://github.com/therezor/CardPuterZeroOS/issues/24) if a download is stale. The direct package below remains available.
+**[Gh0st OS 0.6.0 and newer](https://github.com/therezor/CardPuterZeroOS/releases/tag/v0.6.0)** read the stock M5 catalog directly. Refresh Store and check the version offered before updating. The catalog follows the deployed stock M5 listing, which can update after GitHub. **Older Gh0st versions using the separate signed catalog** may need the [maintainer's refresh](https://github.com/therezor/CardPuterZeroOS/issues/24) if a download is stale. The direct package below remains available.
 
 [Download Quartermaster for Gh0st OS (.deb)](https://github.com/valleytechsolutions/Quartermaster/releases/latest/download/quartermaster.deb). This is the CardputerZero app. You can install it directly on Gh0st Stable while its Store is showing an older version.
 
@@ -62,7 +62,7 @@ Next, [[record your first drive|First-drive-and-controls]].
 
 ```sh
 sudo apt update
-curl -fL -o "$HOME/quartermaster.deb" https://github.com/valleytechsolutions/Quartermaster/releases/latest/download/quartermaster.deb && sudo apt install "$HOME/quartermaster.deb"
+(cd "$(mktemp -d)" && chmod 755 . && curl -fLO https://github.com/valleytechsolutions/Quartermaster/releases/download/v1.5.7/quartermaster.deb && curl -fLO https://github.com/valleytechsolutions/Quartermaster/releases/download/v1.5.7/SHA256SUMS && sha256sum --check --ignore-missing SHA256SUMS && sudo apt install --no-remove "$PWD/quartermaster.deb")
 ```
 
 If you downloaded the file on a computer, copy `quartermaster.deb` to your home folder on the CardputerZero and run `sudo apt install "$HOME/quartermaster.deb"` there. After a first install, restart once so your device permissions take effect. Open **Quartermaster** from Home. You can check the installed version in Terminal with `dpkg-query -W quartermaster`.
@@ -86,7 +86,7 @@ Gh0st OS freezes an app in the background instead of closing it, so the Store ca
 
 The **About** screen shows your version and says "for the CardputerZero". **About** is the last line of **Settings**. To get there fast, press **S** on the menu and move up once: the list goes round to its last line. In older versions, **About** is a tile on the menu.
 
-The AppStore, the Gh0st OS Store and the one command can give you an older version than 1.4.17. Then some things in this wiki are not on your CardputerZero yet, such as the **Stats** tile, the themes, the **Node** tile, **JCMK node**, **Power guard**, **Stop, don't save** and the aircraft viewer. In versions before 1.4.17, **Keys** is a tile on the menu, with the key **K**.
+If **About** still shows a version older than 1.4.17, update before following the current guide. Those older installations lack some features described here, such as the **Stats** tile, the themes, the **Node** tile, **JCMK node**, **Power guard**, **Stop, don't save** and the aircraft viewer. In versions before 1.4.17, **Keys** is a tile on the menu, with the key **K**.
 
 **Settings > Check for updates** asks the AppStore and GitHub if there is a newer version. It never downloads anything. You see one of these messages:
 
@@ -130,3 +130,9 @@ M5Stack's illustrated guide also covers writing through the device's USB port wh
 - [[Radios and nodes|Radios-and-nodes]]: add USB Wi-Fi adapters, ESP32 nodes, an RTL-SDR stick for aircraft, or the Cap LoRa-1262 for LoRa mesh.
 - [[6 GHz node mode|6-GHz-node-mode]]: with a 6 GHz USB adapter, make your CardputerZero the 6 GHz node of a Biscuit or a Dual Band Wardriver.
 - The [Quartermaster Node web flasher](https://valleytechsolutions.github.io/Quartermaster/flasher/) puts the node firmware on an ESP32-C5, C3, C6 or S3 board from Chrome or Edge on a computer, or Chrome on Android. You can also flash a board from the CardputerZero with **Node > Flash a node**.
+
+## PINGEQUA Scout Cap
+
+See [[Scout Cap|Scout-Cap]] for the CardputerZero-only connection choices, GPS behavior, firmware images and sample screens. Version 1.5.7 includes a separate **Scout Cap GPIO (experimental)** image in **Node > Flash a node** and an explicit, reversible host setup. Follow [[GPIO first installation, updates and recovery|Scout-GPIO-Flow#first-installation-on-cardputerzero]]. The app package does not change boot configuration automatically. The helper supports only the reviewed kernel and overlay profile, reserves BCM7/22, and requires a manual normal boot. Persistent setup, wireless hub traffic and Recon still need physical acceptance.
+
+The CardputerZero can flash the detached Scout itself using a USB data cable. A PC is not required, but seated GPIO-only flashing is not supported. The original factory-firmware [[one-boot identification trial|Scout-GPIO-Trial]] is a separate developer procedure; it does not enable node scanning.

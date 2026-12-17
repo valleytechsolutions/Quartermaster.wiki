@@ -1,12 +1,12 @@
 **Stats** shows your own numbers and ranks on WiGLE, WDGWars and Wardrift, right on the handheld. The first page has all three sites. Then each site has a full page of its own. WiGLE and WDGWars are read with the upload keys you already have. Wardrift asks you to sign in once with your Wardrift account.
 
-This page is for Quartermaster 1.5.5, on the CardputerZero and on a DIY Raspberry Pi. It is written for the CardputerZero first. The part **On a DIY Pi** near the end covers the Raspberry Pi.
+This page is for Quartermaster 1.5.7, on the CardputerZero and on a DIY Raspberry Pi. It is written for the CardputerZero first. The part **On a DIY Pi** near the end covers the Raspberry Pi.
 
 > **Which version do you have?** The **About** screen shows it. About is the last line of **Settings**. Stats is new in 1.4.17. Older versions have no Stats. Their menu has a **Keys** tile instead. See [[CardputerZero installation|CardputerZero-installation]] or [[DIY Raspberry Pi|DIY-Raspberry-Pi]] to update.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/stats.png" width="320" alt="The first Stats page: WiGLE with 48,211 Wi-Fi networks, WDGWars with 39,174 found and Wardrift with 41,077 networks, each with how much it grew this week">
-  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/stats-wigle.png" width="320" alt="The WiGLE page: 48,211 Wi-Fi networks, world rank 1,520 and month rank 88, this month against last month, and six more numbers">
+  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/stats.png" width="320" alt="The first Stats page: WiGLE with 48,211 Wi-Fi networks, WDGWars with 39,174 found and Wardrift with 41,077 networks, each with how much it grew this week">
+  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/stats-wigle.png" width="320" alt="The WiGLE page: 48,211 Wi-Fi networks, world rank 1,520 and month rank 88, this month against last month, and six more numbers">
 </p>
 
 ## Where to find it
@@ -19,7 +19,7 @@ Stats took the place of **Keys** on the menu. **Keys** is now in **Settings**, t
 
 | The menu | The end of Settings |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/home.png" width="300" alt="The CardputerZero menu: eight tiles, with Stats, key T, between Settings and Node, and 3 of 3 linked under it"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/settings-keys.png" width="300" alt="The end of Settings: Check for updates, then Keys with 2 of 3 set, then About"> |
+| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/home.png" width="300" alt="The CardputerZero menu: eight tiles, with Stats, key T, between Settings and Node, and 3 of 3 linked under it"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/settings-keys.png" width="300" alt="The end of Settings: Check for updates, then Keys with 2 of 3 set, then About"> |
 
 On a DIY Pi, **Stats** is in the menu list, between **Settings** and **Node**, where **Keys** was. See [On a DIY Pi](#on-a-diy-pi).
 
@@ -59,8 +59,8 @@ In both text boxes, **Sym** and a key type the symbol printed on that key, and *
 If Wardrift does not accept the name and password, press **OK** again. Your name is still in its box, so you only type the password again.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/stats-sign-in.png" width="320" alt="The Wardrift page before you sign in: it says that the upload key cannot read stats, with the button Press OK to sign in">
-  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/stats-wardrift.png" width="320" alt="The Wardrift page: 41,077 networks, level 17 Ranger of the Technocracy, 640 exp to go to level 18, and six more numbers">
+  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/stats-sign-in.png" width="320" alt="The Wardrift page before you sign in: it says that the upload key cannot read stats, with the button Press OK to sign in">
+  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/stats-wardrift.png" width="320" alt="The Wardrift page: 41,077 networks, level 17 Ranger of the Technocracy, 640 exp to go to level 18, and six more numbers">
 </p>
 
 ## Sign out of Wardrift
@@ -141,7 +141,7 @@ The top right corner shows how old the numbers are, such as "just now" or "3 h a
 
 A number that a site did not give shows as a dash. A number that is too long for its place is written short, such as "1.2M". One badge is "1 badge".
 
-![The WDGWars page: 39,174 found, the gang and 3 badges, 812 of 5,000 new access points today, and six more numbers](https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/stats-wdgwars.png)
+![The WDGWars page: 39,174 found, the gang and 3 badges, 812 of 5,000 new access points today, and six more numbers](https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/stats-wdgwars.png)
 
 ## How often the sites are asked
 
@@ -214,10 +214,10 @@ The Wardrift logo on the Stats pages belongs to [Wardrift](https://wardrift.net)
 
 | Waveshare 1.44inch LCD HAT | Waveshare 1.3inch LCD HAT |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/diy/128/stats.png" width="256" alt="Stats on the 1.44inch HAT, the first page: WiGLE with 48,211 Wi-Fi, WDGWars with 39,174 found and Wardrift with 41,077 networks"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/diy/240/stats.png" width="240" alt="Stats on the 1.3inch HAT, the first page: the three sites with their main numbers and how much each grew this week"> |
-| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/diy/128/stats-wigle.png" width="256" alt="The WiGLE page on the 1.44inch HAT: 48,211 Wi-Fi networks, then the world rank, the month rank and this month against last month"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/diy/240/stats-wigle.png" width="240" alt="The WiGLE page on the 1.3inch HAT: 48,211 Wi-Fi networks, the ranks, this month against last month and the first three of the six numbers"> |
-| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/diy/128/stats-wdgwars.png" width="256" alt="The WDGWars page on the 1.44inch HAT: 39,174 found, then the gang and the new access points of today"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/diy/240/stats-wdgwars.png" width="240" alt="The WDGWars page on the 1.3inch HAT: 39,174 found, the gang, the new access points of today and the first four of the six numbers"> |
-| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/diy/128/stats-wardrift.png" width="256" alt="The Wardrift page on the 1.44inch HAT: 41,077 networks, then the class, the faction and 640 exp to go to level 18"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/diy/240/stats-wardrift.png" width="240" alt="The Wardrift page on the 1.3inch HAT: 41,077 networks, the class, the faction, the next level and the first three of the six numbers"> |
+| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/diy/128/stats.png" width="256" alt="Stats on the 1.44inch HAT, the first page: WiGLE with 48,211 Wi-Fi, WDGWars with 39,174 found and Wardrift with 41,077 networks"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/diy/240/stats.png" width="240" alt="Stats on the 1.3inch HAT, the first page: the three sites with their main numbers and how much each grew this week"> |
+| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/diy/128/stats-wigle.png" width="256" alt="The WiGLE page on the 1.44inch HAT: 48,211 Wi-Fi networks, then the world rank, the month rank and this month against last month"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/diy/240/stats-wigle.png" width="240" alt="The WiGLE page on the 1.3inch HAT: 48,211 Wi-Fi networks, the ranks, this month against last month and the first three of the six numbers"> |
+| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/diy/128/stats-wdgwars.png" width="256" alt="The WDGWars page on the 1.44inch HAT: 39,174 found, then the gang and the new access points of today"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/diy/240/stats-wdgwars.png" width="240" alt="The WDGWars page on the 1.3inch HAT: 39,174 found, the gang, the new access points of today and the first four of the six numbers"> |
+| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/diy/128/stats-wardrift.png" width="256" alt="The Wardrift page on the 1.44inch HAT: 41,077 networks, then the class, the faction and 640 exp to go to level 18"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/diy/240/stats-wardrift.png" width="240" alt="The Wardrift page on the 1.3inch HAT: 41,077 networks, the class, the faction, the next level and the first three of the six numbers"> |
 
 ## Troubleshooting
 
@@ -261,6 +261,6 @@ If you report a problem, attach `~/quartermaster/errors.log`, and never `stats.j
 
 ## More detail
 
-The project's own pages: [Stats](https://github.com/valleytechsolutions/Quartermaster/blob/main/docs/guide/stats.md) · [Uploads](https://github.com/valleytechsolutions/Quartermaster/blob/main/docs/guide/uploads.md) · [Stats messages](https://github.com/valleytechsolutions/Quartermaster/blob/main/docs/guide/troubleshooting.md#stats-messages)
+The project's own pages: [Stats](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.7/docs/guide/stats.md) · [Uploads](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.7/docs/guide/uploads.md) · [Stats messages](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.7/docs/guide/troubleshooting.md#stats-messages)
 
 See also [[Logs and uploads|Logs-and-uploads]] · [[Settings and alerts|Settings-and-alerts]] · [[Troubleshooting]]

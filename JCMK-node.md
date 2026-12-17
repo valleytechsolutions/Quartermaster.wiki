@@ -2,11 +2,11 @@ JCMK node mode makes Quartermaster a **6 GHz node** for [justcallmekoko](https:/
 
 Quartermaster joins the core as an **external 6 GHz node**, as justcallmekoko's own Pager node does (the C5 Wardriver node payload for the Hak5 Pager, in his [Hak5 Pager payloads](https://github.com/justcallmekoko/wifipineapplepager-payloads)). The core lists it on its **Nodes** screen as **6G EXT**.
 
-This page is for Quartermaster 1.5.5, on the CardputerZero and on a DIY Raspberry Pi. JCMK node mode is new in 1.4.10. For an overview of both node modes, see [[6 GHz node mode|6-GHz-node-mode]].
+This page is for Quartermaster 1.5.7, on the CardputerZero and on a DIY Raspberry Pi. JCMK node mode is new in 1.4.10. For an overview of both node modes, see [[6 GHz node mode|6-GHz-node-mode]].
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/jcmk.png" width="320" alt="The JCMK Node screen before the node is started: what to do, with the JCMK logo">
-  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/jcmk-pairing.png" width="320" alt="JCMK Node listing two cores that answered, with how strong each one is heard">
+  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/jcmk.png" width="320" alt="The JCMK Node screen before the node is started: what to do, with the JCMK logo">
+  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/jcmk-pairing.png" width="320" alt="JCMK Node listing two cores that answered, with how strong each one is heard">
 </p>
 
 ## What JCMK node mode does
@@ -72,7 +72,7 @@ Good to know:
 - **Every later start joins the same core.** You only pick once.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/jcmk-pairing.png" width="320" alt="JCMK Node listing two cores to pick from: the first at -48 dBm, the second at -77 dBm">
+  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/jcmk-pairing.png" width="320" alt="JCMK Node listing two cores to pick from: the first at -48 dBm, the second at -77 dBm">
 </p>
 
 ## Step 3: Wardrive with the core
@@ -86,7 +86,7 @@ Good to know:
 3. On the CardputerZero, the right side of the screen also shows the core's address, the adapter in use (such as **Adapter wlan1**), the 6 GHz channel it is listening on, and how long node mode has been on.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/jcmk-node.png" width="320" alt="The JCMK Node screen while it scans 6 GHz for its core: 96 networks heard and 88 sent">
+  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/jcmk-node.png" width="320" alt="The JCMK Node screen while it scans 6 GHz for its core: 96 networks heard and 88 sent">
 </p>
 
 ## Leave it running, or stop it
@@ -198,10 +198,10 @@ sudo raspi-config nonint do_wifi_country US
 
 | Waveshare 1.44inch LCD HAT | Waveshare 1.3inch LCD HAT |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/diy/128/node-menu.png" width="256" alt="The Node menu on the 1.44inch HAT: My nodes, Flash a node, Biscuit node and JCMK node"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/diy/240/node-menu.png" width="240" alt="The Node menu on the 1.3inch HAT: My nodes, Flash a node, Biscuit node and JCMK node"> |
-| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/diy/128/jcmk.png" width="256" alt="JCMK Node on the 1.44inch HAT before the node is started: what to do, with the JCMK logo"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/diy/240/jcmk.png" width="240" alt="JCMK Node on the 1.3inch HAT before the node is started: what to do"> |
-| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/diy/128/jcmk-pairing.png" width="256" alt="JCMK Node on the 1.44inch HAT listing two cores to pick from"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/diy/240/jcmk-pairing.png" width="240" alt="JCMK Node on the 1.3inch HAT listing two cores to pick from"> |
-| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/diy/128/jcmk-node.png" width="256" alt="JCMK Node on the 1.44inch HAT while it scans: 96 networks heard on 6 GHz, 88 sent and 4 waiting"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/diy/240/jcmk-node.png" width="240" alt="JCMK Node on the 1.3inch HAT while it scans: 96 networks heard on 6 GHz, 88 sent and 4 waiting"> |
+| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/diy/128/node-menu.png" width="256" alt="The Node menu on the 1.44inch HAT: My nodes, Flash a node, Biscuit node and JCMK node"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/diy/240/node-menu.png" width="240" alt="The Node menu on the 1.3inch HAT: My nodes, Flash a node, Biscuit node and JCMK node"> |
+| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/diy/128/jcmk.png" width="256" alt="JCMK Node on the 1.44inch HAT before the node is started: what to do, with the JCMK logo"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/diy/240/jcmk.png" width="240" alt="JCMK Node on the 1.3inch HAT before the node is started: what to do"> |
+| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/diy/128/jcmk-pairing.png" width="256" alt="JCMK Node on the 1.44inch HAT listing two cores to pick from"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/diy/240/jcmk-pairing.png" width="240" alt="JCMK Node on the 1.3inch HAT listing two cores to pick from"> |
+| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/diy/128/jcmk-node.png" width="256" alt="JCMK Node on the 1.44inch HAT while it scans: 96 networks heard on 6 GHz, 88 sent and 4 waiting"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/diy/240/jcmk-node.png" width="240" alt="JCMK Node on the 1.3inch HAT while it scans: 96 networks heard on 6 GHz, 88 sent and 4 waiting"> |
 
 The 1.44inch HAT is drawn at twice its size.
 

@@ -17,9 +17,9 @@ Removing the app keeps all of them.
 | --- | --- |
 | `logs/quartermaster_<date>-<time>.wigle.csv` | The wardrive, in the WiGLE format (WigleWifi-1.6). This is what goes to WiGLE, WDGWars and Wardrift. |
 | `logs/quartermaster_<date>-<time>.summary.csv` | One line per device: name, security, channel, first and last seen, and the strongest and weakest sighting with position and time. For you. It is not uploaded. |
-| `logs/quartermaster_<date>-<time>.aircraft.json.gz` | The aircraft of the wardrive, for WDGWars and Wardrift. Needs an RTL-SDR stick. |
+| `logs/quartermaster_<date>-<time>.aircraft.json.gz` | The aircraft of the wardrive, for WDGWars and Wardrift. Needs a supported aircraft receiver; RTL-SDR is the default and HackRF is experimental. |
 | `logs/quartermaster_<date>-<time>.aircraft.csv` | One line per aircraft, for you. |
-| `logs/quartermaster_<date>-<time>.mesh.json.gz` | The Meshtastic and MeshCore nodes of the wardrive, for WDGWars and Wardrift. Needs the Cap LoRa-1262. |
+| `logs/quartermaster_<date>-<time>.mesh.json.gz` | The Meshtastic and MeshCore nodes of the wardrive, for WDGWars and Wardrift. Needs a supported CardputerZero LoRa receiver. |
 | `logs/quartermaster_<date>-<time>.mesh.csv` | One line per mesh node, for you. |
 | `aircraft/quartermaster_<date>-<time>.track.csv` | A capture from the aircraft viewer: one line per position heard. Never uploaded. |
 | `aircraft/quartermaster_<date>-<time>.frames.avr` | The raw Mode S frames of that capture. Never uploaded. |
@@ -37,6 +37,8 @@ The settings folder, `~/.config/quartermaster`, holds:
 | `stats.json` | What [[Stats]] read last from each site, one number a day for the growth, and your Wardrift sign-in. Never your password. Only your user can read it. |
 | `logos` | The WiGLE and WDGWars logos that Stats read from the two sites. |
 
+For save failures, interrupted AIR/MESH recordings and large log details, see [[Recording recovery|Recording-recovery]]. Completed drives can also include a [[performance report|Performance-and-diagnostics]].
+
 ## How the WiGLE log is made
 
 - **Two rows per device.** By default each device gets at most two rows: its **strongest** sighting (the closest pass) and its **weakest** (the far edge of its range), each with its own position and time. A very weak sighting (below -92 dBm), or one whose position is less sure than 25 m, is not used as the far edge. With **Settings > Rows per device** on **Full track**, more rows are added as you move. See [[Settings and alerts|Settings-and-alerts]].
@@ -47,13 +49,13 @@ The settings folder, `~/.config/quartermaster`, holds:
 - **Safe after a crash.** After a crash or a power cut, Quartermaster finishes that log the next time it opens, and says "Finished the log of your last wardrive."
 - **Very long drives.** Quartermaster keeps at most 25,000 devices in memory, or 35,000 with **Full track**. Then a device that has not been heard for 2 minutes is let go. It stays in the log and the summary. If it is heard again later, it counts as a new device, so the counters and the summary can list it twice.
 
-Every log starts with a line that names the app and the device, such as `WigleWifi-1.6,appRelease=Quartermaster 1.5.5,model=CardputerZero,...`.
+Every log starts with a line that names the app and the device, such as `WigleWifi-1.6,appRelease=Quartermaster 1.5.7,model=CardputerZero,...`.
 
 ## The Logs screen
 
 Press **L** on the menu.
 
-![The Logs screen: six logs, each with a dot for WiGLE, WDGWars and Wardrift](https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/logs.png)
+![The Logs screen: six logs, each with a dot for WiGLE, WDGWars and Wardrift](https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/logs.png)
 
 Each saved log shows its date and size, and one mark per upload site (**WiGLE**, **WDG**, **DRIFT**):
 
@@ -71,6 +73,8 @@ Each saved log shows its date and size, and one mark per upload site (**WiGLE**,
 | --- | --- |
 | **OK** | Open the log's details |
 | **U** | Upload now |
+| **Tab** | Filter All, Wi-Fi / BT, Aircraft or Mesh |
+| **S** | Open upload Sites |
 | **Esc** | Back |
 
 In a log's details you see the file name, its size, its rows and what each site did with it.
@@ -80,7 +84,7 @@ In a log's details you see the file name, its size, its rows and what each site 
 | **U** | Upload it again |
 | **D** | Delete it. Its summary file is deleted with it. |
 
-![A log's details: WiGLE and WDGWars have it, and no Wardrift key is saved](https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/log-detail.png)
+![A log's details: WiGLE and WDGWars have it, and no Wardrift key is saved](https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/log-detail.png)
 
 To end a wardrive and keep none of it, choose **Stop, don't save** when you stop it. See [[First drive and controls|First-drive-and-controls]].
 
@@ -94,6 +98,26 @@ To end a wardrive and keep none of it, choose **Stop, don't save** when you stop
 
 - **WDGWars** gets each mesh node at the position the node gives out about itself. Nodes that give no position are not sent.
 - **Wardrift** gets every mesh node, with its position when it gives one. Wardrift only gives points for aircraft heard in the last 3 days, so keep uploads on. Wardrift does not take files over 10 MB.
+
+## Find aircraft and mesh uploads
+
+Quartermaster **1.5.6** adds direct links to saved radio logs on CardputerZero and the Waveshare DIY profiles.
+
+1. Record a normal wardrive or a LoRa-only wardrive. Wait for a usable GPS fix and decoded aircraft or mesh nodes, then choose **Stop + save**.
+2. Open **Logs** and press **Tab** to cycle **All**, **Wi-Fi / BT**, **Aircraft** and **Mesh**. On Waveshare DIY, choose **Type** from the K3 actions menu.
+3. From the aircraft list or **Local Captures**, **U** opens the saved **Aircraft logs**. Local Captures holds separate track/frame files; opening uploads does not convert or send those raw captures.
+4. In **Radio > LoRa**, choose **Saved mesh logs**. **U** also opens them from the live nodes, chat or packet screen.
+5. Open a saved log to read its result for each service. **U** requests an upload. Aircraft and mesh require a WDGWars or Wardrift key; a WiGLE key does not enable those destinations.
+
+If the filtered list is empty, viewing aircraft or decoded packets alone is not enough. A wardrive must have recorded data after its first usable GPS fix and finished saving. Check the saved-drive summary and any storage warning. AIR/MESH files can exist without a Wi-Fi CSV, and are retained after uploading.
+
+Mesh uploads contain identified node observations, not chat text or arbitrary raw packets. **WDGWars needs the node's own advertised position**; the receiver's GPS is not substituted. Wardrift can receive valid node identities without an advertised position. LoRaWAN/operator detections are separate alerts, not mesh-node uploads.
+
+An accepted receipt confirms delivery to the service, not points. Wardrift mesh results distinguish confirmed nodes from accepted telemetry reports: discovery-only uploads can correctly show zero reports. Aircraft receipts distinguish accepted records from credited aircraft; a confirmed upload can earn zero new credits. Empty or malformed successful HTTP replies remain unconfirmed and retry; explicit refusals remain visible. Check the site's corresponding records when validating a fresh upload.
+
+When WDGWars queues an import, its job ID stays with the saved log. Quartermaster checks that job on later upload passes, including after reopening the app, instead of resending the file. The log stays pending while processing is unconfirmed. Completed processing and import failures are reported separately; completed processing can still import zero new records. Original files remain on the device.
+
+Aircraft use WDGWars' signed aircraft API and Wardrift's aircraft gzip format. WDGWars receives the aircraft's own position and recorded observation time, never the receiver's location or the time the upload was sent. Aircraft without a usable position/time cannot be submitted to that service. A partial receipt shows how many records remain unconfirmed; it does not mark the whole file as delivered.
 
 ## Get your upload keys
 
@@ -110,7 +134,7 @@ Each site gives you a key on its own website. Uploads never need your password. 
 **Keys** is in **Settings**, the line above **About**. From the menu, press **S**, then move up twice with **F**. The list goes round to its end, so the second step lands on **Keys**. Press **OK**. The line shows how many of the 3 sites have a key, such as "2 of 3 set".
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/settings-keys.png" width="320" alt="The end of Settings: Check for updates, then Keys with 2 of 3 set, then About">
+  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/settings-keys.png" width="320" alt="The end of Settings: Check for updates, then Keys with 2 of 3 set, then About">
 </p>
 
 Two screens have a shortcut. **K** opens Keys from the summary of a wardrive and from the **Uploads** screen. **K** no longer does anything on the menu.
@@ -126,7 +150,7 @@ Before 1.4.17, Keys was a tile on the menu, with the key **K**. Its place on the
 5. Or type the address on the screen into a browser on your computer, then enter the 6-digit PIN shown on the Cardputer.
 6. Paste your keys and press **Save keys**. The Cardputer says "Keys saved from the setup page".
 
-![The phone setup screen: a QR code, the address and the PIN](https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/phone-setup.png)
+![The phone setup screen: a QR code, the address and the PIN](https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/phone-setup.png)
 
 Good to know:
 
@@ -156,7 +180,7 @@ The page also lets you:
 
 For WiGLE, add both the API name and the API token. Keys are stored in `~/.config/quartermaster/accounts.json`, a file only your user can read.
 
-![The Keys screen: phone setup, then the WiGLE, WDGWars and Wardrift keys](https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/keys.png)
+![The Keys screen: phone setup, then the WiGLE, WDGWars and Wardrift keys](https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/keys.png)
 
 ## When logs are sent
 
@@ -181,7 +205,7 @@ On current releases, open **Logs** (**L**), then press **S** for **Sites**. Up t
 | **T** | Test your keys |
 | **K** | Go to **Keys** |
 
-![The Uploads screen for WiGLE, WDGWars and Wardrift](https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/uploads.png)
+![The Uploads screen for WiGLE, WDGWars and Wardrift](https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/uploads.png)
 
 To see what each site did with one file, open the log on the **Logs** screen. Press **U** there to send it again.
 
@@ -278,8 +302,8 @@ While the Pi is not on a network, the screen says "Connect the Pi and phone to t
 
 | Waveshare 1.44inch LCD HAT | Waveshare 1.3inch LCD HAT |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/diy/128/keys.png" width="256" alt="Keys on the 1.44inch HAT: Phone / PC setup, then the WiGLE, WDGWars and Wardrift keys"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/diy/240/keys.png" width="240" alt="Keys on the 1.3inch HAT: Phone / PC setup, then the WiGLE, WDGWars and Wardrift keys"> |
-| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/diy/128/phone-setup.png" width="256" alt="The phone setup screen on the 1.44inch HAT: a QR code with the PIN under it"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/diy/240/phone-setup.png" width="240" alt="The phone setup screen on the 1.3inch HAT: a QR code with the PIN under it"> |
+| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/diy/128/keys.png" width="256" alt="Keys on the 1.44inch HAT: Phone / PC setup, then the WiGLE, WDGWars and Wardrift keys"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/diy/240/keys.png" width="240" alt="Keys on the 1.3inch HAT: Phone / PC setup, then the WiGLE, WDGWars and Wardrift keys"> |
+| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/diy/128/phone-setup.png" width="256" alt="The phone setup screen on the 1.44inch HAT: a QR code with the PIN under it"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/diy/240/phone-setup.png" width="240" alt="The phone setup screen on the 1.3inch HAT: a QR code with the PIN under it"> |
 
 ### Type keys on a Pi
 
@@ -299,7 +323,7 @@ On a key, holding **K3** offers **Test**, and **Remove** for a key that is saved
 
 | Waveshare 1.44inch LCD HAT | Waveshare 1.3inch LCD HAT |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/diy/128/logs.png" width="256" alt="The Logs screen on the 1.44inch HAT: saved logs by date, and the size of the one picked"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/diy/240/logs.png" width="240" alt="The Logs screen on the 1.3inch HAT: saved logs by date, and the size of the one picked"> |
+| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/diy/128/logs.png" width="256" alt="The Logs screen on the 1.44inch HAT: saved logs by date, and the size of the one picked"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/diy/240/logs.png" width="240" alt="The Logs screen on the 1.3inch HAT: saved logs by date, and the size of the one picked"> |
 
 ### Copy files off a Pi
 
@@ -322,7 +346,7 @@ scp -r pi@quartermaster.local:quartermaster/aircraft .
 
 ## More detail
 
-The project's own pages: [Uploads](https://github.com/valleytechsolutions/Quartermaster/blob/main/docs/guide/uploads.md) · [Files and logs](https://github.com/valleytechsolutions/Quartermaster/blob/main/docs/guide/files.md) · [Stats](https://github.com/valleytechsolutions/Quartermaster/blob/main/docs/guide/stats.md)
+The project's own pages: [Uploads](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.7/docs/guide/uploads.md) · [Files and logs](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.7/docs/guide/files.md) · [Stats](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.7/docs/guide/stats.md)
 
 See also [[First drive and controls|First-drive-and-controls]] · [[Settings and alerts|Settings-and-alerts]] · [[Stats]] · [[Troubleshooting]]
 

@@ -1,12 +1,14 @@
 # Deep scan and the radio helper
 
-[Back to the guide](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.5/docs/guide/README.md)
+[Back to the guide](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.7/docs/guide/README.md)
 
 ## What Deep scan is
 
 Normally each Wi-Fi adapter **scans**: it asks the air, channel by channel, which networks are there. With Deep scan, a spare USB adapter **listens** instead, in "monitor mode": it hears every Wi-Fi message on its channel, not only the answers to a scan.
 
 Deep scan is **off** until you turn it on in **Settings > Deep scan**. It runs during a wardrive and during Recon.
+
+Quartermaster 1.5.6 labels this switch **USB monitor mode** inside **Settings > Deep scan**. Select **Off** for ordinary USB scans or **On** for eligible listeners. **All adapters listen > Off** limits listeners; it does not disable monitor mode. See [[Performance and diagnostics|Performance-and-diagnostics]] for the controls and measurements.
 
 **It only listens. It never sends a single frame** (a frame is one Wi-Fi message).
 
@@ -97,7 +99,7 @@ Keep that setting for a baseline drive and compare similar routes before adoptin
 the earlier combination of ordinary scanning and spare monitor adapters.
 
 Existing saved choices remain unchanged. **Auto** retains the previous combination of ordinary scans and spare
-monitor adapters. **Off** retains the previous single-monitor behavior. All USB is included in the 1.5.5
+monitor adapters. **Off** retains the previous single-monitor behavior. All USB is included in the 1.5.7
 CardputerZero and DIY downloads, with the physical field-test limits described above.
 
 ### When the processor gets busy
@@ -142,7 +144,7 @@ How it is kept safe:
 - It starts only when Quartermaster asks for it. Nothing listens until you turn on Deep scan and start a wardrive or Recon, or start Biscuit or JCMK node mode.
 - It runs as its own user without special rights, except the two network rights it needs and the quartermaster-usbreset group, which lets it reset the 7 known adapters after a brownout.
 - It answers only members of the quartermaster-radio group, and only a fixed list of commands.
-- It has no way to change the country. The only frames it sends are the messages of [Biscuit node](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.5/docs/guide/biscuit.md) and [JCMK node](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.5/docs/guide/jcmk.md) mode to the Biscuit or the Dual Band Wardriver, on 2.4 GHz channel 6, while one of those modes runs. It never touches the built-in Wi-Fi.
+- It has no way to change the country. The only frames it sends are the messages of [Biscuit node](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.7/docs/guide/biscuit.md) and [JCMK node](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.7/docs/guide/jcmk.md) mode to the Biscuit or the Dual Band Wardriver, on 2.4 GHz channel 6, while one of those modes runs. It never touches the built-in Wi-Fi.
 - It puts every adapter back when the wardrive stops, when the app closes or crashes, and when the helper itself stops.
 
 **Restart the Cardputer once after the first install**, so that your user joins the new group. Until then, Settings and the Hardware screen say "Restart the Cardputer once so the new permission applies."
@@ -152,7 +154,7 @@ Other helper messages:
 | Message | What to do |
 | --- | --- |
 | Radio helper not installed. Update Quartermaster in the AppStore. | The helper is missing. Install or update Quartermaster. |
-| Radio helper failed: ... | Something went wrong. Restart the Cardputer. If it stays, report it with `errors.log` (see [Files and logs](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.5/docs/guide/files.md)). |
+| Radio helper failed: ... | Something went wrong. Restart the Cardputer. If it stays, report it with `errors.log` (see [Files and logs](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.7/docs/guide/files.md)). |
 | Starts with the next wardrive or Recon. | All is fine. |
 | The radio helper stopped. Scanning normally. | The wardrive goes on with normal scans. |
 
@@ -161,6 +163,6 @@ Other helper messages:
 Deep scan works the same way on a Pi. The Pi package and the ready SD card images have the radio helper.
 
 - The built-in Wi-Fi of a Pi never listens either. Deep scan needs a USB adapter from the list above. On a Zero, plug the adapters into an OTG hub.
-- On a ready image, Quartermaster's own account is already in the **quartermaster-radio** group, so you do not need to restart for it. After a manual install, the package adds your user to the group, and the restart at the end of the [DIY guide](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.5/docs/diy.md#assemble-and-install-manually) makes it apply.
+- On a ready image, Quartermaster's own account is already in the **quartermaster-radio** group, so you do not need to restart for it. After a manual install, the package adds your user to the group, and the restart at the end of the [DIY guide](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.7/docs/diy.md#assemble-and-install-manually) makes it apply.
 - Until that restart, Settings and the Hardware screen say "Restart the Pi once so the new permission applies." Restart the Pi with `sudo reboot`.
-- When the helper is missing, they say "Radio helper not found. Reinstall the Pi package from GitHub." First switch the helper on with `sudo systemctl enable --now quartermaster-radio.socket`. If the message stays, reinstall the Pi package as [Troubleshooting](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.5/docs/guide/troubleshooting.md#on-a-diy-raspberry-pi) shows.
+- When the helper is missing, they say "Radio helper not found. Reinstall the Pi package from GitHub." First switch the helper on with `sudo systemctl enable --now quartermaster-radio.socket`. If the message stays, reinstall the Pi package as [Troubleshooting](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.7/docs/guide/troubleshooting.md#on-a-diy-raspberry-pi) shows.

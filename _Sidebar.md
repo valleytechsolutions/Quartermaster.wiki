@@ -1,4 +1,4 @@
-**Quartermaster 1.5.5**
+**Quartermaster 1.5.7**
 
 - [[Home]]
 
@@ -14,12 +14,17 @@
 
 - [[First drive and controls|First-drive-and-controls]]
 - [[Radios and nodes|Radios-and-nodes]]
+- [[Nodes: flashing, roles and pairing|Nodes]]
+- [[PINGEQUA Scout Cap|Scout-Cap]]
+- [[Scout GPIO setup and recovery|Scout-GPIO-Flow]]
 - [[Top port USB board|Top-port-USB-board]]
 - [[CardConverter V2 integration|CardConverter-V2]]
 - [[BabelFin settings and bench checks|BabelFin]]
 - [[PALPack for CardputerZero|PALPack]]
 - [[Settings and alerts|Settings-and-alerts]]
 - [[Logs and uploads|Logs-and-uploads]]
+- [[Recording recovery|Recording-recovery]]
+- [[Performance and diagnostics|Performance-and-diagnostics]]
 - [[Stats]]
 
 **Be a 6 GHz node**
@@ -36,3 +41,8 @@
 - [[USB monitor mode|USB-monitor-mode]]
 - [[Clock and upload recovery|Clock-and-upload-recovery]]
 - [[Power and USB load|Power-and-USB-load]]
+
+**Developers**
+
+- [[Scout GPIO protocol|Scout-GPIO-Protocol]]
+- [[Factory GPIO identification trial|Scout-GPIO-Trial]]

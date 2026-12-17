@@ -1,6 +1,6 @@
 Quartermaster finds your radios by itself and scans on all of them at the same time. This page covers Wi-Fi adapters and bands, the **Node** menu, your own ESP32 nodes (plugged in or wireless), Quartermaster as a 6 GHz node of a Biscuit or a Dual Band Wardriver, aircraft, and LoRa mesh.
 
-It is written for Quartermaster 1.5.5. To see your version, open **Settings** and go to its last line, **About**. An older version may not have the **Node** tile yet. See [Older versions](#older-versions).
+It is written for Quartermaster 1.5.7. To see your version, open **Settings** and go to its last line, **About**. An older version may not have the **Node** tile yet. See [Older versions](#older-versions).
 
 | Radio | What it adds | CardputerZero | DIY Raspberry Pi |
 | --- | --- | --- | --- |
@@ -22,12 +22,12 @@ Open **Hardware** before your first drive. It shows every Wi-Fi adapter with the
 - **On a DIY Pi,** choose **Hardware** on the menu and press **OK**. It shows one device at a time. Move the joystick up and down to go through them.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/hardware.png" width="320" alt="The Hardware screen: a tri-band ALFA adapter with 2.4, 5 and 6 GHz, a dual-band adapter, the built-in Wi-Fi, a USB GPS and Bluetooth">
+  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/hardware.png" width="320" alt="The Hardware screen: a tri-band ALFA adapter with 2.4, 5 and 6 GHz, a dual-band adapter, the built-in Wi-Fi, a USB GPS and Bluetooth">
 </p>
 
 | Waveshare 1.44inch LCD HAT | Waveshare 1.3inch LCD HAT |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/diy/128/hardware.png" width="256" alt="The Hardware screen on the 1.44inch HAT on its GPS card"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/diy/240/hardware.png" width="240" alt="The Hardware screen on the 1.3inch HAT on its GPS card"> |
+| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/diy/128/hardware.png" width="256" alt="The Hardware screen on the 1.44inch HAT on its GPS card"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/diy/240/hardware.png" width="240" alt="The Hardware screen on the 1.3inch HAT on its GPS card"> |
 
 ## Wi-Fi adapters and bands
 
@@ -54,7 +54,7 @@ The short version:
 | Realtek RTL8192EU, RTL8188EU, RTL8192CU, RTL8192FU and other N150 / N300 chips | TP-Link TL-WN722N v2/v3, TL-WN822N, Edimax EW-7811Un | Yes, 2.4 GHz |
 | Atheros AR9271, AR9170 | ALFA AWUS036NHA | Yes, 2.4 GHz |
 | Ralink RT2800 family (RT3070, RT5370, RT5572) | ALFA AWUS036NH, Panda PAU09 | Yes, after installing firmware-misc-nonfree |
-| Realtek RTL8852AU / RTL8832AU, RTL8852CU / RTL8832CU, RTL8922AU / RTL8912AU (Wi-Fi 7) | ASUS USB-AX56, D-Link DWA-X1850 A1, TP-Link Archer TX50U, some ASUS and Edimax Wi-Fi 7 models | No driver on the stock CardputerZero system. Newer Linux versions have them. See the [adapter guide](https://github.com/valleytechsolutions/Quartermaster/blob/main/docs/guide/wifi-adapters.md#which-chips-work). |
+| Realtek RTL8852AU / RTL8832AU, RTL8852CU / RTL8832CU, RTL8922AU / RTL8912AU (Wi-Fi 7) | ASUS USB-AX56, D-Link DWA-X1850 A1, TP-Link Archer TX50U, some ASUS and Edimax Wi-Fi 7 models | No driver on the stock CardputerZero system. Newer Linux versions have them. See the [adapter guide](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.7/docs/guide/wifi-adapters.md#which-chips-work). |
 
 Recommended: an MT7921AU adapter, such as the HackerGadgets AC1200 USB-C WiFi Card, for 2.4, 5 and 6 GHz in one. Simple extras: TP-Link Archer T2U or T3U, TP-Link Archer TX10UB Nano, RTL8811CU nano adapters.
 
@@ -68,7 +68,7 @@ The Hardware screen names the package when one is missing: "Firmware missing. In
 
 **"Driver CD" adapters.** Many cheap Realtek adapters first show up as a small disc with a Windows driver on it. Quartermaster installs a small tool that switches most of them to Wi-Fi after a few seconds. If one stays a disc, the Hardware screen says "Wi-Fi adapter in setup mode. It shows as a driver disc. Replug it."
 
-**Power.** A tri-band adapter takes about 600 mA, and up to 900 mA when it starts. The CardputerZero's USB port gives about 1,000 mA. The Hardware screen adds up what is plugged in and tells you when to use a powered USB hub. During a wardrive, **Power guard** (on by default, in **Settings**) starts radios one by one and eases extra adapters when power runs short. [Power and USB hubs](https://github.com/valleytechsolutions/Quartermaster/blob/main/docs/guide/power.md)
+**Power.** A tri-band adapter takes about 600 mA, and up to 900 mA when it starts. The CardputerZero's USB port gives about 1,000 mA. The Hardware screen adds up what is plugged in and tells you when to use a powered USB hub. During a wardrive, **Power guard** (on by default, in **Settings**) starts radios one by one and eases extra adapters when power runs short. [Power and USB hubs](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.7/docs/guide/power.md)
 
 **Settings that choose adapters and bands.** **Settings > Wi-Fi adapters** (**All**, **USB only**, **Built-in only**) chooses which adapters scan. **Settings > Wi-Fi bands kept** (**All**, **2.4 GHz**, **5 GHz**, **6 GHz**, **5 + 6 GHz**) only leaves networks out of the log. It never finds more. Leave both on **All** to find the most.
 
@@ -81,7 +81,7 @@ The Hardware screen names the package when one is missing: "Firmware missing. In
 - **On a DIY Pi, set the Pi's own Wi-Fi country.** A ready SD card image does not set one. Until you set it, Wi-Fi keeps to the channels that are allowed everywhere, which leaves out 6 GHz and a few other channels. Set it in Raspberry Pi Imager when you write the card (choose your capital city on its **Localisation** page), or log in and run `sudo raspi-config nonint do_wifi_country US` with your own two-letter country code in place of `US`.
 - Deep scan never takes the only 6 GHz adapter away from normal scans.
 
-The full list of chips, kernel notes and USB IDs is in the [Wi-Fi adapter guide](https://github.com/valleytechsolutions/Quartermaster/blob/main/docs/guide/wifi-adapters.md).
+The full list of chips, kernel notes and USB IDs is in the [Wi-Fi adapter guide](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.7/docs/guide/wifi-adapters.md).
 
 ### How fast an adapter scans
 
@@ -100,13 +100,13 @@ An adapter that is connected to a network sweeps about every 8 seconds, because 
 
 **What 1.4.17 changed.** Before 1.4.17, Quartermaster read the results once a second and went on only when their number had stopped growing. That took a second or two after every sweep. Measured on a CardputerZero with an MT7921AU adapter, in the same place for 90 seconds with the old and with the new way of scanning, the adapter swept 16 times instead of 6, and Quartermaster heard 61 networks instead of 32.
 
-**Measure your own adapters.** To see how fast the adapters of your own device sweep, the repository has a tool, [scan_probe.py](https://github.com/valleytechsolutions/Quartermaster/blob/main/tools/scan_probe.py). Stop the wardrive, then run it on the device, in a copy of the repository:
+**Measure your own adapters.** To see how fast the adapters of your own device sweep, the repository has a tool, [scan_probe.py](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.7/tools/scan_probe.py). Stop the wardrive, then run it on the device, in a copy of the repository:
 
 ```sh
 python3 tools/scan_probe.py
 ```
 
-With two USB adapters it takes about a quarter of an hour. It prints numbers only, never a network name or an address, and it changes no setting. The report is also saved in `/tmp/qm-scan-probe.txt`. It says how often each adapter sweeps, how many networks the old and the new way of scanning hear, how soon a network is handed on after it was heard, and whether USB power ran short or a radio stopped answering during the run. More in [Getting the most networks](https://github.com/valleytechsolutions/Quartermaster/blob/main/docs/guide/more-networks.md#how-fast-an-adapter-scans).
+With two USB adapters it takes about a quarter of an hour. It prints numbers only, never a network name or an address, and it changes no setting. The report is also saved in `/tmp/qm-scan-probe.txt`. It says how often each adapter sweeps, how many networks the old and the new way of scanning hear, how soon a network is handed on after it was heard, and whether USB power ran short or a radio stopped answering during the run. More in [Getting the most networks](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.7/docs/guide/more-networks.md#how-fast-an-adapter-scans).
 
 ## The Node menu
 
@@ -116,8 +116,8 @@ Everything about nodes is in the **Node** menu. It is the last tile of the menu,
 - **On a DIY Pi,** choose **Node**, the last item of the menu, and press **OK**.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/home.png" width="320" alt="The CardputerZero menu: the last tile is Node, with the Biscuit Shop and JCMK logos">
-  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/node-menu.png" width="320" alt="The Node menu: My nodes, Flash a node, Biscuit node and JCMK node">
+  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/home.png" width="320" alt="The CardputerZero menu: the last tile is Node, with the Biscuit Shop and JCMK logos">
+  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/node-menu.png" width="320" alt="The Node menu: My nodes, Flash a node, Biscuit node and JCMK node">
 </p>
 
 The Node menu has four parts:
@@ -135,21 +135,42 @@ On a DIY Pi, every node screen has its own layout on both HATs: the Node menu, *
 
 | Waveshare 1.44inch LCD HAT | Waveshare 1.3inch LCD HAT |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/diy/128/node-menu.png" width="256" alt="The Node menu on the 1.44inch HAT: My nodes, Flash a node, Biscuit node and JCMK node, and how many nodes there are"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/diy/240/node-menu.png" width="240" alt="The Node menu on the 1.3inch HAT: My nodes, Flash a node, Biscuit node and JCMK node, and how many nodes there are"> |
-| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/diy/128/nodes.png" width="256" alt="My nodes on the 1.44inch HAT: a new node and a node of your own, with a line under the list that says OK adds the new node"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/diy/240/nodes.png" width="240" alt="My nodes on the 1.3inch HAT: a new node to add, and a node that scans"> |
-| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/diy/128/flashed.png" width="256" alt="Flashing done on the 1.44inch HAT: the board is back as a node, and OK adds it"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/diy/240/flashed.png" width="240" alt="Flashing done on the 1.3inch HAT: the board is back as a node, and OK adds it"> |
+| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/diy/128/node-menu.png" width="256" alt="The Node menu on the 1.44inch HAT: My nodes, Flash a node, Biscuit node and JCMK node, and how many nodes there are"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/diy/240/node-menu.png" width="240" alt="The Node menu on the 1.3inch HAT: My nodes, Flash a node, Biscuit node and JCMK node, and how many nodes there are"> |
+| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/diy/128/nodes.png" width="256" alt="My nodes on the 1.44inch HAT: a new node and a node of your own, with a line under the list that says OK adds the new node"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/diy/240/nodes.png" width="240" alt="My nodes on the 1.3inch HAT: a new node to add, and a node that scans"> |
+| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/diy/128/flashed.png" width="256" alt="Flashing done on the 1.44inch HAT: the board is back as a node, and OK adds it"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/diy/240/flashed.png" width="240" alt="Flashing done on the 1.3inch HAT: the board is back as a node, and OK adds it"> |
 
 ### Older versions
 
-The CardputerZero AppStore can give you an older version than 1.5.5. In versions before 1.4.10, **Nodes**, **Flash a node** and **Biscuit node** are in **Settings**. From 1.4.0, the last tile of the menu is **Biscuit Node**, with the key **B**. JCMK node mode is new in 1.4.10. Before 1.4.17, a flashed board is added under **Node > My nodes**, not from the flashing screen. On a DIY Pi, **My nodes**, a node's screen, **Flash a node**, the flashing screen and adding a wireless node then show the CardputerZero layout. To update, see [[CardputerZero installation|CardputerZero-installation]], or get the [newest CardputerZero package](https://github.com/valleytechsolutions/Quartermaster/releases/latest) (AppStore share code **WARD**). For a DIY Pi, see the [Raspberry Pi release pi-v1.5.5](https://github.com/valleytechsolutions/Quartermaster/releases/tag/pi-v1.5.5) and [[DIY Raspberry Pi|DIY-Raspberry-Pi]].
+The CardputerZero AppStore can give you an older version than 1.5.7. In versions before 1.4.10, **Nodes**, **Flash a node** and **Biscuit node** are in **Settings**. From 1.4.0, the last tile of the menu is **Biscuit Node**, with the key **B**. JCMK node mode is new in 1.4.10. Before 1.4.17, a flashed board is added under **Node > My nodes**, not from the flashing screen. On a DIY Pi, **My nodes**, a node's screen, **Flash a node**, the flashing screen and adding a wireless node then show the CardputerZero layout. To update, see [[CardputerZero installation|CardputerZero-installation]], or get the [newest CardputerZero package](https://github.com/valleytechsolutions/Quartermaster/releases/latest) (AppStore share code **WARD**). For a DIY Pi, see the [Raspberry Pi release pi-v1.5.7](https://github.com/valleytechsolutions/Quartermaster/releases/tag/pi-v1.5.7) and [[DIY Raspberry Pi|DIY-Raspberry-Pi]].
 
 ## CardConverter V2 and BabelFin work
 
-The first target is the JustCallMeKoko C5 Flipper adapter. CardConverter V2 and Rabbit-Labs BabelFin publish matching 18-pin routes. UART communication through the assembled hardware still needs a physical test. See [[CardConverter V2 integration|CardConverter-V2]] for the implementation plan and [[BabelFin settings and bench checks|BabelFin]] for the read-only diagnostic and different auxiliary socket mappings. [Draft PR #25](https://github.com/valleytechsolutions/Quartermaster/pull/25) adds opt-in board selection and a C5 Quartermaster Node UART profile, with manual power and shared-pin reservation. Marauder is not supported by that protocol. Physical acceptance remains outstanding; the stable release and stores are unchanged.
+The first target is the JustCallMeKoko C5 Flipper adapter. CardConverter V2 and Rabbit-Labs BabelFin publish matching 18-pin routes. UART communication through the assembled hardware still needs a physical test. See [[CardConverter V2 integration|CardConverter-V2]] for the implementation plan and [[BabelFin settings and bench checks|BabelFin]] for the read-only diagnostic and different auxiliary socket mappings. [The 1.5.4 integration](https://github.com/valleytechsolutions/Quartermaster/pull/25) added opt-in board selection and a C5 Quartermaster Node UART profile, with manual power and shared-pin reservation. Marauder is not supported by that protocol. These optional settings have been included since 1.5.4; physical UART acceptance remains outstanding.
+
+## PINGEQUA Scout Cap on CardputerZero
+
+[[Scout Cap|Scout-Cap]] describes the factory-firmware identity check, detached USB node image and separate
+**Scout Cap GPIO (experimental)** image included in Quartermaster 1.5.7. The GPIO image uses the prepared
+top connector for C5 data while GPS stays on its separate UART. Follow [[first installation and recovery|Scout-GPIO-Flow#first-installation-on-cardputerzero]];
+the app package does not enable boot changes automatically. This support is exclusive to CardputerZero.
+
+After setup, use **Node > My nodes > Scout Cap > Connect C5**. The saved entry remains when disconnected,
+with its settings intact. A cached factory **Last verified** result is not a live scanner. **Role > Scanner**
+collects local observations; **Role > Hub** selects a dedicated relay that does not scan locally.
+[[Nodes]] explains the shared role and pairing controls.
+
+The exp.3 GPIO profile at 38400 baud passed a five-minute idle check and a short wardrive with one USB
+adapter removal/reinsertion and GPS retained. Persistent normal-boot setup, wireless hub traffic, Recon
+and broader loads still need physical acceptance. Only time-bounded observations with covering GPS
+history receive GPIO geotags; BLE and legacy wireless-relay observations currently remain unplaced.
+
+<img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/scout-managed-nodes.png" width="320" alt="My nodes shows one saved Scout Cap entry with its current connection state">
+
+*Rendered example using sample nodes and status data; it is not a physical test capture.*
 
 ## ESP32 nodes
 
-A **node** is a small ESP32 board running the Quartermaster Node firmware. It scans Wi-Fi, and Bluetooth LE if you ask, beside your adapters. Quartermaster shares the channels out between the nodes, so with more nodes each channel is heard more often. Nodes have no GPS and keep no logs: Quartermaster adds its own position and writes the log.
+A **node** is a small ESP32 board running the Quartermaster Node firmware. In its **Scanner** role it scans Wi-Fi, and Bluetooth LE if you ask, beside your adapters. In its **Hub** role it forwards wireless nodes and does not scan locally. The [[Nodes]] guide covers current flashing, role selection and pairing in full. Quartermaster shares the channels out between the nodes, so with more nodes each channel is heard more often. Nodes have no GPS and keep no logs: Quartermaster adds its own position and writes the log.
 
 | Chip | Wi-Fi | Bluetooth LE | Which channels Quartermaster gives it |
 | --- | --- | --- | --- |
@@ -181,11 +202,11 @@ Good to know:
 
 - **Bluetooth** on a node halves its time for Wi-Fi. Boards without extra memory (PSRAM), such as the Stamp-C5, may scan Wi-Fi only.
 - **Power:** a node takes about 150 mA, and up to 350 mA. Wireless nodes take no power from the CardputerZero or the Pi at all.
-- The node firmware that comes with Quartermaster 1.5.5 is version **1.3.0**. **Node > Flash a node** offers the update.
+- Quartermaster 1.5.7 includes standard node firmware **1.3.1**, the separate Scout USB image **1.3.1-scout.1**, and the experimental Scout GPIO image **1.3.2-scout-gpio-exp.3**. Scout profiles are CardputerZero-only and require explicit board selection. **Node > Flash a node** preserves the detected firmware family during updates; switching family uses **First install** and erases board settings. See [[Scout Cap|Scout-Cap]] for the acceptance limits.
 
 ## Flash a node
 
-Before a board can be a node, it needs the Quartermaster Node firmware. A first install erases everything on the board, so save anything you need from it first.
+Before a board can be a node, it needs the Quartermaster Node firmware. A first install erases everything on the board, so save anything you need from it first. These generic steps apply to standard ESP32 boards. A Scout uses its explicit USB or GPIO profile and detached USB flashing; follow [[the Scout installation guide|Scout-GPIO-Flow#first-installation-on-cardputerzero]]. The generic browser flasher does not install Scout images.
 
 ### From Quartermaster
 
@@ -207,8 +228,8 @@ On a DIY Pi, **Flash a node** and the flashing screen have their own layout. Use
 A node whose firmware is older than the one that came with Quartermaster shows **Old firmware**, and **Update firmware** on its own screen in **Node > My nodes**.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/flashing.png" width="320" alt="Flashing a node: a Stamp-C5 updating to firmware 1.2.1, 62 percent done">
-  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/flashed.png" width="320" alt="Flashing done: the Stamp-C5 is back as a node, and OK adds it to My nodes">
+  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/flashing.png" width="320" alt="Flashing a node: a Stamp-C5 firmware update in progress">
+  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/flashed.png" width="320" alt="Flashing done: the Stamp-C5 is back as a node, and OK adds it to My nodes">
 </p>
 
 ### From a computer or an Android phone
@@ -258,10 +279,10 @@ Put it in download mode and try again:
 If you use the ESP32 tools yourself, write the merged image of the board's chip at offset 0. For an ESP32-C5:
 
 ```sh
-esptool.py --chip esp32c5 write_flash 0x0 quartermaster-node-1.2.1-esp32c5.bin
+esptool.py --chip esp32c5 write_flash 0x0 quartermaster-node-1.3.1-esp32c5.bin
 ```
 
-For an ESP32-C3, C6 or S3, use `esp32c3`, `esp32c6` or `esp32s3` and that chip's image. The images are in [docs/flasher](https://github.com/valleytechsolutions/Quartermaster/blob/main/docs/flasher): use the file without `-app` in its name. More in [firmware/README.md](https://github.com/valleytechsolutions/Quartermaster/blob/main/firmware/README.md).
+For an ESP32-C3, C6 or S3, use `esp32c3`, `esp32c6` or `esp32s3` and that chip's image. The images are in [docs/flasher](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.7/docs/flasher): use the file without `-app` in its name. More in [firmware/README.md](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.7/firmware/README.md).
 
 ## Add a node
 
@@ -278,8 +299,8 @@ If **My nodes** says **No nodes yet**, no board that runs the node firmware is p
 If gpsd is installed, plug a node in by its own USB port, not by a serial (UART) port, because gpsd may take a serial port for a GPS. On a Pi Zero, plug USB nodes into the OTG hub.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/nodes.png" width="320" alt="My nodes: a new node found, OK to add, and one node scanning">
-  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/node-detail.png" width="320" alt="A node's screen: name, Bluetooth, light, identify and update firmware">
+  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/nodes.png" width="320" alt="My nodes: a new node found, OK to add, and one node scanning">
+  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/node-detail.png" width="320" alt="A node's screen: name, Bluetooth, light, identify and update firmware">
 </p>
 
 ### A node's screen
@@ -292,23 +313,27 @@ Press **OK** on a node in **Node > My nodes**:
 | **Bluetooth** | Lets the node scan Bluetooth too. This halves its time for Wi-Fi. |
 | **Light** | Which light the board has. A node uses no light until you choose one. |
 | **Identify** | Blinks its light for 5 seconds, to tell it from the others. |
-| **Hub for wireless nodes** | Makes this node the hub (see below). |
+| **Wi-Fi bands** | All supported, 2.4 GHz only, or 5 GHz only on a capable C5. Country and global band limits still apply; hidden for a hub. |
+| **Role** | Choose **Scanner** or **Hub** for a managed wired node with hub support. The selected role is separate from readiness. A hub does not scan locally. |
+| **Add a wireless node** | Appears on a connected, ready hub's detail screen and opens pairing through that hub. |
 | **Update firmware** | Shows when the node's firmware is older than Quartermaster's, and only while the node is plugged in by USB. A wireless node must be plugged in first. Settings stay. |
 | **Remove** | Quartermaster stops using it. Press **OK** on it in My nodes to add it back. |
+
+The wardrive **Nodes** count includes confirmed active scanners, including wireless scanners. Saved or disconnected nodes and the dedicated hub do not increase it. A chosen role or band preference alone does not establish a live scan.
 
 ## Wireless nodes and the hub
 
 Nodes do not have to be plugged in. One node stays plugged into the CardputerZero or the Pi as the **hub**. Up to 17 more run on a battery or a USB charger and send what they hear to the hub by radio. Each wireless node scans its own share of the channels where it is.
 
-1. Open the node that stays plugged in (**Node > My nodes**, then **OK** on it). Turn on **Hub for wireless nodes**. The hub does not scan itself. There is one hub: turning it on for one node turns it off for the others. It needs node firmware 1.1.0 or later.
-2. In **Node > My nodes**, choose **Add a wireless node**. Pairing stays open for 60 seconds. Press **OK** to open it again.
+1. Open the node that stays connected (**Node > My nodes**, then **OK** on it). Choose **Role > Hub** and wait until it is connected and ready. The hub does not scan itself. There is one selected hub; changing hubs requires confirmation and can require pairing wireless nodes again. It needs node firmware 1.1.0 or later.
+2. On the ready hub's detail screen, choose **Add a wireless node**. Pairing stays open for 60 seconds. Press **OK** to open it again.
 3. Power the new node from a battery or a USB charger, **not from the CardputerZero or the Pi**. Hold its **BOOT** button for 2 seconds. On a Stamp-C5, hold G28 to GND.
 4. It shows up as **New wireless node**. Press **OK** to add it.
 
 On a Stamp-C5 whose **Light** is set to G28, the button no longer works, so holding it cannot add the node. Quartermaster warns you before you pick G28. To add such a node, plug it in and set its **Light** to something other than G28 first.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/pairing.png" width="320" alt="Add a wireless node: hold BOOT on the new node for 2 seconds, with 35 seconds of pairing left">
+  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/pairing.png" width="320" alt="Add a wireless node: hold BOOT on the new node for 2 seconds, with 35 seconds of pairing left">
 </p>
 
 Good to know:
@@ -318,7 +343,7 @@ Good to know:
 - A wireless node's screen and the Hardware screen say when it was last heard and how well the hub hears it.
 - A node not heard for 30 seconds says "Not heard for 30 s. Out of range or off?" and hands its channels to the others until it is heard again.
 - When the hub is unplugged, wireless nodes wait for it ("Waiting for the hub. Plug it in.") and the USB nodes scan every channel.
-- A wireless node is somewhere within radio range of the hub, not at the CardputerZero. Its rows get the CardputerZero's position, with an accuracy 50 m wider, and are never used as a device's furthest row.
+- On the ordinary USB route, a wireless node is somewhere within radio range of the hub, not at the CardputerZero. Its rows use the CardputerZero's position with an accuracy 50 m wider and are never used as a device's furthest row. The experimental Scout GPIO route does not assign that position to timing-unknown relay observations: they remain unplaced. See [[FLOW timing limits|Scout-GPIO-Flow]].
 - A wireless node plugged in by USB scans as a USB node until it is unplugged.
 - Removing a wireless node makes the hub forget it. Hold **BOOT** on it for 2 seconds to add it again.
 - Moving the hub to another node means adding every wireless node again. Quartermaster asks first.
@@ -350,7 +375,7 @@ Quartermaster's hub also takes nodes of other wardrivers, as wireless nodes:
 To add one:
 
 1. Make one of your plugged-in nodes the hub, with node firmware 1.2.0 or newer (see above).
-2. In **Node > My nodes**, choose **Add a wireless node** to open pairing.
+2. Open the connected, ready hub's detail screen and choose **Add a wireless node** to open pairing.
 3. The Dual Band Wardriver or Piglet node shows up, named **C5 Wardriver** or **Piglet**. Press **OK** to add it, like any wireless node.
 
 Quartermaster gives each one a range of channels to scan, as a Dual Band Wardriver core does for its own nodes. They keep their own lights and settings, they do not relay, and they count toward the 17 wireless nodes. Like every wireless node, they talk to the hub on 2.4 GHz channel 6.
@@ -388,8 +413,8 @@ With a 6 GHz USB adapter (MT7921AU or MT7925U), Quartermaster can itself be the 
 Only one node mode runs at a time, and a wardrive and Recon wait while one runs. The full comparison is in [[6 GHz node mode|6-GHz-node-mode]].
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/biscuit-node.png" width="320" alt="Biscuit Node while it scans 6 GHz for a Biscuit Pro">
-  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/jcmk-node.png" width="320" alt="JCMK Node while it scans 6 GHz for a Dual Band Wardriver core">
+  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/biscuit-node.png" width="320" alt="Biscuit Node while it scans 6 GHz for a Biscuit Pro">
+  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/jcmk-node.png" width="320" alt="JCMK Node while it scans 6 GHz for a Dual Band Wardriver core">
 </p>
 
 ## Aircraft (ADS-B)
@@ -411,19 +436,23 @@ You do not need to install readsb. If a readsb or dump1090 that you set up yours
 
 The viewer shows the aircraft the stick hears right now, with or without a wardrive.
 
-- **On the CardputerZero:** open **Hardware**. When the RTL-SDR card says "Ready" or "Running", press **A**. **OK** on an aircraft shows all it sent, and **OK** again shows its route on a map. **Tab** changes the order. **S** starts a capture and **S** again ends it. **L** lists the captures, and **D** there deletes one.
+- **On the CardputerZero:** open **Hardware**. When the RTL-SDR card says "Ready" or "Running", press **A**. **OK** on an aircraft shows all it sent, and **OK** again shows its received ground track. **Tab** changes the order. **S** starts a capture and **S** again ends it. **L** lists the captures, and **D** there deletes one.
 - **On a DIY Pi:** open **Hardware** and move to the card **Radio for aircraft (RTL-SDR)**. Hold **K3** and choose **Aircraft**. In the viewer, holding **K3** offers **Save capture** (or **End capture**), **Sort** and **Captures**. In the list of captures, holding **K3** offers **Delete**.
+
+**The track.** Press **OK** again. The north-up diagram fits the received aircraft positions, with a scale bar in metres or kilometres. A hollow marker identifies the first retained position; the latest position is cyan, or amber when older than a minute. A direction arrow uses the aircraft's reported true ground track; when that is unknown, a diamond marks its position. A green cross shows you only when your GPS position is inside the fitted view; otherwise the screen says you are off map or have no fix. The position list is newest first. Gaps longer than two minutes stay disconnected. The diagram retains up to 240 positions; older points are thinned on long tracks. It is a local ground-track diagram, with approximate scale over large areas, not a basemap or an extrapolated route.
+
+In 1.5.6, **U > Upload logs** from the aircraft list or **Local Captures** opens saved wardrive AIR logs. It does not upload the track/frame capture. See [[Find aircraft and mesh uploads|Logs-and-uploads#find-aircraft-and-mesh-uploads]].
 
 Captures are saved in `~/quartermaster/aircraft` and are never uploaded. During a wardrive, the viewer reads the same frames the wardrive hears, so it takes nothing from the wardrive. Starting a wardrive closes the viewer first.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/hardware-aircraft.png" width="320" alt="The RTL-SDR stick on the Hardware screen, running, with 23 aircraft">
-  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/aircraft.png" width="320" alt="The aircraft viewer: six aircraft with height, speed, distance and age">
+  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/hardware-aircraft.png" width="320" alt="The RTL-SDR stick on the Hardware screen, running, with 23 aircraft">
+  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/aircraft.png" width="320" alt="The aircraft viewer: six aircraft with height, speed, distance and age">
 </p>
 
 | Waveshare 1.44inch LCD HAT | Waveshare 1.3inch LCD HAT |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/diy/128/aircraft.png" width="256" alt="The aircraft viewer on the 1.44inch HAT"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/diy/240/aircraft.png" width="240" alt="The aircraft viewer on the 1.3inch HAT"> |
+| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/diy/128/aircraft.png" width="256" alt="The aircraft viewer on the 1.44inch HAT"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/diy/240/aircraft.png" width="240" alt="The aircraft viewer on the 1.3inch HAT"> |
 
 What the Hardware screen says about the stick:
 
@@ -440,7 +469,55 @@ What the Hardware screen says about the stick:
 | rtl-sdr is missing. Reinstall Quartermaster | Reinstall Quartermaster. |
 | It stopped. Trying again soon. | It restarts by itself. |
 
-More: [Aircraft and LoRa mesh](https://github.com/valleytechsolutions/Quartermaster/blob/main/docs/guide/aircraft-and-lora.md)
+More: [Aircraft and LoRa mesh](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.7/docs/guide/aircraft-and-lora.md)
+
+## HackRF and PortaPack HRF mode (experimental)
+
+Quartermaster **1.5.6** adds an optional experimental HackRF aircraft source. It receives 1090 MHz ADS-B through the
+existing aircraft decoder, wardrive log and viewer. The default **Aircraft source > Default (RTL / system)**
+keeps the existing RTL-SDR and system-feed behavior. Physical reception and simultaneous scanning performance
+still require acceptance on each host.
+
+1. Connect the HackRF to a Linux host. On a PortaPack, enter **HRF / HackRF USB mode**; the standalone ADS-B
+   application on the PortaPack does not expose the host receiver. HackRF Pro and H4M Pro must present a
+   compatible HackRF USB identity and a complete USB serial number.
+2. Install the optional **hackrf** host tools and a compatible **FlightAware dump1090-fa** build for your host.
+   Quartermaster looks for `hackrf_transfer` and `dump1090-fa` (or a FlightAware build named `dump1090`).
+   Distribution packages differ; use the distribution or FlightAware installation instructions if the decoder
+   is absent. An arbitrary `dump1090` fork is not interchangeable. Quartermaster checks the required file input,
+   raw output and version capabilities before opening USB.
+3. Stop the wardrive and close the aircraft viewer. In **Settings > Aircraft source**, select
+   **HackRF (experimental)**. Under **HackRF receiver**, choose the connected serial, or use **Only connected
+   HackRF** when exactly one is attached. A saved serial is retained when unplugged and is never silently
+   replaced by another receiver.
+4. Leave **Aircraft (ADS-B)** on **Auto**, or select **On** to see status even when unplugged. Open
+   **Radio > Aircraft** to listen, or start a normal wardrive to record uploadable AIR logs. A usable GPS fix
+   and **Stop + save** retain the existing wardrive requirements.
+5. During a wardrive, the viewer shares the same receiver and frames. Close the viewer without ending the
+   wardrive; reception continues. Save and stop before a Spectrum check. Both features share a serial lock,
+   and other programs holding USB are reported rather than terminated.
+
+This profile uses **2.4 MS/s**, or **4.8 MB/s of IQ bytes**, at 1090 MHz. Signed samples are converted in bounded
+memory chunks to the unsigned samples expected by the decoder; no IQ file is written. The RF amplifier and
+antenna power stay off. The decoder uses CRC checks without two-bit error correction, and Quartermaster keeps
+its existing valid-frame admission rules. A missing, incompatible, busy or disconnected receiver is shown
+explicitly; selecting HackRF does not silently switch to an unrelated RTL receiver or system feed.
+
+The 2.4 MS/s profile follows the working low-rate integration, but HackRF's hardware documentation recommends
+at least 8 MS/s because of ADC and analog-filter behavior. It is not a claim of maximum sensitivity.
+Higher-rate sampling with filtered decimation would add load and is not part of this profile.
+See the [HackRF sampling-rate guidance](https://hackrf.readthedocs.io/en/latest/sampling_rate.html) and
+[FlightAware decoder source](https://github.com/flightaware/dump1090).
+
+On a **CardputerZero or Zero 2 W**, this receiver adds CPU work and USB traffic alongside Wi-Fi, Bluetooth and
+GPS. Software tests do not establish RF reception, power stability or wardrive throughput. Use an appropriate
+1090 MHz antenna and suitable USB power, and compare the saved performance report, GPS freshness, screen/audio
+responsiveness and network collection before relying on it. Switch **Aircraft source** back to **Default** to
+return to the existing receiver path. Optional tools do not become mandatory dependencies for regular users.
+
+Hackberry Lite needs a build pinned to a core that includes this backend; Desktop has a separate Linux adapter.
+The CardputerZero package alone does not update either application. Their own development guides identify the
+matching integration and test status. Native Windows reception is not provided by this Linux backend.
 
 ## LoRa mesh (CardputerZero only)
 
@@ -476,8 +553,8 @@ What is kept:
 When the wardrive stops, a `.mesh.json.gz` file goes beside the WiGLE log. **WDGWars** gets each node at the position the node gives out about itself (nodes that give no position are not sent). **Wardrift** gets every node, with its position when it gives one. **Logs** shows mesh files with a **MESH** tag. The cap's GPS still works while it listens.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/hardware-mesh.png" width="320" alt="The Cap LoRa-1262 on the Hardware screen, listening on Meshtastic LongFast 906.875 MHz">
-  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/main/docs/screens/wardrive-mesh.png" width="320" alt="A wardrive with 412 Wi-Fi networks, 187 Bluetooth devices, 23 aircraft and 9 mesh nodes">
+  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/hardware-mesh.png" width="320" alt="The Cap LoRa-1262 on the Hardware screen, listening on Meshtastic LongFast 906.875 MHz">
+  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/wardrive-mesh.png" width="320" alt="A wardrive with 412 Wi-Fi networks, 187 Bluetooth devices, 23 aircraft and 9 mesh nodes">
 </p>
 
 What the Hardware screen says about the cap:
@@ -521,7 +598,7 @@ The notice names the adapter by its chip, as the Hardware screen does. When seve
 
 - [[6 GHz node mode|6-GHz-node-mode]], [[Biscuit node|Biscuit-node]] and [[JCMK node|JCMK-node]]
 - [[Troubleshooting]] and [[Settings and alerts|Settings-and-alerts]]
-- The project's guide pages: [Wi-Fi adapters](https://github.com/valleytechsolutions/Quartermaster/blob/main/docs/guide/wifi-adapters.md) · [Getting the most networks](https://github.com/valleytechsolutions/Quartermaster/blob/main/docs/guide/more-networks.md) · [Nodes](https://github.com/valleytechsolutions/Quartermaster/blob/main/docs/guide/nodes.md) · [Power and USB hubs](https://github.com/valleytechsolutions/Quartermaster/blob/main/docs/guide/power.md) · [Aircraft and LoRa mesh](https://github.com/valleytechsolutions/Quartermaster/blob/main/docs/guide/aircraft-and-lora.md) · [Node firmware](https://github.com/valleytechsolutions/Quartermaster/blob/main/firmware/README.md)
+- The project's guide pages: [Wi-Fi adapters](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.7/docs/guide/wifi-adapters.md) · [Getting the most networks](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.7/docs/guide/more-networks.md) · [Nodes](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.7/docs/guide/nodes.md) · [Power and USB hubs](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.7/docs/guide/power.md) · [Aircraft and LoRa mesh](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.7/docs/guide/aircraft-and-lora.md) · [Node firmware](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.7/firmware/README.md)
 
 ## Credits
 

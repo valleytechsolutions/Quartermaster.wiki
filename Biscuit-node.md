@@ -2,11 +2,11 @@ Biscuit node mode makes Quartermaster a **6 GHz node** for a **Biscuit**, **Bisc
 
 Quartermaster joins the Biscuit as a **Hak5 Pager node**. To the Biscuit, it looks and talks like the Biscuit Pager node for the Hak5 Pager by GSHD and [CodeHedge](https://github.com/CodeHedge), so the Biscuit treats every Quartermaster the same way.
 
-This page is for Quartermaster 1.5.7, on the CardputerZero and on a DIY Raspberry Pi. For an overview of both node modes, see [[6 GHz node mode|6-GHz-node-mode]].
+This page is for Quartermaster 1.5.8, on the CardputerZero and on a DIY Raspberry Pi. For an overview of both node modes, see [[6 GHz node mode|6-GHz-node-mode]].
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/biscuit.png" width="320" alt="The Biscuit Node screen before the node is started: what to do, and what the node reports as">
-  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/biscuit-node.png" width="320" alt="The Biscuit Node screen while it scans 6 GHz for a Biscuit Pro: 148 networks heard and 131 sent">
+  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.8/docs/screens/biscuit.png" width="320" alt="The Biscuit Node screen before the node is started: what to do, and what the node reports as">
+  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.8/docs/screens/biscuit-node.png" width="320" alt="The Biscuit Node screen while it scans 6 GHz for a Biscuit Pro: 148 networks heard and 131 sent">
 </p>
 
 ## What Biscuit node mode does
@@ -176,9 +176,9 @@ sudo raspi-config nonint do_wifi_country US
 
 | Waveshare 1.44inch LCD HAT | Waveshare 1.3inch LCD HAT |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/diy/128/node-menu.png" width="256" alt="The Node menu on the 1.44inch HAT: My nodes, Flash a node, Biscuit node and JCMK node"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/diy/240/node-menu.png" width="240" alt="The Node menu on the 1.3inch HAT: My nodes, Flash a node, Biscuit node and JCMK node"> |
-| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/diy/128/biscuit.png" width="256" alt="Biscuit Node on the 1.44inch HAT before the node is started: what to do, with the Biscuit Shop logo"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/diy/240/biscuit.png" width="240" alt="Biscuit Node on the 1.3inch HAT before the node is started: what to do, and what the node reports as"> |
-| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/diy/128/biscuit-node.png" width="256" alt="Biscuit Node on the 1.44inch HAT while it scans: 148 networks heard on 6 GHz, 131 sent and 17 waiting"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/diy/240/biscuit-node.png" width="240" alt="Biscuit Node on the 1.3inch HAT while it scans: 148 networks heard on 6 GHz, 131 sent and 17 waiting"> |
+| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.8/docs/screens/diy/128/node-menu.png" width="256" alt="The Node menu on the 1.44inch HAT: My nodes, Flash a node, Biscuit node and JCMK node"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.8/docs/screens/diy/240/node-menu.png" width="240" alt="The Node menu on the 1.3inch HAT: My nodes, Flash a node, Biscuit node and JCMK node"> |
+| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.8/docs/screens/diy/128/biscuit.png" width="256" alt="Biscuit Node on the 1.44inch HAT before the node is started: what to do, with the Biscuit Shop logo"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.8/docs/screens/diy/240/biscuit.png" width="240" alt="Biscuit Node on the 1.3inch HAT before the node is started: what to do, and what the node reports as"> |
+| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.8/docs/screens/diy/128/biscuit-node.png" width="256" alt="Biscuit Node on the 1.44inch HAT while it scans: 148 networks heard on 6 GHz, 131 sent and 17 waiting"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.8/docs/screens/diy/240/biscuit-node.png" width="240" alt="Biscuit Node on the 1.3inch HAT while it scans: 148 networks heard on 6 GHz, 131 sent and 17 waiting"> |
 
 The 1.44inch HAT is drawn at twice its size.
 

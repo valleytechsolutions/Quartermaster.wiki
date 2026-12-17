@@ -1,6 +1,7 @@
-**Quartermaster 1.5.7**
+**Quartermaster 1.5.8**
 
 - [[Home]]
+- [[What changed in 1.5.8|Release-1.5.8]]
 
 **Install**
 
@@ -14,6 +15,7 @@
 
 - [[First drive and controls|First-drive-and-controls]]
 - [[Radios and nodes|Radios-and-nodes]]
+- [[Wi-Fi adapters and assignments|Wi-Fi-adapters]]
 - [[Nodes: flashing, roles and pairing|Nodes]]
 - [[PINGEQUA Scout Cap|Scout-Cap]]
 - [[Scout GPIO setup and recovery|Scout-GPIO-Flow]]
@@ -23,6 +25,7 @@
 - [[PALPack for CardputerZero|PALPack]]
 - [[Settings and alerts|Settings-and-alerts]]
 - [[Logs and uploads|Logs-and-uploads]]
+- [[Upload status and recovery|Uploads]]
 - [[Recording recovery|Recording-recovery]]
 - [[Performance and diagnostics|Performance-and-diagnostics]]
 - [[Stats]]

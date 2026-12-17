@@ -30,7 +30,7 @@ Quartermaster Node is the first data protocol for a C5 dedicated to Quartermaste
 ## C5 Node bench sequence
 
 1. With all boards disconnected from power, verify Zero GPIO14 TX reaches C5 GPIO12 RX and Zero GPIO15 RX reaches C5 GPIO11 TX through the actual adapter assembly. Check the documented power and jumper requirements of the C5 adapter. Matching printed TX/RX labels alone does not establish the complete path.
-2. Keep the C5 removed from BabelFin. Preserve anything needed from Marauder and keep the [manufacturer's C5 recovery/install instructions](https://github.com/justcallmekoko/ESP32Marauder/wiki/ESP32%E2%80%90C5%E2%80%90DevKitC%E2%80%901) available. Use only the C5's USB connection for flashing. Quartermaster's [Node > Flash a node](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.7/docs/guide/nodes.md) or the [Quartermaster Node web flasher](https://valleytechsolutions.github.io/Quartermaster/flasher/) can install the **ESP32-C5** target. Select **First install** when replacing Marauder; the two firmwares have different flash layouts. No adapter GPIO flashing is added here.
+2. Keep the C5 removed from BabelFin. Preserve anything needed from Marauder and keep the [manufacturer's C5 recovery/install instructions](https://github.com/justcallmekoko/ESP32Marauder/wiki/ESP32%E2%80%90C5%E2%80%90DevKitC%E2%80%901) available. Use only the C5's USB connection for flashing. Quartermaster's [Node > Flash a node](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.8/docs/guide/nodes.md) or the [Quartermaster Node web flasher](https://valleytechsolutions.github.io/Quartermaster/flasher/) can install the **ESP32-C5** target. Select **First install** when replacing Marauder; the two firmwares have different flash layouts. No adapter GPIO flashing is added here.
 3. First confirm that the newly flashed C5 appears under **Node > My nodes** on USB. This tests firmware identity independently of the GPIO connection. Do not keep both USB and adapter power attached unless the hardware explicitly supports it.
 4. In CardputerZero version 1.5.4, select **Top board > BabelFin** and **Adapter module > C5 Node**. Stop Quartermaster, shut down, fit the verified assembly, then boot and launch Quartermaster.
 5. Open **Top board status**. Power starts off. Press **P**, confirm **Power on**, and wait for **Connected**. Quartermaster requires a hardware UART character device and refuses an explicit kernel-console UART. A missing UART or failed identity reply is shown as an error, never as a connected node.
@@ -60,7 +60,7 @@ The [Rabbit-Labs pin table](https://rabbit-labs.com/product/the-babel-fin/) and 
 | 15 | SDA | 8 | 2 |
 | 16 | SCL | 9 | 3 |
 
-Rabbit-Labs marks Zero GPS/ESP32 serial use as unsupported with a TX/RX caveat. See the [complete UART-path review](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.7/docs/guide/cardconverter-v2.md#shared-uart-compatibility-requirement-on-cardputerzero). Matching tables establish equal routing, not successful communication with a particular accessory.
+Rabbit-Labs marks Zero GPS/ESP32 serial use as unsupported with a TX/RX caveat. See the [complete UART-path review](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.8/docs/guide/cardconverter-v2.md#shared-uart-compatibility-requirement-on-cardputerzero). Matching tables establish equal routing, not successful communication with a particular accessory.
 
 The required end-to-end connection is Zero GPIO14 TX to C5 RX, and Zero GPIO15 RX to C5 TX. The C5 adapter's header-to-chip routes must be verified before selecting firmware or prescribing a crossover. Labels alone do not establish that path.
 
@@ -83,7 +83,7 @@ CardConverter V2 also has its switchable IR receiver. These differences need sep
 
 ## Read the host state without changing it
 
-Use [`tools/flipper_adapter_check.py`](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.7/tools/flipper_adapter_check.py) from this branch. It runs with standard Python 3 and does not require root or a firmware installation. The adapter can stay disconnected for this check.
+Use [`tools/flipper_adapter_check.py`](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.8/tools/flipper_adapter_check.py) from this branch. It runs with standard Python 3 and does not require root or a firmware installation. The adapter can stay disconnected for this check.
 
 From a repository checkout on the CardputerZero:
 
@@ -104,7 +104,7 @@ An exit status of zero means a report was produced. It does not mean a board pas
 3. With the C5 adapter separately unpowered, trace header 13 and 14 to the DevKit's actual RX/TX contacts. Record GPIO numbers and firmware pin assignments. This establishes whether the complete connection meets TX-to-RX in both directions.
 4. Verify power and jumper requirements against the actual module before joining powered boards. Do not assume safe simultaneous USB and header power.
 5. After a compatible UART path is established, qualify the bounded C5 Node identity/status exchange before radio collection. The settings profile reserves the UART from Quartermaster GPS, keeps the shared pins in GPIO mode and prevents cap probes. Leave **Adapter module > None** until the hardware and matching firmware are ready.
-6. Validate logging, alerts, USB GPS, saving and reconnect recovery, then compare sustained-load responsiveness with the existing setup. Keep the normal USB board and LoRa-cap regression checks from the [integration plan](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.7/docs/guide/cardconverter-v2.md).
+6. Validate logging, alerts, USB GPS, saving and reconnect recovery, then compare sustained-load responsiveness with the existing setup. Keep the normal USB board and LoRa-cap regression checks from the [integration plan](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.8/docs/guide/cardconverter-v2.md).
 
 An accessory already running Marauder does not become a Quartermaster Node merely by fitting the connector. Use the C5 Node bench sequence above for firmware replacement, recovery and host setup.
 

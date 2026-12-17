@@ -45,7 +45,7 @@ Flash through the XIAO USB connection with the Zero and other board connections 
 as required by the board's verified power arrangement. This does not require a new Node binary
 or GPS forwarding firmware. The current Node firmware does not forward GPS, and transmits its
 normal Node protocol on its UART too; keeping that UART isolated matters even when using USB.
-See [Nodes](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.7/docs/guide/nodes.md) and the [Node firmware documentation](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.7/firmware/README.md).
+See [Nodes](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.8/docs/guide/nodes.md) and the [Node firmware documentation](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.8/firmware/README.md).
 
 ## Power qualification before connecting
 
@@ -120,6 +120,6 @@ promote the profile to stable until the assembled hardware passes the checks abo
 - [Cardputer ADV EXT connector](https://docs.m5stack.com/en/core/Cardputer-Adv#ext-254-14p)
 - [Seeed XIAO ESP32-C5 pin map](https://wiki.seeedstudio.com/xiao_esp32c5_getting_started/)
 
-[Back to the user guide](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.7/docs/guide/README.md)
+[Back to the user guide](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.8/docs/guide/README.md)
 
 [[Back to the wiki|Home]]

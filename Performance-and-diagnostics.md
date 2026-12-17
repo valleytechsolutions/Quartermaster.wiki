@@ -2,9 +2,15 @@
 
 [Back to the guide](Home)
 
-Quartermaster **1.5.6** includes these controls and diagnostics, along with
-[recording recovery and responsive log details](Recording-recovery). The CardputerZero application and
+Quartermaster **1.5.8** includes these controls and diagnostics, along with
+[recording recovery and responsive log details](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.8/docs/guide/recording-recovery.md). The CardputerZero application and
 Waveshare DIY images have separate releases; the DIY images remain prereleases while physical acceptance continues.
+
+In 1.5.8, **USB monitor mode** also offers **Debug all USB**. It temporarily gives each eligible USB monitor its
+own complete enabled-channel plan while retaining saved preferences and connection protection. See the
+[debug procedure](USB-monitor-mode#usb-monitor-debug) for its added CPU/USB cost and the distinction between
+planned channels and measured visits. [Radio assignments](Wi-Fi-adapters#choose-bands-for-each-radio) explains
+the separate per-adapter band choices; [Uploads](Uploads) covers queued jobs and damaged receipt history.
 
 ## Turn USB monitor mode on or off
 
@@ -75,6 +81,12 @@ not create a report; deleting a saved Wi-Fi log also deletes its report.
 
 ## Export a support report
 
+The Diagnostics screen also shows tones waiting, playback starts, requests refused because their queue was full,
+requests that expired while waiting, and recent playback failures. Playback starts, queue-full and expiry counts
+accumulate since this app launch; recent failures resets when playback succeeds. A playback start means the
+application submitted the sound; it does not measure the speaker's output. Refused or expired sound requests do
+not remove the corresponding detections from the alert list or log.
+
 1. Stop the wardrive, Recon or Foxhunt.
 2. Open **Settings > Diagnostics** and press **E > Export**. On a Waveshare DIY display, choose **Export** in the
    K3 actions menu.
@@ -83,7 +95,7 @@ not create a report; deleting a saved Wi-Fi log also deletes its report.
    and replaces the previous support export.
 
 The export includes version, kernel/Python versions, selected scanning settings, drivers, USB vendor/product IDs,
-supported bands, peak process memory, exception-type counts since launch and the current or most recent drive's
+supported bands, peak process memory, exception-type counts and audio queue counters since launch, and the current or most recent drive's
 measurements. It contains no credentials, SSIDs, MAC addresses, USB serial numbers, coordinates, hostnames, raw
 configuration, traceback text or network captures. It is never automatically uploaded to WiGLE, Wardrift or WDGWars.
 

@@ -44,9 +44,15 @@ gaps and USB scan errors remain part of the result. Further cold starts, wireles
 repeated workloads, switching GPS sources while connected and loading every USB port still need physical acceptance. An ordinary application update leaves
 the host setup disabled unless the user explicitly enables it.
 
+The 1.5.8 release candidate also completed a short ordinary recording with live Scout and GPS,
+and saved 114 coordinate-bearing rows without malformed data. A separate diagnostic check observed
+both USB monitors visiting 2.4, 5 and 6 GHz while internal Wi-Fi retained internet access.
+These checks do not establish improved network counts or validate recovery after every physical
+contact fault. The explicit recovery action still needs broader field acceptance.
+
 ## First installation on CardputerZero
 
-Use the CardputerZero package from the [1.5.7 release](https://github.com/valleytechsolutions/Quartermaster/releases/tag/v1.5.7).
+Use the CardputerZero package from the [1.5.8 release](https://github.com/valleytechsolutions/Quartermaster/releases/tag/v1.5.8).
 The supported host is Compute Module 0 Rev 1.0 with kernel `6.18.39+rpt-rpi-v8`, the reviewed CardputerZero v5
 display overlay, Raspberry Pi firmware UART overlay and baseline boot configuration. Different kernels,
 modified boot directives or replacement overlays need a separate compatibility review. Keep the checks enabled.
@@ -156,17 +162,18 @@ and a generic ESP32-C5 is not renamed or treated as a Scout merely because it us
 These screens are rendered examples with sample identities and counters, not photographs from a wardrive:
 
 <p>
-  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/scout-connect.png" width="320" alt="Scout top-connector page with an explicit Connect C5 action and separate GPS state">
-  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/scout-managed-nodes.png" width="320" alt="My nodes includes the identified Scout without a duplicate connector entry">
-  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/scout-scanner.png" width="320" alt="Scout node details show Scanner role and saved band preference">
-  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/scout-link.png" width="320" alt="Scout GPIO link shows cached queue counters and observation timing status">
+  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.8/docs/screens/scout-connect.png" width="320" alt="Scout top-connector page with an explicit Connect C5 action and separate GPS state">
+  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.8/docs/screens/scout-managed-nodes.png" width="320" alt="My nodes includes the identified Scout without a duplicate connector entry">
+  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.8/docs/screens/scout-scanner.png" width="320" alt="Scout node details show Scanner role and saved band preference">
+  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.8/docs/screens/scout-link.png" width="320" alt="Scout GPIO link shows cached queue counters and observation timing status">
 </p>
 
 - **Disconnected** means the saved node has no live connection. It does not prove that the cap is absent.
 - **Last verified** on the factory page is a cached identity check, not an active data connection.
 - **Live** on **GPIO link** means a recent status sample from the managed connection is available.
 - **Interrupted / Recovery required** means the connection stopped after an ambiguous transfer. No automatic
-  retry is attempted. Saved settings remain intact; old counters are labeled as the last verified status.
+  retry is attempted. Saved settings remain intact; cached counters and a fixed **Last fault** label describe
+  the previous connection. **Session limit reached** instead identifies a local sequence-space limit.
 - A saved **5 GHz** preference controls a scanner's assignment. It does not mean that the C5 is connected,
   scanning now, or contributing a geotagged record.
 
@@ -215,11 +222,42 @@ Stop and save the active recording before changing connections. Record the appli
 GPS state, last verified link counters and the bounded transport error. Do not post API keys, wireless names,
 device addresses or location-bearing captures when reporting a transport fault.
 
-A partial, corrupt or late transfer closes the host link and blocks reconnection in that application session.
-It sends no blind retry, reset or drain command. The device lease expires after 30 seconds without a valid
-request; expiry alone does not establish that an interrupted application session is safe to reuse. The firmware
-also disables its UART adapter until restart after a local transmit failure. Closing and reopening the app is
-therefore not a guaranteed device recovery procedure.
+A partial, corrupt or late transfer closes the host link and blocks ordinary reconnection in that application
+session. Complete records already accepted before the failure retain their original source and observation
+timing; an incomplete or unacknowledged record is never replayed. Other adapters and GPS can continue recording.
+
+After saving, open **Node > My nodes > Scout Cap > Connection status** and choose **Recover C5**. Recovery waits
+about 32 seconds without sending requests, allowing the reviewed firmware's 30-second lease to expire. It
+requires an empty host transmit queue throughout and discards only a bounded amount of stale input. It then
+uses a fresh session identifier and verifies the firmware and board identity before clearing the interrupted
+state. It does not reset the board, change GPIO routing, alter GPS or send any part of the failed request again.
+The operation is blocked during Wardrive, Recon and flashing and can be cancelled.
+
+These rendered examples show the interrupted link and the explicit recovery action:
+
+<p>
+  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.8/docs/screens/scout-interrupted.png" width="320" alt="Scout GPIO link retains its last verified counters and shows a serial write timeout">
+  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.8/docs/screens/scout-recover.png" width="320" alt="Recover C5 is available after saving, with GPS shown independently">
+</p>
+
+**Last fault** distinguishes serial write/reply failures, rejected replies, host checks and the session limit.
+**UART clock check timed out** means a query of the host clock used for UART timing took too long. It is separate
+from the system date and NTP synchronization used by HTTPS uploads. Only this read-only query receives bounded
+retries before a serial request: at most three 0.4-second attempts and two 0.05-second waits. A wrong clock value
+or changed pin configuration is still refused. Write bursts use the remaining original 0.5-second transaction
+budget; a partial or failed write is not retried.
+
+Recovery can fail safely. The firmware disables its UART adapter until restart after a local transmit failure.
+A partially received first OPEN can also leave a parser prefix without an active lease to expire. Neither
+condition is fixed by waiting or by closing and reopening the app. If recovery fails, close Quartermaster,
+switch the CardputerZero fully off and disconnect charging and powered USB accessories before powering it on
+again. Keep the Scout's own USB socket empty while seated. Do not reseat the cap while powered.
+
+The current protocol also has a hard limit of **65,535 native records per session**, including native control
+and status records; this is not a unique-network count. The command sequence has its own 65,535-command limit.
+At either limit, the host stops without wrapping or replaying and reports **Session limit reached**. Save the
+recording and use explicit recovery. Automatic session renewal remains unimplemented, so this limit still
+matters for long or busy drives.
 
 Use the prepared host's recovery/rollback procedure. A full host power-off must use the physical power switch;
 a software shutdown alone is not a cap power-cycle. Keep Scout USB disconnected while seated. Use
@@ -229,6 +267,8 @@ configuration. The original factory trial has its own
 change the display/GPS pin routing live.
 
 ## Developer implementation and builds
+
+An [engineering note](https://github.com/valleytechsolutions/scout-cap-firmware/blob/c91a4d7aa462abc933ad3249c8c8cc0414f68de4/docs/cardputerzero-quartermaster.md) and [machine-readable acceptance record](https://github.com/valleytechsolutions/scout-cap-firmware/blob/c91a4d7aa462abc933ad3249c8c8cc0414f68de4/docs/cardputerzero-quartermaster.json) have also been submitted to PINGEQUA as [draft PR #1](https://github.com/pingequalab/scout-cap-firmware/pull/1). The documentation describes the reviewed CardputerZero route, transport, recovery and evidence; upstream review is pending. It changes no factory firmware and does not establish compatibility of a different firmware image.
 
 The [GPIO transport reference](Scout-GPIO-Protocol) documents frame sizes, sequence and lease behavior,
 native-record timing, source ownership and offline tests for other firmware developers. It is an experimental
@@ -258,7 +298,7 @@ unchanged additions on exit. Existing SDK files must match the reviewed inputs; 
 are preserved and make the build fail. These inputs affect this GPIO build only.
 
 The GPIO CI check retains the exact hardware-tested binary and verifies rebuilt executable/data content
-against its [build-only ELF reference](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.7/firmware/quartermaster-node/reference/README.md). It validates image
+against its [build-only ELF reference](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.8/firmware/quartermaster-node/reference/README.md). It validates image
 integrity, effective SDK settings and program-load bytes. Host-dependent diagnostic ELF identity can differ
 only through the four reviewed, non-loaded debug sections; the result reports `exact_match: false` explicitly.
 That identity is visible in diagnostic output. An accepted runtime-equivalent rebuild does not replace the

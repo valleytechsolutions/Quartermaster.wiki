@@ -2,7 +2,7 @@ This page is for the M5Stack CardputerZero. If your CardputerZero opens to its h
 
 Building a Raspberry Pi handheld instead? The DIY version is installed another way. See [[DIY Raspberry Pi|DIY-Raspberry-Pi]].
 
-This wiki covers Quartermaster 1.5.7. [Check your version](#check-your-version-and-updates) after installing. The official stock listing is **WARD**; the [GitHub release](https://github.com/valleytechsolutions/Quartermaster/releases/tag/v1.5.7) provides the same CardputerZero package and its checksums.
+This wiki covers Quartermaster 1.5.8. [Check your version](#check-your-version-and-updates) after installing. The official stock listing is **WARD**; the [GitHub release](https://github.com/valleytechsolutions/Quartermaster/releases/tag/v1.5.8) provides the same CardputerZero package and its checksums.
 
 ## Install from the AppStore (easiest)
 
@@ -25,14 +25,14 @@ New versions reach GitHub first, and the AppStore after a review. To get the new
 3. Paste this command and press **Enter**. Type your password if it asks for it.
 
 ```sh
-(cd "$(mktemp -d)" && chmod 755 . && wget -q https://github.com/valleytechsolutions/Quartermaster/releases/download/v1.5.7/quartermaster.deb https://github.com/valleytechsolutions/Quartermaster/releases/download/v1.5.7/SHA256SUMS && sha256sum --check --ignore-missing SHA256SUMS && sudo apt install -y --no-remove "$PWD/quartermaster.deb")
+(cd "$(mktemp -d)" && chmod 755 . && wget -q https://github.com/valleytechsolutions/Quartermaster/releases/download/v1.5.8/quartermaster.deb https://github.com/valleytechsolutions/Quartermaster/releases/download/v1.5.8/SHA256SUMS && sha256sum --check --ignore-missing SHA256SUMS && sudo apt install -y --no-remove "$PWD/quartermaster.deb")
 ```
 
 The same command also updates Quartermaster.
 
-This command is only for the CardputerZero. It downloads the CardputerZero 1.5.7 package into a new temporary folder and checks the published SHA-256 before installation. Never run it on a Raspberry Pi.
+This command is only for the CardputerZero. It downloads the CardputerZero 1.5.8 package into a new temporary folder and checks the published SHA-256 before installation. Never run it on a Raspberry Pi.
 
-**Previous release:** [CardputerZero 1.5.6 and its checksums](https://github.com/valleytechsolutions/Quartermaster/releases/tag/v1.5.6) remain available on GitHub. Before any reinstall or rollback, save a copy of your logs and settings. Accessory profiles remain optional. Returning ordinary accessory settings to **Standard** does not remove the separate Scout boot setup; use its [guarded disable procedure](Scout-GPIO-Flow#updates-and-disabling-the-host-setup) if it was enabled.
+**Previous release:** [CardputerZero 1.5.7 and its checksums](https://github.com/valleytechsolutions/Quartermaster/releases/tag/v1.5.7) remain available on GitHub. Before any reinstall or rollback, save a copy of your logs and settings. Accessory profiles remain optional. Returning ordinary accessory settings to **Standard** does not remove the separate Scout boot setup; use its [guarded disable procedure](Scout-GPIO-Flow#updates-and-disabling-the-host-setup) if it was enabled.
 
 **Use apt, not dpkg.** Quartermaster needs a few other packages, for example `rtl-sdr` for aircraft and `usb-modeswitch` for some Wi-Fi adapters. `sudo apt install` fetches them for you. The older command `sudo dpkg -i` does not, so parts of Quartermaster may not work. If you already used `dpkg -i`, run `sudo apt install -f` to fetch what is missing.
 
@@ -62,7 +62,7 @@ Next, [[record your first drive|First-drive-and-controls]].
 
 ```sh
 sudo apt update
-(cd "$(mktemp -d)" && chmod 755 . && curl -fLO https://github.com/valleytechsolutions/Quartermaster/releases/download/v1.5.7/quartermaster.deb && curl -fLO https://github.com/valleytechsolutions/Quartermaster/releases/download/v1.5.7/SHA256SUMS && sha256sum --check --ignore-missing SHA256SUMS && sudo apt install --no-remove "$PWD/quartermaster.deb")
+(cd "$(mktemp -d)" && chmod 755 . && curl -fLO https://github.com/valleytechsolutions/Quartermaster/releases/download/v1.5.8/quartermaster.deb && curl -fLO https://github.com/valleytechsolutions/Quartermaster/releases/download/v1.5.8/SHA256SUMS && sha256sum --check --ignore-missing SHA256SUMS && sudo apt install --no-remove "$PWD/quartermaster.deb")
 ```
 
 If you downloaded the file on a computer, copy `quartermaster.deb` to your home folder on the CardputerZero and run `sudo apt install "$HOME/quartermaster.deb"` there. After a first install, restart once so your device permissions take effect. Open **Quartermaster** from Home. You can check the installed version in Terminal with `dpkg-query -W quartermaster`.
@@ -133,6 +133,6 @@ M5Stack's illustrated guide also covers writing through the device's USB port wh
 
 ## PINGEQUA Scout Cap
 
-See [[Scout Cap|Scout-Cap]] for the CardputerZero-only connection choices, GPS behavior, firmware images and sample screens. Version 1.5.7 includes a separate **Scout Cap GPIO (experimental)** image in **Node > Flash a node** and an explicit, reversible host setup. Follow [[GPIO first installation, updates and recovery|Scout-GPIO-Flow#first-installation-on-cardputerzero]]. The app package does not change boot configuration automatically. The helper supports only the reviewed kernel and overlay profile, reserves BCM7/22, and requires a manual normal boot. Persistent setup, wireless hub traffic and Recon still need physical acceptance.
+See [[Scout Cap|Scout-Cap]] for the CardputerZero-only connection choices, GPS behavior, firmware images and sample screens. Version 1.5.7 introduced a separate **Scout Cap GPIO (experimental)** image in **Node > Flash a node** and an explicit, reversible host setup. Follow [[GPIO first installation, updates and recovery|Scout-GPIO-Flow#first-installation-on-cardputerzero]]. The app package does not change boot configuration automatically. The helper supports only the reviewed kernel and overlay profile, reserves BCM7/22, and requires a manual normal boot. Persistent setup, wireless hub traffic and Recon still need physical acceptance.
 
 The CardputerZero can flash the detached Scout itself using a USB data cable. A PC is not required, but seated GPIO-only flashing is not supported. The original factory-firmware [[one-boot identification trial|Scout-GPIO-Trial]] is a separate developer procedure; it does not enable node scanning.

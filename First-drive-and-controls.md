@@ -1,4 +1,4 @@
-This page walks you through your first wardrive with Quartermaster 1.5.7: the menu, the GPS, starting a drive and stopping it. It is written for the CardputerZero first. Where a DIY Raspberry Pi works differently, look for the parts marked **On a DIY Pi**.
+This page walks you through your first wardrive with Quartermaster 1.5.8: the menu, the GPS, starting a drive and stopping it. It is written for the CardputerZero first. Where a DIY Raspberry Pi works differently, look for the parts marked **On a DIY Pi**.
 
 You need no extra Wi-Fi adapter to start. The built-in Wi-Fi, the built-in Bluetooth and a GPS are a full wardriver. Quartermaster only listens. It never joins a network and never pairs with a Bluetooth device.
 
@@ -10,7 +10,7 @@ You need no extra Wi-Fi adapter to start. The built-in Wi-Fi, the built-in Bluet
 2. A short animation of a ship plays while Quartermaster loads. Press any key while the ship sails to skip it. You can turn it off with **Settings > Boot animation**.
 3. The menu opens. It has eight tiles. Press the letter on a tile to jump straight to it.
 
-![The CardputerZero menu: eight tiles from Wardrive to Node](https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/home.png)
+![The CardputerZero menu: eight tiles from Wardrive to Node](https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.8/docs/screens/home.png)
 
 | Key | Tile | What it is for |
 | --- | --- | --- |
@@ -35,7 +35,7 @@ If you have not added any upload keys yet, a note says "Add your upload keys und
 
 | Waveshare 1.44inch LCD HAT | Waveshare 1.3inch LCD HAT |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/diy/128/menu.png" width="256" alt="The DIY menu on the 1.44inch HAT, with Wardrive chosen"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/diy/240/menu.png" width="240" alt="The DIY menu on the 1.3inch HAT, with Wardrive chosen"> |
+| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.8/docs/screens/diy/128/menu.png" width="256" alt="The DIY menu on the 1.44inch HAT, with Wardrive chosen"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.8/docs/screens/diy/240/menu.png" width="240" alt="The DIY menu on the 1.3inch HAT, with Wardrive chosen"> |
 
 ## Check your hardware first
 
@@ -49,7 +49,7 @@ If you have not added any upload keys yet, a note says "Add your upload keys und
 4. A line in amber needs your attention. See [[Troubleshooting]].
 5. Press **Esc** to go back to the menu.
 
-![The Hardware screen: two USB adapters, the built-in Wi-Fi, a USB GPS with a fix, and Bluetooth](https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/hardware.png)
+![The Hardware screen: two USB adapters, the built-in Wi-Fi, a USB GPS with a fix, and Bluetooth](https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.8/docs/screens/hardware.png)
 
 **On a DIY Pi:** **Hardware** shows one device at a time. Its place in the list is in the top right corner, such as "4 / 5". Move the joystick up and down to go through the devices. Press **K2** to go back.
 
@@ -91,7 +91,7 @@ This setting never changes the country of the Cardputer's own Wi-Fi adapters.
 3. Wait for the fix. At the first fix, the timer starts at 00:00:00, the counters start from zero and the log opens.
 4. Drive (or walk).
 
-![A wardrive waiting for its first GPS fix](https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/wardrive-waiting.png)
+![A wardrive waiting for its first GPS fix](https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.8/docs/screens/wardrive-waiting.png)
 
 ### Nothing is logged until the first fix
 
@@ -107,7 +107,7 @@ If the fix is lost later, logging pauses and the screen says "GPS fix lost. Logg
 
 ### The wardrive screen
 
-![A wardrive with 412 Wi-Fi networks, 187 Bluetooth devices and 1,677 rows logged](https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/wardrive.png)
+![A wardrive with 412 Wi-Fi networks, 187 Bluetooth devices and 1,677 rows logged](https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.8/docs/screens/wardrive.png)
 
 At the top are three counters:
 
@@ -155,7 +155,7 @@ While Recon runs, the settings in the **DEEP SCAN** section are locked the same 
 
 So pressing **OK** twice always saves.
 
-![The stop question with Cancel, Stop + save and Stop, don't save](https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/confirm.png)
+![The stop question with Cancel, Stop + save and Stop, don't save](https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.8/docs/screens/confirm.png)
 
 While the wardrive still waits for its first GPS fix, the choice says **Stop** instead of **Stop + save**, because there is nothing to save yet. If you stop before there was ever a fix, nothing is saved, and the summary says **Nothing: GPS never had a fix**.
 
@@ -163,7 +163,7 @@ While the wardrive still waits for its first GPS fix, the choice says **Stop** i
 
 After you stop, the summary shows the numbers of the drive and the file it was saved as. It also says what happens next, for example "Uploading to WiGLE, WDGWars." or "Press K to add your upload keys." If Drive Alerts found something, a short note lists the alerts of the drive.
 
-![The summary of a saved wardrive](https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/summary.png)
+![The summary of a saved wardrive](https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.8/docs/screens/summary.png)
 
 | Key | What it does |
 | --- | --- |
@@ -208,7 +208,7 @@ Press **T** on the menu to open **Stats**. It shows your own numbers and ranks o
 
 Stats has four pages. The first has all three sites, each with its main number and how much it grew this week. After it, each site has a full page of its own. It shows the logo of the site, who you are there, the main number, your ranks, the bar that matters most on that site and six more numbers.
 
-![The first Stats page: WiGLE with 48,211 Wi-Fi networks, WDGWars with 39,174 found and Wardrift with 41,077 networks, each with how much it grew this week](https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/stats.png)
+![The first Stats page: WiGLE with 48,211 Wi-Fi networks, WDGWars with 39,174 found and Wardrift with 41,077 networks, each with how much it grew this week](https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.8/docs/screens/stats.png)
 
 | Key | What it does |
 | --- | --- |
@@ -225,7 +225,7 @@ WiGLE and WDGWars answer with the keys you already use for uploads. Wardrift's u
 
 | Waveshare 1.44inch LCD HAT | Waveshare 1.3inch LCD HAT |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/diy/128/stats.png" width="256" alt="Stats on the 1.44inch HAT, the first page: WiGLE with 48,211 Wi-Fi, WDGWars with 39,174 found and Wardrift with 41,077 networks"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/diy/240/stats.png" width="240" alt="Stats on the 1.3inch HAT, the first page: the three sites with their main numbers and how much each grew this week"> |
+| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.8/docs/screens/diy/128/stats.png" width="256" alt="Stats on the 1.44inch HAT, the first page: WiGLE with 48,211 Wi-Fi, WDGWars with 39,174 found and Wardrift with 41,077 networks"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.8/docs/screens/diy/240/stats.png" width="240" alt="Stats on the 1.3inch HAT, the first page: the three sites with their main numbers and how much each grew this week"> |
 
 ## Quit Quartermaster
 
@@ -285,8 +285,8 @@ The band counts, **DEEP** and the alert count are only on the CardputerZero layo
 
 | Waveshare 1.44inch LCD HAT | Waveshare 1.3inch LCD HAT |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/diy/128/wardrive.png" width="256" alt="A wardrive on the 1.44inch HAT: the timer, GPS fix, and the Wi-Fi, Bluetooth and Rows counts"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/diy/240/wardrive.png" width="240" alt="A wardrive on the 1.3inch HAT: the timer, GPS fix, the counts and the newest devices"> |
-| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/diy/128/actions.png" width="256" alt="The K3 list during a wardrive on the 1.44inch HAT"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/diy/240/actions.png" width="240" alt="The K3 list during a wardrive on the 1.3inch HAT"> |
+| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.8/docs/screens/diy/128/wardrive.png" width="256" alt="A wardrive on the 1.44inch HAT: the timer, GPS fix, and the Wi-Fi, Bluetooth and Rows counts"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.8/docs/screens/diy/240/wardrive.png" width="240" alt="A wardrive on the 1.3inch HAT: the timer, GPS fix, the counts and the newest devices"> |
+| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.8/docs/screens/diy/128/actions.png" width="256" alt="The K3 list during a wardrive on the 1.44inch HAT"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.8/docs/screens/diy/240/actions.png" width="240" alt="The K3 list during a wardrive on the 1.3inch HAT"> |
 
 ### Stopping on a Pi
 
@@ -301,8 +301,8 @@ When the text is long, move the joystick up and down to read all of it.
 
 | Waveshare 1.44inch LCD HAT | Waveshare 1.3inch LCD HAT |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/diy/128/stop.png" width="256" alt="The stop question on the 1.44inch HAT, with Stop + save picked"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/diy/240/stop.png" width="240" alt="The stop question on the 1.3inch HAT, with Stop + save picked"> |
-| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/diy/128/stop-no-save.png" width="256" alt="The stop question on the 1.44inch HAT, with Stop, don't save picked"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/diy/240/stop-no-save.png" width="240" alt="The stop question on the 1.3inch HAT, with Stop, don't save picked"> |
+| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.8/docs/screens/diy/128/stop.png" width="256" alt="The stop question on the 1.44inch HAT, with Stop + save picked"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.8/docs/screens/diy/240/stop.png" width="240" alt="The stop question on the 1.3inch HAT, with Stop + save picked"> |
+| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.8/docs/screens/diy/128/stop-no-save.png" width="256" alt="The stop question on the 1.44inch HAT, with Stop, don't save picked"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.8/docs/screens/diy/240/stop-no-save.png" width="240" alt="The stop question on the 1.3inch HAT, with Stop, don't save picked"> |
 
 After **Stop + save**, a summary shows every number of the wardrive and where its log went. Move the joystick up or down when it does not all fit. Holding **K3** offers **Logs**, **Uploads** and **New wardrive**. **OK** or **K2** goes back to the menu. When no upload keys are saved, the summary says "Add your upload keys under Settings > Keys."
 
@@ -318,4 +318,4 @@ After **Stop + save**, a summary shows every number of the wardrive and where it
 - [[Radios and nodes|Radios-and-nodes]]: more adapters, nodes, aircraft and LoRa.
 - [[Troubleshooting]]: when something does not work.
 
-The project's own pages have every detail: [First start and the GPS](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.7/docs/guide/first-start.md) · [The wardrive screen and keys](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.7/docs/guide/wardrive.md) · [Stats](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.7/docs/guide/stats.md)
+The project's own pages have every detail: [First start and the GPS](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.8/docs/guide/first-start.md) · [The wardrive screen and keys](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.8/docs/guide/wardrive.md) · [Stats](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.8/docs/guide/stats.md)

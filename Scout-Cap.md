@@ -11,6 +11,10 @@ Quartermaster 1.5.7 also includes a separate GPIO FLOW node connection and expli
 CardputerZero host; installing the application alone does not create the GPIO UART. The application version,
 Scout firmware profile and host boot setup are separate choices.
 
+Quartermaster 1.5.8 adds explicit recovery after an interrupted GPIO transfer. Save the drive first, then use
+**Connection status > Recover C5**. See [recovery and its limits](Scout-GPIO-Flow#if-the-link-is-interrupted);
+the node firmware, GPS connection and opt-in host setup are unchanged.
+
 The following table describes the available paths and their acceptance status.
 
 | Connection and firmware | Available in Quartermaster | Hardware acceptance |
@@ -101,8 +105,8 @@ prepared again. Installing Quartermaster or flashing a different C5 image does n
 The following examples show the list and details after a successful check. Their values are rendered sample data.
 
 <p>
-  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/nodes-scout-verified.png" width="320" alt="My nodes lists Scout Cap on the top connector with Last verified status">
-  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.7/docs/screens/scout-gpio-verified.png" width="320" alt="Scout Cap details show the last C5 check, Pingequa firmware version and host GPS status">
+  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.8/docs/screens/nodes-scout-verified.png" width="320" alt="My nodes lists Scout Cap on the top connector with Last verified status">
+  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.8/docs/screens/scout-gpio-verified.png" width="320" alt="Scout Cap details show the last C5 check, Pingequa firmware version and host GPS status">
 </p>
 
 The C5 and GPS use separate contacts on the top connector. The independent status rows help distinguish a
@@ -271,7 +275,7 @@ Scout node firmware `1.3.1-scout.1` corrects the C5 node ID reported to Quarterm
 first. A verified native-USB **Update** can keep the saved node settings under the corrected ID. After an external
 flash, **My nodes > Identity changed** offers an explicit **Use saved node settings?** check showing the saved
 name, old and new IDs, and current USB port. Ambiguous matches and failed saves keep the original settings.
-See [Node identity corrections](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.7/docs/guide/nodes.md#node-identity-corrections).
+See [Node identity corrections](Nodes#node-identity-corrections).
 The correction leaves the radio's actual address, hub key and peer records unchanged; it does not add GPIO
 flashing or change the requirement to detach Scout before using its USB connector.
 

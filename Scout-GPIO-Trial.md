@@ -19,7 +19,7 @@ The tested combination is CardputerZero with Raspberry Pi Compute Module 0 Rev 1
 and Pingequa factory firmware `1.1.0`. The application also checks the UART mapping, display binding and GPS
 clock before sending a request. The factory image remains on the cap throughout the trial.
 
-The [trial helper](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.7/tools/scout_gpio_trial.py) checks the kernel, board and overlay identities plus the
+The [trial helper](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.8/tools/scout_gpio_trial.py) checks the kernel, board and overlay identities plus the
 ordered boot directives of the tested profile. Comments and whitespace in `config.txt` are allowed. Different
 boot directives, vendor overlays or kernels are refused. The helper also refuses an existing firmware UART,
 `autoboot.txt`, `tryboot.txt`, its reservation overlay or an existing receipt directory. A failed preflight means
@@ -73,7 +73,7 @@ configuration, as documented by [Raspberry Pi's tryboot mechanism](https://www.r
 
 ## What changes for that boot
 
-The small [reservation overlay](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.7/tools/scout_gpio_trial/scout-header-reserve.dts) keeps the display on SPI CS0,
+The small [reservation overlay](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.8/tools/scout_gpio_trial/scout-header-reserve.dts) keeps the display on SPI CS0,
 reserves the unused CS1 connection for the Scout UART and disables the CS forwarder that otherwise owns it.
 The trial configuration then loads the operating system's existing `rpi-fw-uart` overlay with host TX on BCM7
 and RX on BCM22. GPS remains on its separate BCM14/15 UART. The trial also assigns the ISP to VPU0 for the

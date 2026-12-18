@@ -94,7 +94,7 @@ See [[Radios and nodes|Radios-and-nodes]], [[6 GHz node mode|6-GHz-node-mode]], 
 | Setting | Choices | What it does |
 | --- | --- | --- |
 | **Wi-Fi adapters** | **All**, USB only, Built-in only | Which Wi-Fi radios scan. All uses every adapter at once. |
-| **Radio assignments** | Wi-Fi: **Auto** or **Disabled**. Bluetooth: **Auto**, **Use this radio**, or **Disabled** | Wi-Fi scans supported bands automatically. Bluetooth controller selection remains separate. See [[automatic radio choices|Wi-Fi-adapters#automatic-wi-fi-and-radio-choices]]. |
+| **Radio assignments** | Wi-Fi: **Auto** or **Disabled**. Bluetooth: **Auto**, **Use this radio**, or **Disabled** | Wi-Fi scans supported bands automatically. Bluetooth controller selection remains separate. See [automatic radio choices](Wi-Fi-adapters#automatic-wi-fi-and-radio-choices). |
 | **Wi-Fi bands kept** | **All**, 2.4 GHz, 5 GHz, 6 GHz, 5 + 6 GHz | Networks on other bands are left out of the log. It never finds more. |
 | **Pause between sweeps** | **None**, 1 s, 3 s, 10 s | A rest after each sweep. None finds the most. A pause saves battery. |
 | **Power guard** | **On**, Off | Starts USB radios one by one, and eases extra adapters when USB power runs short, so the GPS keeps going. See [Power guard](#power-guard). |
@@ -105,7 +105,7 @@ See [[Radios and nodes|Radios-and-nodes]], [[6 GHz node mode|6-GHz-node-mode]], 
 | **Random BLE addresses** | **Log**, Skip | Phones change their Bluetooth address often. Skip keeps logs smaller. |
 | **Bluetooth check** | 0.5 s, **1 s**, 2 s, 5 s | How often Bluetooth results are read. |
 | **Aircraft (ADS-B)** | **Auto**, On, Off | Logs aircraft with the selected receiver. Auto listens when it is plugged in. The aircraft viewer on the Hardware screen works with any choice when no wardrive runs. |
-| **Aircraft source** | **Default (RTL / system)**, HackRF (experimental) | Select an experimental HackRF/PortaPack receiver in HRF mode. Compatible optional Linux tools and extra CPU/USB load apply; see [[setup and acceptance limits|Aircraft-and-LoRa#hackrf-and-portapack-hrf-mode-experimental]]. |
+| **Aircraft source** | **Default (RTL / system)**, HackRF (experimental) | Select an experimental HackRF/PortaPack receiver in HRF mode. Compatible optional Linux tools and extra CPU/USB load apply; see [setup and acceptance limits](Aircraft-and-LoRa#hackrf-and-portapack-hrf-mode-experimental). |
 | **HackRF receiver** | **Only connected HackRF**, selected USB serial | Select one serial when several are attached. A saved choice remains selected while unplugged. Stop the wardrive and close Aircraft before changing it. |
 | **LoRa mesh** | **Auto**, On, Off | Logs Meshtastic and MeshCore nodes with a Cap LoRa-1262. Auto listens when one is found. |
 | **Country** | **United States**, 43 other countries, or Anywhere else | Where you are. Nodes use the Wi-Fi channels allowed there, and the cap uses the LoRa band allowed there. It never changes the country of the Cardputer's own Wi-Fi adapters. |
@@ -120,7 +120,7 @@ See [How Deep scan works](#how-deep-scan-works) below for what these do.
 
 | Setting | Choices | What it does |
 | --- | --- | --- |
-| **USB monitor mode** | **Off**, On, Debug all USB | Off uses ordinary scans. On uses the saved passive-monitor policy. Debug all USB gives each eligible disconnected USB radio its complete enabled-channel sweep while CPU/power protections remain active. See [[USB monitor diagnostics|USB-monitor-mode#usb-monitor-debug]]. |
+| **USB monitor mode** | **Off**, On, Debug all USB | Off uses ordinary scans. On uses the saved passive-monitor policy. Debug all USB gives each eligible disconnected USB radio its complete enabled-channel sweep while CPU/power protections remain active. See [USB monitor diagnostics](USB-monitor-mode#usb-monitor-debug). |
 | **Listen pattern** | **Balanced**, Flock first | Balanced also covers busy 5 GHz channels. Flock first stays on channels 1, 6 and 11. |
 | **All adapters listen** | **Auto**, Off, All USB | Auto reserves ordinary coverage per band. Off uses one eligible monitor. All USB schedules every enabled channel on eligible USB radios when Monitor adapter is Auto. To disable monitoring, set USB monitor mode Off. |
 | **Monitor adapter** | **Auto**, or one of your USB adapters | Auto picks a spare adapter, and never the only 6 GHz one. |
@@ -195,7 +195,7 @@ See [How Drive Alerts work](#how-drive-alerts-work) below for how alerts work.
 
 | Setting | Choices | What it does |
 | --- | --- | --- |
-| **Language** | **English**, twelve translation-preview packs | Changes the interface immediately and saves the choice. English stays first in the language list. On CardputerZero, **L** opens it from anywhere in Settings. See [[Interface languages|Interface-languages]]. |
+| **Language** | **English**, twelve translation-preview packs | Changes the interface immediately and saves the choice. English stays first in the language list. On CardputerZero, **L** opens it from anywhere in Settings. See [Interface languages](Interface-languages). |
 | **Theme** | **Dark**, Light, BWM, WDGWars | The colors of every screen. See [Themes](#themes). |
 | **Live list shows** | **Wi-Fi + BLE**, Wi-Fi, Bluetooth | What scrolls on the wardrive screen. |
 | **Start wardrive on launch** | **No**, Yes | Skip the menu and start scanning when Quartermaster opens. |

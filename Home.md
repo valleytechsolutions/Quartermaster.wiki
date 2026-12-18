@@ -32,7 +32,7 @@ See [[Radio in 1.5.3|Radio-1.5.3]] for public LoRa messaging, radio selection, s
 | A new CardputerZero-Lite, a blank microSD card, or a system that needs recovery | [Write the CardputerZero system image](/valleytechsolutions/Quartermaster/wiki/CardputerZero-installation#write-or-restore-the-system-image), then install the app. |
 | A Raspberry Pi and a Waveshare 1.44inch or 1.3inch LCD HAT | [Build a DIY Quartermaster](/valleytechsolutions/Quartermaster/wiki/DIY-Raspberry-Pi). The easiest way is the ready SD card image for your HAT, written with Raspberry Pi Imager. |
 | A RaspyJack handheld | [Use your Pi and HAT for Quartermaster too](/valleytechsolutions/Quartermaster/wiki/DIY-Raspberry-Pi#if-you-already-use-raspyjack), on a second card or on your RaspyJack card. Only one app can use the HAT at a time. |
-| A PINGEQUA Scout Cap for CardputerZero | [[Installation, GPS, firmware choices and current limits|Scout-Cap]]. |
+| A PINGEQUA Scout Cap for CardputerZero | [Installation, GPS, firmware choices and current limits](Scout-Cap). |
 | An ESP32-C5, C3, C6 or S3 board | [Flash it and add it as a Quartermaster Node](/valleytechsolutions/Quartermaster/wiki/Radios-and-nodes), an extra Wi-Fi scanner on USB or wireless. |
 | A 6 GHz USB adapter and a Biscuit or a Dual Band Wardriver | [Make Quartermaster its 6 GHz node](/valleytechsolutions/Quartermaster/wiki/6-GHz-node-mode). The adapter needs an MT7921AU or MT7925U chip, such as the ALFA AWUS036AXM. |
 | An RTL-SDR stick, or a Cap LoRa-1262 on a CardputerZero | [Log aircraft and LoRa mesh nodes](/valleytechsolutions/Quartermaster/wiki/Radios-and-nodes) too. |

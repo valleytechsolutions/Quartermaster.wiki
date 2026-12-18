@@ -11,7 +11,7 @@ It is written for Quartermaster 1.5.9. To see your version, open **Settings** an
 | A 6 GHz USB adapter in node mode | Quartermaster becomes the 6 GHz node of a Biscuit or a Dual Band Wardriver | Yes | Yes |
 | RTL-SDR stick (RTL2832U) | Aircraft (ADS-B) | Yes | Yes |
 | M5Stack Cap LoRa-1262 | Meshtastic and MeshCore nodes, LoRaWAN alerts, and a GPS | Yes | No. The cap only fits the CardputerZero. |
-| USB-EXPANSION board on the top port | One more USB socket. See [[Top port USB board|Top-port-USB-board]]. | Yes | No. A Pi has no top port. |
+| USB-EXPANSION board on the top port | One more USB socket. See [Top port USB board](Top-port-USB-board). | Yes | No. A Pi has no top port. |
 | GPS | The position of everything you log | A USB GPS, gpsd, the Cap LoRa-1262 or a Grove GPS unit | A USB GPS or gpsd |
 
 ## Check your radios on the Hardware screen

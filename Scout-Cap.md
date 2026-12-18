@@ -11,10 +11,6 @@ Quartermaster 1.5.7 also includes a separate GPIO FLOW node connection and expli
 CardputerZero host; installing the application alone does not create the GPIO UART. The application version,
 Scout firmware profile and host boot setup are separate choices.
 
-Quartermaster 1.5.8 adds explicit recovery after an interrupted GPIO transfer. Save the drive first, then use
-**Connection status > Recover C5**. See [recovery and its limits](Scout-GPIO-Flow#if-the-link-is-interrupted);
-the node firmware, GPS connection and opt-in host setup are unchanged.
-
 The following table describes the available paths and their acceptance status.
 
 | Connection and firmware | Available in Quartermaster | Hardware acceptance |
@@ -22,7 +18,7 @@ The following table describes the available paths and their acceptance status.
 | Seated cap, existing host GPS setup | GPS status and positions through the host GPS reader | GPS lock retained during a factory C5 identification check |
 | Seated cap, Pingequa `1.1.0`, prepared GPIO UART | Explicit C5 identity check and host GPS status | Verified on one CardputerZero with a one-boot host configuration |
 | Seated cap, Pingequa firmware | Factory Wi-Fi records, scanning-node operation and ESP-NOW hub operation over GPIO | Not implemented |
-| Seated cap, Quartermaster GPIO FLOW `1.3.2-scout-gpio-exp.3`, prepared host, 38400 baud | Explicit managed C5 connection; Scanner or dedicated Hub role | The official 1.5.7 application and persistent setup passed one normal cold boot and two app reconnects. Scout/internal and dual-USB recordings saved successfully; the dual-USB report includes brief usable-GPS gaps and USB scan errors. Further cold starts, hub, Recon and broader loads remain unverified |
+| Seated cap, Quartermaster GPIO FLOW `1.3.2-scout-gpio-exp.3`, prepared host, 38400 baud | Explicit managed C5 connection; Scanner or dedicated Hub role | Cold-start identity/status and a short scanner wardrive with USB adapter replug passed on one setup; hub, Recon and wider loads remain unverified |
 | Detached cap, Pingequa firmware, USB | Explicit firmware and hardware information check | Factory `1.1.0` identified through native USB |
 | Detached cap, Quartermaster Scout node firmware, USB | Experimental scanner and cluster-hub software profile | Earlier Scout image writes and restarts checked; current `1.3.1-scout.1` image and remote-node traffic still need physical acceptance |
 | Top-connector firmware flashing | No GPIO flashing path | Not implemented |
@@ -32,14 +28,6 @@ The factory identification trial retained GPS lock and normal display and contro
 check and a 6 minute 6 second mixed-adapter recording with the Scout seated and its USB socket unplugged.
 The saved output cannot attribute individual WiGLE rows to Scout, and this short check does not establish
 wireless hub performance or long-term reliability.
-
-The same system subsequently migrated to the published 1.5.7 package and its opt-in persistent setup.
-One normal cold boot showed live C5 and locked GPS in the ordinary app, and two complete application
-close/reopen/reconnect cycles passed. A 30.4-second Scout/internal-radio recording and a later 6 minute
-48 second dual-USB recording both saved successfully. The latter retained the Scout connection through one
-USB adapter replug, but recorded two usable-fix loss transitions and one managed-scan failure on each USB adapter. Their
-causes are not established by the saved counters. See the [current acceptance table](Scout-GPIO-Flow#what-has-been-checked-on-hardware)
-for the measured scope and remaining checks.
 
 For a seated Quartermaster node, start with the [GPIO FLOW guide](Scout-GPIO-Flow). For a factory-firmware
 check without reflashing, use the steps below. The released USB image and FLOW profile are separate; an
@@ -105,8 +93,8 @@ prepared again. Installing Quartermaster or flashing a different C5 image does n
 The following examples show the list and details after a successful check. Their values are rendered sample data.
 
 <p>
-  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.8/docs/screens/nodes-scout-verified.png" width="320" alt="My nodes lists Scout Cap on the top connector with Last verified status">
-  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.8/docs/screens/scout-gpio-verified.png" width="320" alt="Scout Cap details show the last C5 check, Pingequa firmware version and host GPS status">
+  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.9/docs/screens/nodes-scout-verified.png" width="320" alt="My nodes lists Scout Cap on the top connector with Last verified status">
+  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.9/docs/screens/scout-gpio-verified.png" width="320" alt="Scout Cap details show the last C5 check, Pingequa firmware version and host GPS status">
 </p>
 
 The C5 and GPS use separate contacts on the top connector. The independent status rows help distinguish a
@@ -199,7 +187,7 @@ Installing the package does not automatically alter boot configuration or switch
 separate [persistent FLOW setup](Scout-GPIO-Flow#first-installation-on-cardputerzero) writes the reviewed
 boot configuration only after an explicit `--enable`. **Scout GPIO link is not configured.** means the
 separate host setup is absent or does not match the checked profile.
-The optional [GPIO identification trial](Scout-GPIO-Trial) documents setup, the supported host profile and
+The optional [GPIO identification trial](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.9/docs/Scout-GPIO-Trial.md) documents setup, the supported host profile and
 rollback using the trial helper. The helper refuses incompatible or customized boot configurations and
 creates a one-boot trial. Quartermaster 1.5.7 also bundles it as a dependency of the explicit persistent setup
 tool; package installation never runs its trial actions. Different kernels and vendor overlays require their
@@ -282,8 +270,8 @@ flashing or change the requirement to detach Scout before using its USB connecto
 ## Developer reference
 
 For the top-connector implementation, see the [FLOW integration guide](Scout-GPIO-Flow),
-[transport and source reference](Scout-GPIO-Protocol), and
-[factory identification trial](Scout-GPIO-Trial). These document different operations. Firmware developers
+[transport and source reference](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.9/docs/Scout-GPIO-Protocol.md), and
+[factory identification trial](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.9/docs/Scout-GPIO-Trial.md). These document different operations. Firmware developers
 should preserve the profile boundaries, GPS/display pin ownership and unknown-timing behavior when adapting
 the code. Passing software tests or seeing an ESP32-C5 USB ID does not establish compatibility with a
 different physical board.

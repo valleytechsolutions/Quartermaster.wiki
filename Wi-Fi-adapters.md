@@ -6,7 +6,7 @@
 
 - The chip inside the adapter matters, not the brand. Look up the chip of a model before you buy it.
 - Ordinary scanning uses any wireless interface Linux brings up. Support depends on the installed kernel module, its USB ID table, and the adapter firmware.
-- Small "nano" adapters are the safest choice for power. Big adapters with several antennas may need a [powered USB hub](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.8/docs/guide/power.md).
+- Small "nano" adapters are the safest choice for power. Big adapters with several antennas may need a [powered USB hub](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.9/docs/guide/power.md).
 - Plug adapters in or out at any time, even during a wardrive. They join or leave within seconds.
 
 ## Which chips work
@@ -36,68 +36,38 @@ The 6.18.60 Raspberry Pi OS arm64 kernel package contains the AU module with the
 
 For image builders keeping a vendor kernel, the community rtw89 backport built against the 6.18.39 CardputerZero kernel headers and matched the listed AU, CU and Wi-Fi 7 USB IDs. In an offline copy of the stock image, staging its USB modules also changed which shared driver components the existing BU USB and 8852CE PCI drivers would load. Integrate and test the whole driver family at the image level, including scans with the intended adapters. Quartermaster leaves the running kernel and its modules to the OS. [rtw89 driver source](https://github.com/morrownr/rtw89/tree/f2ce66eda6277e5505d5914a8a08454440518702)
 
-## Choose bands for each radio
+## Automatic Wi-Fi and radio choices
 
-**Auto remains the default for every radio.** With no assignments, Quartermaster keeps the existing behavior and
-saved Wi-Fi and Bluetooth preferences. These optional assignments apply to wardriving and Recon; ESP32 nodes
-keep their separate settings in **My nodes**.
+**Wi-Fi radios scan their supported bands automatically.** Manual per-adapter band selection is no longer
+offered in Hardware or Settings. Earlier saved per-adapter band limits return to **Auto** when settings load.
+This removes the optional frequency-restricted scan path from ordinary wardriving and Recon. It does not reset
+other saved settings or change the firmware or GPS connection of a Scout Cap.
 
-The Wi-Fi picker distinguishes a single band from a combination:
+The **Hardware** screen shows the bands reported by each Wi-Fi adapter and its current scan status. Pressing
+**OK** on a Wi-Fi card does not open a band picker. A tri-band adapter can cover 2.4, 5 and 6 GHz, subject to the
+channels enabled by its driver and country settings. CardputerZero's built-in radio supports 2.4 GHz. A model
+name such as AC1200 does not grant 6 GHz support.
+
+**Settings > Scanning > Radio assignments** retains two Wi-Fi choices:
 
 | Choice | Meaning |
 | --- | --- |
-| **Auto (no limit)** | No per-radio band limit. The global band filter and normal monitor policy still apply. |
-| **2.4 GHz only**, **5 GHz only**, **6 GHz only** | Scan the one named band. |
-| **2.4 + 5 GHz**, **2.4 + 6 GHz**, **5 + 6 GHz** | Scan both named bands. The help text says **Scan both bands**. |
-| **Disabled** | Leave this adapter out of scanning; do not disconnect its Wi-Fi connection. |
+| **Auto** | Use the existing automatic scan path and supported bands. |
+| **Disabled** | Leave this adapter out of Quartermaster scanning without disconnecting its network. |
 
-Only supported choices appear. Saved assignments retain the same meaning; these labels do not change scan
-behavior. **Debug all USB** temporarily tests the full enabled-frequency list on eligible USB monitors without
-changing saved assignments. Returning to On or Off restores those assignments. Monitor Off remains the default.
+Bluetooth controllers retain **Auto**, **Use this radio**, and **Disabled**. These selections follow the
+radio's permanent address or USB serial when available, with a physical-connection fallback. Unplugged saved
+selections can be removed with Auto. A selected Bluetooth controller does not silently switch to another when
+it is unplugged. ESP32 nodes, including Scout Cap, keep their separate scan settings in **My nodes**.
 
-For a CardputerZero with a tri-band USB adapter:
+**Settings > USB monitor mode** still offers **Off**, **On**, and **Debug all USB**. Off uses normal scanning.
+On uses the saved monitor policy. Debug all USB tests every eligible USB monitor's enabled channels and can
+use more CPU and power. Changing monitor mode does not rewrite other saved monitor preferences. Connected
+radios and the internal internet connection stay protected. See the [monitor guide](USB-monitor-mode).
 
-1. Stop the wardrive or Recon. Leave **Settings > Wi-Fi adapters** on **All** and **Wi-Fi bands kept** on **All**
-   if you want to collect all three bands.
-2. Open **Hardware**, highlight the built-in Wi-Fi radio and press **OK**. Choose **2.4 GHz only**. You can also open
-   **Settings > Scanning > Radio assignments** and select it there.
-3. Select the USB Wi-Fi adapter and choose **5 + 6 GHz**. Only combinations supported by that radio are offered.
-4. Select **Built-in Bluetooth** and choose **Use this radio** to keep host Bluetooth scanning on that controller.
-   Leave the main Bluetooth scan switch on. This does not change Bluetooth settings on external scanner nodes.
-5. Start the next wardrive. To restore the old automatic behavior, set each assignment back to **Auto**.
-
-An explicit Wi-Fi band assignment constrains the radio's channels. With **USB monitor mode On** and
-**All adapters listen All USB**, an eligible disconnected USB radio keeps listening passively and hops only
-through its assigned, enabled frequencies. All enabled channels in those bands are covered over successive
-rounds, including non-preferred 6 GHz channels. A connected radio or one carrying the internet connection stays
-in normal scanning mode. The built-in Wi-Fi connection and Scout/GPS settings are unchanged.
-
-When USB monitoring is off, unavailable, or using the older balanced Deep scan policy, assigned radios use
-normal scans restricted to those bands. A busy NetworkManager scan is given a short chance to finish; Quartermaster
-does not disconnect the network or change NetworkManager ownership to enforce the assignment. If the helper or
-driver cannot perform the bounded scan, its reason appears instead of silently scanning all bands.
-**Wi-Fi bands kept** is still a separate filter on recorded results. Disabled or unavailable channels remain
-excluded by the kernel; a product name such as AC1200 does not grant 6 GHz support.
-Partial band limits are offered for USB adapters. Built-in radios offer their full supported band set, Auto and
-Disabled; CardputerZero's built-in set is 2.4 GHz. The helper's USB-only permission boundary is unchanged.
-
-If the status says the **radio helper needs updating**, finish and save the drive, close Quartermaster and any
-other Quartermaster sessions, then install the current package and reopen it. The app and helper must come from
-the same package. If it still reports an old helper, restart the device after saving and closing the apps.
-**Radio busy; retrying the selected bands** means another scan is in flight; it retries without changing the
-assignment. A missing-helper or permission message identifies the install/restart action that is needed.
-
-Assignments follow the radio's permanent address, then its USB serial when available, rather than assuming that
-`wlan0`, `wlan1` or `hci0` always belongs to the same device. Without those identifiers, the preference follows its
-physical connection. Unplugged assignments stay listed and can be removed with **Auto**. A selected Bluetooth
-controller that is unplugged does not silently switch to another controller.
-If two physical devices report the same identity, an explicit assignment is refused until they can be distinguished.
-These choices govern Quartermaster's scan requests; other applications and OS background scanning remain separate.
-
-For a hardware coverage test, **USB monitor mode > Debug all USB** temporarily gives each eligible disconnected
-USB monitor a full sweep of its enabled bands. It preserves these saved assignments, Disabled radios and internet
-connections. Return to **On** or **Off** to use the normal preferences. The [debug guide](USB-monitor-mode#usb-monitor-debug)
-explains the additional load and how to compare planned channels with actual visits in Diagnostics.
+**Wi-Fi bands kept** remains a filter on recorded results; it does not assign scanning channels to individual
+adapters. Leave it on All to retain observations from every band. Disabled or unavailable channels remain
+excluded by the kernel.
 
 ## 6 GHz
 
@@ -155,14 +125,14 @@ Normal wardriving needs no monitor mode. Every adapter marked Yes above scans no
 
 ## How many adapters?
 
-See [Power and USB hubs](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.8/docs/guide/power.md#how-many-adapters).
+See [Power and USB hubs](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.9/docs/guide/power.md#how-many-adapters).
 
 ## On a DIY Raspberry Pi
 
 **Kernel version.** On a DIY Pi, run `uname -r` to see which Raspberry Pi OS kernel is running. Mainline Linux gained drivers for the MT7925U in 6.7, the RTL8812AU and RTL8811AU / 8821AU in 6.13, the RTL8814AU in 6.15, and the RTL8851BU and RTL8852BU in 6.17. Distribution kernels can backport drivers. For the Realtek AU, CU and Wi-Fi 7 models above, the Hardware screen uses the installed driver list to check your adapter's USB ID.
 
-**The built-in Wi-Fi** of a Zero W, Zero 2 W or 3B covers 2.4 GHz. A 3B+ or 4B also covers 5 GHz. None of them covers 6 GHz. For 6 GHz, add an MT7921AU or MT7925U adapter, and set the Pi's own Wi-Fi country. See [Getting the most networks](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.8/docs/guide/more-networks.md#on-a-diy-raspberry-pi).
+**The built-in Wi-Fi** of a Zero W, Zero 2 W or 3B covers 2.4 GHz. A 3B+ or 4B also covers 5 GHz. None of them covers 6 GHz. For 6 GHz, add an MT7921AU or MT7925U adapter, and set the Pi's own Wi-Fi country. See [Getting the most networks](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.9/docs/guide/more-networks.md#on-a-diy-raspberry-pi).
 
 **Firmware and driver discs.** The Pi package brings the same firmware packages and the same **usb-modeswitch** as the CardputerZero package. When an adapter needs **firmware-misc-nonfree** and the Pi does not have it, the Hardware screen names it. Install it as shown above.
 
-**On a Zero,** there is only one USB port for data, so the adapters go on an OTG hub. See [Power and USB hubs](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.8/docs/guide/power.md#on-a-diy-raspberry-pi).
+**On a Zero,** there is only one USB port for data, so the adapters go on an OTG hub. See [Power and USB hubs](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.9/docs/guide/power.md#on-a-diy-raspberry-pi).

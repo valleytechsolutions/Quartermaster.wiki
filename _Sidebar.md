@@ -1,6 +1,9 @@
-**Quartermaster 1.5.8**
+**Quartermaster 1.5.9**
 
 - [[Home]]
+- [[What changed in 1.5.9|Release-1.5.9]]
+- [[Interface languages|Interface-languages]]
+- [[Aircraft and LoRa|Aircraft-and-LoRa]]
 - [[What changed in 1.5.8|Release-1.5.8]]
 
 **Install**
@@ -15,7 +18,7 @@
 
 - [[First drive and controls|First-drive-and-controls]]
 - [[Radios and nodes|Radios-and-nodes]]
-- [[Wi-Fi adapters and assignments|Wi-Fi-adapters]]
+- [[Wi-Fi adapters and automatic scanning|Wi-Fi-adapters]]
 - [[Nodes: flashing, roles and pairing|Nodes]]
 - [[PINGEQUA Scout Cap|Scout-Cap]]
 - [[Scout GPIO setup and recovery|Scout-GPIO-Flow]]

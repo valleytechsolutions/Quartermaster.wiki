@@ -1,10 +1,18 @@
-This page covers Quartermaster 1.5.8 settings, themes, alert tones, recording protection, Drive Alerts, Recon, adult devices, Flock camera detection, Deep scan and Power guard. It is written for the CardputerZero first. The last part, **On a DIY Pi**, says what is different on a Raspberry Pi with a Waveshare HAT.
+This page covers Quartermaster 1.5.9 settings, themes, alert tones, recording protection, Drive Alerts, Recon, adult devices, Flock camera detection, Deep scan and Power guard. It is written for the CardputerZero first. The last part, **On a DIY Pi**, says what is different on a Raspberry Pi with a Waveshare HAT.
 
 The defaults work well. You only need to change a setting when you want something different.
 
-## Changes in 1.5.8
+## Changes in 1.5.9
 
-**Settings > Scanning > Radio assignments** uses **Auto (no limit)**, single-band choices ending in **only**, and combined-band choices whose help says **Scan both bands**. These are saved per physical radio; they do not add capabilities a radio lacks. See [[Wi-Fi adapters and assignments|Wi-Fi-adapters]]. Auto remains the default. Bluetooth selection lists actual Bluetooth controllers separately.
+**Screen > Language** chooses one of the separate offline interface packs. English stays first in the language list, whose title remains Language in every locale. On CardputerZero, press **L** anywhere in Settings to open it. Language changes do not change scan settings, node roles, GPS, saved records or API keys. See [[Interface languages|Interface-languages]] for coverage and review status.
+
+**Wi-Fi bands are automatic.** Hardware shows each radio's capabilities and status. The manual per-adapter band picker has been removed. Existing limits return to Auto when loaded; disabled-radio choices and Bluetooth controller selection are retained. **USB monitor mode** still offers Off, On and Debug all USB, with Off as the default. Scout's own Scanner band choices remain separate and unchanged.
+
+The explicit experimental **Aircraft source > HackRF** option uses compatible optional Linux receiver tools. Its setup, USB ownership and acceptance limits are explained in [[Aircraft and LoRa|Aircraft-and-LoRa#hackrf-and-portapack-hrf-mode-experimental]]. Stop + save retains the final accepted aircraft frames from either HackRF or RTL-SDR.
+
+## Changes introduced in 1.5.8
+
+**The manual Wi-Fi band choices introduced in 1.5.8 have been removed in 1.5.9.** Existing limits return to Auto; explicit disabled-radio and Bluetooth-controller choices are retained. See [[automatic scanning|Wi-Fi-adapters]].
 
 **USB monitor mode** adds **Debug all USB** beside Off and On. It temporarily gives each eligible USB monitor its full enabled-channel list while retaining saved assignments, disabled radios and connection protection. Use it to compare planned channels with measured visits, then return to your ordinary mode. It can cost more CPU and USB work. See [[USB monitor diagnostics|USB-monitor-mode#usb-monitor-debug]].
 
@@ -56,7 +64,7 @@ Settings are saved at once. The section names show in capitals, such as **SCANNI
 
 The settings in **SCANNING**, **DEEP SCAN**, **LOGGING** and **GPS** cannot be changed while a wardrive runs, except **Ignored networks**. The help line then says "Stop the wardrive to change this setting." Stop the wardrive first. In the same way, the **DEEP SCAN** settings cannot be changed while Recon runs. The help line then says "Stop Recon to change this setting." All other settings change at once, even during a wardrive or Recon.
 
-![Settings, on the SCANNING section](https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.8/docs/screens/settings.png)
+![Settings, on the SCANNING section](https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.9/docs/screens/settings.png)
 
 In the tables below, the default is in **bold**.
 
@@ -86,6 +94,7 @@ See [[Radios and nodes|Radios-and-nodes]], [[6 GHz node mode|6-GHz-node-mode]], 
 | Setting | Choices | What it does |
 | --- | --- | --- |
 | **Wi-Fi adapters** | **All**, USB only, Built-in only | Which Wi-Fi radios scan. All uses every adapter at once. |
+| **Radio assignments** | Wi-Fi: **Auto** or **Disabled**. Bluetooth: **Auto**, **Use this radio**, or **Disabled** | Wi-Fi scans supported bands automatically. Bluetooth controller selection remains separate. See [[automatic radio choices|Wi-Fi-adapters#automatic-wi-fi-and-radio-choices]]. |
 | **Wi-Fi bands kept** | **All**, 2.4 GHz, 5 GHz, 6 GHz, 5 + 6 GHz | Networks on other bands are left out of the log. It never finds more. |
 | **Pause between sweeps** | **None**, 1 s, 3 s, 10 s | A rest after each sweep. None finds the most. A pause saves battery. |
 | **Power guard** | **On**, Off | Starts USB radios one by one, and eases extra adapters when USB power runs short, so the GPS keeps going. See [Power guard](#power-guard). |
@@ -95,7 +104,9 @@ See [[Radios and nodes|Radios-and-nodes]], [[6 GHz node mode|6-GHz-node-mode]], 
 | **Bluetooth radio** | **Auto**, USB only, Built-in only | Selects the Bluetooth controller outside collection. Auto preserves the existing selection behavior; attached scanner nodes remain independent. |
 | **Random BLE addresses** | **Log**, Skip | Phones change their Bluetooth address often. Skip keeps logs smaller. |
 | **Bluetooth check** | 0.5 s, **1 s**, 2 s, 5 s | How often Bluetooth results are read. |
-| **Aircraft (ADS-B)** | **Auto**, On, Off | Logs aircraft with an RTL-SDR stick. Auto listens when one is plugged in. The aircraft viewer on the Hardware screen works with any choice when no wardrive runs. |
+| **Aircraft (ADS-B)** | **Auto**, On, Off | Logs aircraft with the selected receiver. Auto listens when it is plugged in. The aircraft viewer on the Hardware screen works with any choice when no wardrive runs. |
+| **Aircraft source** | **Default (RTL / system)**, HackRF (experimental) | Select an experimental HackRF/PortaPack receiver in HRF mode. Compatible optional Linux tools and extra CPU/USB load apply; see [[setup and acceptance limits|Aircraft-and-LoRa#hackrf-and-portapack-hrf-mode-experimental]]. |
+| **HackRF receiver** | **Only connected HackRF**, selected USB serial | Select one serial when several are attached. A saved choice remains selected while unplugged. Stop the wardrive and close Aircraft before changing it. |
 | **LoRa mesh** | **Auto**, On, Off | Logs Meshtastic and MeshCore nodes with a Cap LoRa-1262. Auto listens when one is found. |
 | **Country** | **United States**, 43 other countries, or Anywhere else | Where you are. Nodes use the Wi-Fi channels allowed there, and the cap uses the LoRa band allowed there. It never changes the country of the Cardputer's own Wi-Fi adapters. |
 
@@ -109,9 +120,9 @@ See [How Deep scan works](#how-deep-scan-works) below for what these do.
 
 | Setting | Choices | What it does |
 | --- | --- | --- |
-| **Deep scan** | **Off**, On | A spare USB adapter listens quietly for Flock camera probes, disconnect floods, evil twins and every network it hears. 6 GHz stays covered. |
+| **USB monitor mode** | **Off**, On, Debug all USB | Off uses ordinary scans. On uses the saved passive-monitor policy. Debug all USB gives each eligible disconnected USB radio its complete enabled-channel sweep while CPU/power protections remain active. See [[USB monitor diagnostics|USB-monitor-mode#usb-monitor-debug]]. |
 | **Listen pattern** | **Balanced**, Flock first | Balanced also covers busy 5 GHz channels. Flock first stays on channels 1, 6 and 11. |
-| **All adapters listen** | **Auto**, Off | With 2 or more USB adapters that can listen, every spare one listens on its own channels. One adapter per band keeps normal scans. |
+| **All adapters listen** | **Auto**, Off, All USB | Auto reserves ordinary coverage per band. Off uses one eligible monitor. All USB schedules every enabled channel on eligible USB radios when Monitor adapter is Auto. To disable monitoring, set USB monitor mode Off. |
 | **Monitor adapter** | **Auto**, or one of your USB adapters | Auto picks a spare adapter, and never the only 6 GHz one. |
 | **Direct scans** | **Off**, On | USB adapters scan through Quartermaster's radio helper instead of NetworkManager, for fresher results. |
 | **Radio tuning** | **Off**, During a wardrive | Power saving off and full legal transmit power on USB adapters, put back afterward. The country is never changed. |
@@ -168,7 +179,7 @@ See [How Drive Alerts work](#how-drive-alerts-work) below for how alerts work.
 | **My alerts** | A list (empty) | Up to 8 Wi-Fi or Bluetooth names, patterns or MAC addresses that always alert, each up to 32 characters. |
 | **No alerts for** | A list (empty) | Up to 32 devices you silenced from an alert with **N**, such as your own glasses. They are still logged. **D** removes one. |
 
-![Settings, on the DRIVE ALERTS section](https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.8/docs/screens/settings-alerts.png)
+![Settings, on the DRIVE ALERTS section](https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.9/docs/screens/settings-alerts.png)
 
 ## RECON
 
@@ -184,6 +195,7 @@ See [How Drive Alerts work](#how-drive-alerts-work) below for how alerts work.
 
 | Setting | Choices | What it does |
 | --- | --- | --- |
+| **Language** | **English**, twelve translation-preview packs | Changes the interface immediately and saves the choice. English stays first in the language list. On CardputerZero, **L** opens it from anywhere in Settings. See [[Interface languages|Interface-languages]]. |
 | **Theme** | **Dark**, Light, BWM, WDGWars | The colors of every screen. See [Themes](#themes). |
 | **Live list shows** | **Wi-Fi + BLE**, Wi-Fi, Bluetooth | What scrolls on the wardrive screen. |
 | **Start wardrive on launch** | **No**, Yes | Skip the menu and start scanning when Quartermaster opens. |
@@ -200,7 +212,7 @@ See [How Drive Alerts work](#how-drive-alerts-work) below for how alerts work.
 To reach **About** fast, press **S** on the menu and move up once. The list goes round to its last line. Move up twice for **Keys**.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.8/docs/screens/settings-keys.png" width="320" alt="The end of Settings: Check for updates, then Keys with 2 of 3 set, then About">
+  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.9/docs/screens/settings-keys.png" width="320" alt="The end of Settings: Check for updates, then Keys with 2 of 3 set, then About">
 </p>
 
 Your settings are kept in `~/.config/quartermaster/config.json`, and your upload keys in `~/.config/quartermaster/accounts.json`. Only your user can read them. What [[Stats]] read last is in `stats.json` in the same folder. See [[Logs and uploads|Logs-and-uploads]].
@@ -220,9 +232,9 @@ Settings are saved in a way that a power cut cannot leave half written, and Quar
 
 | Dark | Light |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.8/docs/screens/theme-dark.png" width="320" alt="A wardrive in the Dark theme: black with brass gold"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.8/docs/screens/theme-light.png" width="320" alt="The same wardrive in the Light theme"> |
+| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.9/docs/screens/theme-dark.png" width="320" alt="A wardrive in the Dark theme: black with brass gold"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.9/docs/screens/theme-light.png" width="320" alt="The same wardrive in the Light theme"> |
 | **BWM** | **WDGWars** |
-| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.8/docs/screens/theme-bwm.png" width="320" alt="The same wardrive in the BWM theme: black and red"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.8/docs/screens/theme-wdgwars.png" width="320" alt="The same wardrive in the WDGWars theme: black with cyan, purple and pink"> |
+| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.9/docs/screens/theme-bwm.png" width="320" alt="The same wardrive in the BWM theme: black and red"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.9/docs/screens/theme-wdgwars.png" width="320" alt="The same wardrive in the WDGWars theme: black with cyan, purple and pink"> |
 
 - A theme changes colors only. Every screen keeps its layout, and takes the same time to draw in every theme.
 - Each theme has its own color for good news, for a warning and for each Wi-Fi band, so the marks keep their meaning. In BWM, a GPS fix is white, because red is the color of the theme.
@@ -237,7 +249,7 @@ Quartermaster can warn you about cameras, trackers and other gear it hears. Ther
 
 A match is broadcast evidence. It is not proof that a device is recording, who owns it, or what it is for. Many products share radio parts, so weak hints are common. Open an alert's details to see why it matched before you draw a conclusion.
 
-![A Flock camera alert banner on the wardrive screen](https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.8/docs/screens/wardrive-alert.png)
+![A Flock camera alert banner on the wardrive screen](https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.9/docs/screens/wardrive-alert.png)
 
 ### The 22 kinds of device
 
@@ -284,7 +296,7 @@ Turn Drive Alerts on or off with **Settings > Alerts while wardriving**. They ar
 | **T** | Mute this kind. The alert still shows. |
 | **D** | Restore the defaults |
 
-![Alert me about: each kind with its tone and switch](https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.8/docs/screens/alert-types.png)
+![Alert me about: each kind with its tone and switch](https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.9/docs/screens/alert-types.png)
 
 Fresh settings use **Crow caw** for Flock cameras, **Siren** for Axon body cams, **Ping** for Meta glasses, **Oo la la** for adult devices and **Blip** for the other kinds. An upgrade keeps every saved tone. The one exception: if adult devices still have **Wolf whistle**, their old tone, 1.5.2 gives them **Oo la la**.
 
@@ -377,7 +389,7 @@ Recon is a separate mode that only looks for cameras, trackers and other surveil
 | **T** (in details) | The signal finder. **R** resets the peak. |
 | **Esc** | Back to the menu. Recon keeps running. |
 
-![Recon with four flagged devices](https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.8/docs/screens/recon.png)
+![Recon with four flagged devices](https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.9/docs/screens/recon.png)
 
 Each match is graded as a **Weak indicator**, **Medium evidence** or **Strong signature**, and the details show what matched. A device heard at several places you have been, over ten minutes or more, is marked **FOLLOWING**.
 
@@ -391,8 +403,8 @@ New in 1.5.2. Pick a device in Recon and press **H**, or open its details and pr
 
 | | |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.8/docs/screens/fox-hunt-0.png" width="320" alt="Fox hunt at VERY COLD, with snow falling"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.8/docs/screens/fox-hunt-3.png" width="320" alt="Fox hunt at WARMER, with a sun"> |
-| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.8/docs/screens/fox-hunt-6.png" width="320" alt="Fox hunt at HOLY MOLY!, with flames and a flashing frame"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.8/docs/screens/fox-hunt-map.png" width="320" alt="The fox hunt map, with the trail walked and the hottest spot ringed"> |
+| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.9/docs/screens/fox-hunt-0.png" width="320" alt="Fox hunt at VERY COLD, with snow falling"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.9/docs/screens/fox-hunt-3.png" width="320" alt="Fox hunt at WARMER, with a sun"> |
+| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.9/docs/screens/fox-hunt-6.png" width="320" alt="Fox hunt at HOLY MOLY!, with flames and a flashing frame"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.9/docs/screens/fox-hunt-map.png" width="320" alt="The fox hunt map, with the trail walked and the hottest spot ringed"> |
 
 - **The heat scale** goes **VERY COLD**, **COLD**, **WARM**, **WARMER**, **HOT**, **VERY HOT** and **HOLY MOLY!** The big word says where you are, the gauge and the small arrow over the scale show how far through that level, and every level has its own look: snow when it is very cold, a sun when it is warm, heat haze when it is hot, flames when it is very hot, and a flashing frame when you are right on top of it.
 - **Up close**, **HOLY MOLY!** has a bar of its own that fills from **STEPS AWAY** through **WITHIN REACH** to **RIGHT HERE**, so the last few steps still tell you hotter or colder.
@@ -508,7 +520,7 @@ Deep scan is **off** until you turn it on in **Settings > Deep scan**. It runs d
 
 While it listens, the wardrive screen shows **DEEP**, and the Hardware screen marks the listening adapter **MON**. When Deep scan cannot run, a **DEEP** line on the Hardware screen says why, for example "Needs a second USB adapter; X keeps 6 GHz". If the processor gets too busy on a crowded street, listening adapters go back to normal scans one at a time.
 
-More detail: [Deep scan and the radio helper](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.8/docs/guide/deep-scan.md)
+More detail: [Deep scan and the radio helper](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.9/docs/guide/deep-scan.md)
 
 ## Power guard
 
@@ -526,7 +538,7 @@ The wardrive screen tells you once with a short pop-up, such as "X paused: not e
 
 Power guard never changes the country and never adds a node. A paused adapter still draws a little power while plugged in. For many adapters, the real fix is a **powered USB hub** that can give 3 to 4 A. If your powered hub says it has no power of its own, set **Settings > USB hub power** to **Hub has power**.
 
-More detail: [Power and USB hubs](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.8/docs/guide/power.md)
+More detail: [Power and USB hubs](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.9/docs/guide/power.md)
 
 ## On a DIY Pi
 
@@ -540,7 +552,7 @@ During a wardrive, a setting that cannot be changed says "Stop the wardrive to c
 
 | Waveshare 1.44inch LCD HAT | Waveshare 1.3inch LCD HAT |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.8/docs/screens/diy/128/settings.png" width="256" alt="Settings on the 1.44inch HAT: the Wi-Fi adapters setting in the SCANNING section"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.8/docs/screens/diy/240/settings.png" width="240" alt="Settings on the 1.3inch HAT: the Wi-Fi adapters setting in the SCANNING section"> |
+| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.9/docs/screens/diy/128/settings.png" width="256" alt="Settings on the 1.44inch HAT: the Wi-Fi adapters setting in the SCANNING section"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.9/docs/screens/diy/240/settings.png" width="240" alt="Settings on the 1.3inch HAT: the Wi-Fi adapters setting in the SCANNING section"> |
 
 What is different on a Pi:
 
@@ -579,7 +591,7 @@ Recon, the alert list and the alert settings lists show the CardputerZero layout
 
 | Waveshare 1.44inch LCD HAT | Waveshare 1.3inch LCD HAT |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.8/docs/screens/diy/128/alert.png" width="256" alt="A wardrive on the 1.44inch HAT with an alert box that says Flock camera"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.8/docs/screens/diy/240/alert.png" width="240" alt="A wardrive on the 1.3inch HAT with an alert box that says Flock camera"> |
+| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.9/docs/screens/diy/128/alert.png" width="256" alt="A wardrive on the 1.44inch HAT with an alert box that says Flock camera"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.9/docs/screens/diy/240/alert.png" width="240" alt="A wardrive on the 1.3inch HAT with an alert box that says Flock camera"> |
 
 ## Draft GPIO adapter settings
 
@@ -603,6 +615,6 @@ for controls, and [[HG HAT|HG-HAT]] for GPS, I2C, RTC, USB mode and battery limi
 
 ## More detail
 
-The project's own pages: [Settings](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.8/docs/guide/settings.md) · [Drive Alerts and Recon](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.8/docs/guide/alerts.md) · [Deep scan](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.8/docs/guide/deep-scan.md) · [Power and USB hubs](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.8/docs/guide/power.md)
+The project's own pages: [Settings](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.9/docs/guide/settings.md) · [Drive Alerts and Recon](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.9/docs/guide/alerts.md) · [Deep scan](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.9/docs/guide/deep-scan.md) · [Power and USB hubs](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.9/docs/guide/power.md)
 
 See also [[First drive and controls|First-drive-and-controls]] · [[Logs and uploads|Logs-and-uploads]] · [[Troubleshooting]]

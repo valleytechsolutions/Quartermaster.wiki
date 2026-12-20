@@ -1,7 +1,7 @@
 # Build a DIY Quartermaster
 
 Quartermaster 1.5.11 adds compact list menus on both Waveshare displays and a live wardrive view showing Wi-Fi, Bluetooth and their combined total. All menu actions, detailed views and alert controls remain available. The release also adds optional local recording without GPS, clearer Wi-Fi availability reports, and opt-in per-adapter bands and popular-channel scanning, alongside the Scout reliability, aircraft startup, HackRF host-check, Recon and upload fixes. Separate interface language packs and native HackRF ADS-B reception retain their acceptance limits. Ordinary Auto scanning remains the default, USB monitor mode remains Off by default, and optional scan policies do not activate automatically.
-The DIY images remain prereleases while physical display and hardware acceptance continues.
+Both Waveshare SD card images and the Raspberry Pi Imager files are available in the [1.5.11 Pi release](https://github.com/valleytechsolutions/Quartermaster/releases/tag/pi-v1.5.11). The images remain prereleases while physical display and hardware acceptance continues.
 
 This guide is for the DIY version of Quartermaster, which runs on a Raspberry Pi with a Waveshare LCD HAT. If you have an M5Stack CardputerZero, you need the other version: install it from the CardputerZero AppStore (share code **WARD**), and follow the [README](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.11/README.md) and the [user guide](Home). To tell the two versions apart, see [How the DIY version differs from the CardputerZero](#how-the-diy-version-differs-from-the-cardputerzero).
 

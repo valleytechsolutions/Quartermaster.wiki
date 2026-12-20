@@ -2,7 +2,7 @@ This page is for the M5Stack CardputerZero. If your CardputerZero opens to its h
 
 Building a Raspberry Pi handheld instead? The DIY version is installed another way. See [[DIY Raspberry Pi|DIY-Raspberry-Pi]].
 
-This wiki covers Quartermaster 1.5.11. [Check your version](#check-your-version-and-updates) after installing. The official stock listing is **WARD**; the [GitHub release](https://github.com/valleytechsolutions/Quartermaster/releases/tag/v1.5.11) is the version-specific target for the CardputerZero package and checksums. Check that its assets are available before using the command below; store review and Gh0st OS catalog refresh can follow later.
+This wiki covers Quartermaster 1.5.11. [Check your version](#check-your-version-and-updates) after installing. The official stock listing is **WARD**; the [GitHub release](https://github.com/valleytechsolutions/Quartermaster/releases/tag/v1.5.11) provides the CardputerZero 1.5.11 package and checksums. See [release availability and validation](Release-1.5.11) for stock and Gh0st OS catalog status.
 
 ## Install from the AppStore (easiest)
 

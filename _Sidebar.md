@@ -1,6 +1,7 @@
-**Quartermaster 1.5.9**
+**Quartermaster 1.5.11**
 
 - [[Home]]
+- [[What changed in 1.5.11|Release-1.5.11]]
 - [[What changed in 1.5.9|Release-1.5.9]]
 - [[Interface languages|Interface-languages]]
 - [[Aircraft and LoRa|Aircraft-and-LoRa]]
@@ -16,9 +17,12 @@
 
 **Use it**
 
+- [[First start and GPS|First-start]]
 - [[First drive and controls|First-drive-and-controls]]
 - [[Radios and nodes|Radios-and-nodes]]
-- [[Wi-Fi adapters and automatic scanning|Wi-Fi-adapters]]
+- [[Wi-Fi adapters and band choices|Wi-Fi-adapters]]
+- [[Popular channels and full sweeps|Channel-priority]]
+- [[Getting the most networks|Getting-the-most-networks]]
 - [[Nodes: flashing, roles and pairing|Nodes]]
 - [[PINGEQUA Scout Cap|Scout-Cap]]
 - [[Scout GPIO setup and recovery|Scout-GPIO-Flow]]
@@ -26,7 +30,11 @@
 - [[CardConverter V2 integration|CardConverter-V2]]
 - [[BabelFin settings and bench checks|BabelFin]]
 - [[PALPack for CardputerZero|PALPack]]
-- [[Settings and alerts|Settings-and-alerts]]
+- [[Settings|Settings-and-alerts]]
+- [[Drive Alerts and Recon|Drive-Alerts-and-Recon]]
+- [[Passive detection review|Detection-review]]
+- [[Hidden networks and remembered names|Hidden-networks-and-names]]
+- [[Local recording without GPS|Local-recordings-without-GPS]]
 - [[Logs and uploads|Logs-and-uploads]]
 - [[Upload status and recovery|Uploads]]
 - [[Recording recovery|Recording-recovery]]
@@ -42,6 +50,8 @@
 **Help**
 
 - [[Troubleshooting]]
+- [[Kali framebuffer startup|Kali-framebuffer-startup]]
+- [[HackRF host tools|HackRF-host-tools]]
 - [[Credits]]
 
 - [[USB monitor mode|USB-monitor-mode]]

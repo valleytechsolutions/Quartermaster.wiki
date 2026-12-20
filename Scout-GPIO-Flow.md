@@ -50,9 +50,15 @@ both USB monitors visiting 2.4, 5 and 6 GHz while internal Wi-Fi retained intern
 These checks do not establish improved network counts or validate recovery after every physical
 contact fault. The explicit recovery action still needs broader field acceptance.
 
+The 1.5.11 host update changes how request bytes are written, without changing the Scout firmware,
+the C5 baud rate or GPS configuration. A short RC2 recording of about four and a half minutes completed
+with Scout, GPS and two USB Wi-Fi adapters; no new application faults, GPS loss or adapter scan errors
+were recorded in that check. This does not establish that every multi-hour disconnect is resolved.
+Long-duration mixed-adapter testing, explicit recovery and the session limits below remain relevant.
+
 ## First installation on CardputerZero
 
-Use the CardputerZero package from the [1.5.9 release](https://github.com/valleytechsolutions/Quartermaster/releases/tag/v1.5.9).
+Use the CardputerZero package from the [1.5.11 release](https://github.com/valleytechsolutions/Quartermaster/releases/tag/v1.5.11).
 The supported host is Compute Module 0 Rev 1.0 with kernel `6.18.39+rpt-rpi-v8`, the reviewed CardputerZero v5
 display overlay, Raspberry Pi firmware UART overlay and baseline boot configuration. Different kernels,
 modified boot directives or replacement overlays need a separate compatibility review. Keep the checks enabled.
@@ -65,7 +71,7 @@ not Windows PowerShell commands.
    close Quartermaster. Power the host fully off before detaching Scout. Leave the cap detached for setup
    and USB flashing, then boot the CardputerZero normally with Quartermaster closed.
 2. If a previous one-boot trial is staged, use its owning helper's
-   [cleanup procedure](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.9/docs/Scout-GPIO-Trial.md#end-the-trial-and-remove-its-files) and boot normally first.
+   [cleanup procedure](Scout-GPIO-Trial#end-the-trial-and-remove-its-files) and boot normally first.
    Persistent setup refuses an existing `tryboot.txt`, `autoboot.txt`, active trial UART or unowned Scout files.
    Do not delete these files by hand to bypass that refusal.
 3. Run the read-only preflight on the CardputerZero:
@@ -162,10 +168,10 @@ and a generic ESP32-C5 is not renamed or treated as a Scout merely because it us
 These screens are rendered examples with sample identities and counters, not photographs from a wardrive:
 
 <p>
-  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.9/docs/screens/scout-connect.png" width="320" alt="Scout top-connector page with an explicit Connect C5 action and separate GPS state">
-  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.9/docs/screens/scout-managed-nodes.png" width="320" alt="My nodes includes the identified Scout without a duplicate connector entry">
-  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.9/docs/screens/scout-scanner.png" width="320" alt="Scout node details show Scanner role and saved band preference">
-  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.9/docs/screens/scout-link.png" width="320" alt="Scout GPIO link shows cached queue counters and observation timing status">
+  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.11/docs/screens/scout-connect.png" width="320" alt="Scout top-connector page with an explicit Connect C5 action and separate GPS state">
+  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.11/docs/screens/scout-managed-nodes.png" width="320" alt="My nodes includes the identified Scout without a duplicate connector entry">
+  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.11/docs/screens/scout-scanner.png" width="320" alt="Scout node details show Scanner role and saved band preference">
+  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.11/docs/screens/scout-link.png" width="320" alt="Scout GPIO link shows cached queue counters and observation timing status">
 </p>
 
 - **Disconnected** means the saved node has no live connection. It does not prove that the cap is absent.
@@ -218,6 +224,10 @@ node restart, rather than claiming an uncertain observation time is precise.
 
 ## If the link is interrupted
 
+The My nodes and Hardware screens show **Connection interrupted** after a Scout transport failure.
+This status reports a failed exchange; it does not establish that the cap was physically removed.
+GPS uses its separate connection and can keep its fix while the C5 link is interrupted.
+
 Stop and save the active recording before changing connections. Record the application/Scout versions, role,
 GPS state, last verified link counters and the bounded transport error. Do not post API keys, wireless names,
 device addresses or location-bearing captures when reporting a transport fault.
@@ -233,19 +243,42 @@ uses a fresh session identifier and verifies the firmware and board identity bef
 state. It does not reset the board, change GPIO routing, alter GPS or send any part of the failed request again.
 The operation is blocked during Wardrive, Recon and flashing and can be cancelled.
 
+The recovery page counts down the supervised lease wait, then shows connection verification. Reaching zero
+does not mean the C5 is connected: the new session and identity must still pass. Esc returns to the node list;
+after cleanup, a brief message confirms cancellation and any remaining recovery requirement. It does not by
+itself mean the cap needs a power cycle. After the cancelled worker
+finishes cleanup, open the page again to retry. A cancelled or failed attempt receives a fresh full wait on the
+next recovery; time spent outside that supervised wait is not credited. GPS status is shown independently.
+An unanswered Connect request cannot distinguish an absent cap from other communication failures, so it also
+requires recovery before another attempt in the same app session.
+
 These rendered examples show the interrupted link and the explicit recovery action:
 
 <p>
-  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.9/docs/screens/scout-interrupted.png" width="320" alt="Scout GPIO link retains its last verified counters and shows a serial write timeout">
-  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.9/docs/screens/scout-recover.png" width="320" alt="Recover C5 is available after saving, with GPS shown independently">
+  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.11/docs/screens/scout-interrupted.png" width="320" alt="Scout GPIO link retains its last verified counters and shows a serial write timeout">
+  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.11/docs/screens/scout-recover.png" width="320" alt="Recover C5 is available after saving, with GPS shown independently">
 </p>
 
 **Last fault** distinguishes serial write/reply failures, rejected replies, host checks and the session limit.
 **UART clock check timed out** means a query of the host clock used for UART timing took too long. It is separate
-from the system date and NTP synchronization used by HTTPS uploads. Only this read-only query receives bounded
-retries before a serial request: at most three 0.4-second attempts and two 0.05-second waits. A wrong clock value
-or changed pin configuration is still refused. Write bursts use the remaining original 0.5-second transaction
-budget; a partial or failed write is not retried.
+from the system date and NTP synchronization used by HTTPS uploads. From 1.5.11, only this read-only query
+receives up to six attempts within a three-second decision budget before a serial request. Each query is
+limited to at most 0.4 seconds, with bounded waits between attempts. A result returned after its deadline
+cannot authorize transmission; the host needs a fresh successful check. Cancellation, a wrong clock value,
+changed pin configuration or exhausted retries still stop the connection. Operating-system scheduling can
+delay the return beyond the decision budget, but cannot make a late result valid.
+
+These retries do not send or replay a UART frame. FLOW2 retains pending data and command fragments within
+its existing 30-second idle lease; an expired session still requires recovery. Write bursts use the remaining
+original 0.5-second transaction budget, and a partial or ambiguous write is not retried. This host-side
+correction requires no Scout reflash and makes no GPS, UART routing or power changes.
+
+From 1.5.11, the host verifies that the serial descriptor is nonblocking and writes requests in paced
+four-byte bursts. It avoids changing serial configuration before each burst and avoids a second wait
+after bytes have already been accepted. A temporary full transmit queue can wait within the same
+deadline only when no bytes from that burst were accepted. Partial, uncertain and late writes stop the
+link; acknowledgements are not replayed. This change does not reset the C5, modify the GPS UART or remove
+the protocol's session limits, and it requires no Scout reflash.
 
 Recovery can fail safely. The firmware disables its UART adapter until restart after a local transmit failure.
 A partially received first OPEN can also leave a parser prefix without an active lease to expire. Neither
@@ -263,12 +296,12 @@ Use the prepared host's recovery/rollback procedure. A full host power-off must 
 a software shutdown alone is not a cap power-cycle. Keep Scout USB disconnected while seated. Use
 [the persistent setup's disable procedure](#updates-and-disabling-the-host-setup) to restore its saved boot
 configuration. The original factory trial has its own
-[one-boot rollback](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.9/docs/Scout-GPIO-Trial.md#end-the-trial-and-remove-its-files). Do not remove kernel drivers or
+[one-boot rollback](Scout-GPIO-Trial#end-the-trial-and-remove-its-files). Do not remove kernel drivers or
 change the display/GPS pin routing live.
 
 ## Developer implementation and builds
 
-The [GPIO transport reference](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.9/docs/Scout-GPIO-Protocol.md) documents frame sizes, sequence and lease behavior,
+The [GPIO transport reference](Scout-GPIO-Protocol) documents frame sizes, sequence and lease behavior,
 native-record timing, source ownership and offline tests for other firmware developers. It is an experimental
 protocol contract, not a promise of compatibility with the factory firmware or another project's ESP-NOW frames.
 
@@ -296,7 +329,7 @@ unchanged additions on exit. Existing SDK files must match the reviewed inputs; 
 are preserved and make the build fail. These inputs affect this GPIO build only.
 
 The GPIO CI check retains the exact hardware-tested binary and verifies rebuilt executable/data content
-against its [build-only ELF reference](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.9/firmware/quartermaster-node/reference/README.md). It validates image
+against its [build-only ELF reference](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.11/firmware/quartermaster-node/reference/README.md). It validates image
 integrity, effective SDK settings and program-load bytes. Host-dependent diagnostic ELF identity can differ
 only through the four reviewed, non-loaded debug sections; the result reports `exact_match: false` explicitly.
 That identity is visible in diagnostic output. An accepted runtime-equivalent rebuild does not replace the

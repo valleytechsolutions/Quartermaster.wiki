@@ -7,20 +7,18 @@ before using a build. No published factory firmware is modified by these instruc
 
 ## Source map and profile boundaries
 
-An [engineering note](https://github.com/valleytechsolutions/scout-cap-firmware/blob/c91a4d7aa462abc933ad3249c8c8cc0414f68de4/docs/cardputerzero-quartermaster.md) and [machine-readable acceptance record](https://github.com/valleytechsolutions/scout-cap-firmware/blob/c91a4d7aa462abc933ad3249c8c8cc0414f68de4/docs/cardputerzero-quartermaster.json) have also been submitted to PINGEQUA as [draft PR #1](https://github.com/pingequalab/scout-cap-firmware/pull/1). The documentation describes the reviewed CardputerZero route, transport, recovery and evidence; upstream review is pending. It changes no factory firmware and does not establish compatibility of a different firmware image.
-
 | Responsibility | Source |
 | --- | --- |
-| Wire encoding, bounded queue, compact native records | [scout_flow](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.8/firmware/quartermaster-node/main/scout_flow) |
-| C API for the transport core | [scout_poll_v2.h](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.8/firmware/quartermaster-node/main/scout_flow/scout_poll_v2.h) |
-| C5 UART ownership and idle TX state | [scout_gpio_uart.c](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.8/firmware/quartermaster-node/main/scout_gpio_uart.c) |
-| Relay backlog, atomic admission and preserved age | [scout_backlog.c](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.8/firmware/quartermaster-node/main/scout_backlog.c) and [uplink.c](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.8/firmware/quartermaster-node/main/uplink.c) |
-| Physical host profile and serial lease | [scout_managed.py](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.8/quartermaster/nodes/scout_managed.py) and [scout_gpio.py](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.8/quartermaster/nodes/scout_gpio.py) |
-| Explicit persistent setup and marker validation | [scout_gpio_setup.py](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.8/tools/scout_gpio_setup.py) and [scout_profile.py](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.8/quartermaster/nodes/scout_profile.py) |
-| Injected host frame exchange and logical client | [scout_poll.py](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.8/quartermaster/nodes/scout_poll.py) |
-| Whole-record adapter and observation-age bounds | [scout_port.py](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.8/quartermaster/nodes/scout_port.py) |
-| Explicit connection and cached status UI | [scout_link.py](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.8/quartermaster/ui/scout_link.py) |
-| Separate build and compiled-profile checks | [build-scout-gpio-flow.sh](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.8/firmware/quartermaster-node/build-scout-gpio-flow.sh) and [check_scout_gpio_build.py](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.8/tools/check_scout_gpio_build.py) |
+| Wire encoding, bounded queue, compact native records | [scout_flow](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.11/firmware/quartermaster-node/main/scout_flow) |
+| C API for the transport core | [scout_poll_v2.h](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.11/firmware/quartermaster-node/main/scout_flow/scout_poll_v2.h) |
+| C5 UART ownership and idle TX state | [scout_gpio_uart.c](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.11/firmware/quartermaster-node/main/scout_gpio_uart.c) |
+| Relay backlog, atomic admission and preserved age | [scout_backlog.c](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.11/firmware/quartermaster-node/main/scout_backlog.c) and [uplink.c](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.11/firmware/quartermaster-node/main/uplink.c) |
+| Physical host profile and serial lease | [scout_managed.py](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.11/quartermaster/nodes/scout_managed.py) and [scout_gpio.py](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.11/quartermaster/nodes/scout_gpio.py) |
+| Explicit persistent setup and marker validation | [scout_gpio_setup.py](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.11/tools/scout_gpio_setup.py) and [scout_profile.py](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.11/quartermaster/nodes/scout_profile.py) |
+| Injected host frame exchange and logical client | [scout_poll.py](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.11/quartermaster/nodes/scout_poll.py) |
+| Whole-record adapter and observation-age bounds | [scout_port.py](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.11/quartermaster/nodes/scout_port.py) |
+| Explicit connection and cached status UI | [scout_link.py](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.11/quartermaster/ui/scout_link.py) |
+| Separate build and compiled-profile checks | [build-scout-gpio-flow.sh](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.11/firmware/quartermaster-node/build-scout-gpio-flow.sh) and [check_scout_gpio_build.py](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.11/tools/check_scout_gpio_build.py) |
 
 The FLOW build enables `CONFIG_QM_SCOUT_GPIO_FLOW`; the identity bench uses the older, separate core.
 Normal USB/generic images do not select FLOW. The host requires an explicitly accepted `FirmwareProfile`,
@@ -46,8 +44,13 @@ not permitted inside an active framed exchange. A failed device write/drain disa
 restart; it does not trigger an automatic reset.
 
 The host uses four-byte request bursts with a one-millisecond gap, one outstanding request, fixed raw reads,
-and a maximum 500 ms exchange deadline. A guard runs between transactions, never while waiting for the
-reply. These are implementation choices verified for the current host, not general UART timing guarantees.
+and a maximum 500 ms deadline through reception of the complete reply. Only after that check passes, the
+nonblocking surplus-byte check and full frame validation have a separate 100 ms host completion budget.
+This allowance adds no blocking read, retry or serial write. The recorded receive timestamp is the same
+monotonic sample that passed the complete-read deadline; subsequent validation and delivery delay remains
+in the observation-age calculation. Partial or late replies, extra bytes, invalid frames and exceeded
+completion budgets still terminate the transport. A guard runs between transactions, never while waiting
+for the reply. These are host implementation choices, not general UART timing guarantees.
 
 ## Wire format
 
@@ -171,7 +174,7 @@ position. The GPIO source marker and timing metadata remain additive; ordinary U
 
 ## Reproduce the software checks
 
-Set up the Python environment from [CONTRIBUTING](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.8/CONTRIBUTING.md). The native tests also need a C/C++
+Set up the Python environment from [CONTRIBUTING](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.11/CONTRIBUTING.md). The native tests also need a C/C++
 compiler on Linux. These tests inject I/O and clocks; they do not open a physical serial port or radio.
 
 ```sh

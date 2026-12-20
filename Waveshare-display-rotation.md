@@ -1,6 +1,6 @@
 # Rotate a Waveshare DIY display
 
-**Available from 1.5.4** in the [DIY release](https://github.com/valleytechsolutions/Quartermaster/releases/tag/pi-v1.5.9).
+**Available from 1.5.4** in the [DIY release](https://github.com/valleytechsolutions/Quartermaster/releases/tag/pi-v1.5.11).
 Physical display acceptance remains pending.
 
 It applies to the **Waveshare 1.44inch LCD HAT (128x128)** and **1.3inch LCD HAT (240x240)**.

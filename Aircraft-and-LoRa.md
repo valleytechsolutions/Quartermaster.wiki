@@ -35,11 +35,29 @@ What the Hardware screen says about the stick:
 | No permission yet. Restart the Cardputer once. | Restart once after installing. |
 | Restart the Cardputer once to use it | The TV driver still holds the stick. Restart once. |
 | In use by another program | Close the other program that uses the stick. |
-| rtl-sdr is missing. Reinstall Quartermaster | Reinstall with `apt` (see [Install](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.9/docs/guide/install.md)). |
+| rtl-sdr is missing. Reinstall Quartermaster | Reinstall with `apt` (see [Install](CardputerZero-installation)). |
 | It stopped. Trying again soon. | It restarts by itself. |
 | Removed. Listens again once it is back. | The cap was pulled off during a wardrive. Put it back and LoRa listens again within about 5 seconds. |
 
 ## HackRF and PortaPack HRF mode (experimental)
+
+Quartermaster 1.5.11 adds **Radio > HackRF > Check**. Opening the page does nothing until
+Check is selected. It checks the selected serial, current user's USB-node permissions, the cooperative
+Quartermaster reservation, and bounded help/version responses from the host tools. A free reservation
+does not prove that another program has released USB. A successful check is not a reception test or
+confirmation of matching Pro firmware and host-library versions. No radio is opened by this check.
+Spectrum-tool availability is reported separately and is optional for aircraft reception.
+
+For the same local report from a CardputerZero terminal:
+
+```sh
+cd /usr/share/APPLaunch/apps/quartermaster
+python3 -m quartermaster.sdr.hackrf_check
+```
+
+Use `--serial` followed by the full 32-character serial when more than one receiver is attached.
+This command does not change the saved aircraft source. Its exit status is 0 when the listed host
+checks pass and 1 when setup is incomplete. A disconnected receiver is an incomplete check, not a fault.
 
 Quartermaster **1.5.6** adds an optional experimental HackRF aircraft source. It receives 1090 MHz ADS-B through the
 existing aircraft decoder, wardrive log and viewer. The default **Aircraft source > Default (RTL / system)**
@@ -54,6 +72,8 @@ still require acceptance on each host.
    Distribution packages differ; use the distribution or FlightAware installation instructions if the decoder
    is absent. An arbitrary `dump1090` fork is not interchangeable. Quartermaster checks the required file input,
    raw output and version capabilities before opening USB.
+   HackRF Pro requires host tools and libhackrf with Pro support; older distribution packages may predate it.
+   See [isolated HackRF host-tool setup](HackRF-host-tools) for a pinned, reversible installation and firmware compatibility limits.
 3. Stop the wardrive and close the aircraft viewer. In **Settings > Aircraft source**, select
    **HackRF (experimental)**. Under **HackRF receiver**, choose the connected serial, or use **Only connected
    HackRF** when exactly one is attached. A saved serial is retained when unplugged and is never silently
@@ -139,7 +159,7 @@ Good to know:
 - The files are written under hidden names and put on disk every few seconds. After a crash or a power cut, the capture is finished the next time the viewer opens.
 - A capture ends by itself at 128 MB, or when storage is almost full.
 - Captures are never uploaded.
-- In Quartermaster 1.5.6, **U > Upload logs** from the aircraft list or **Local Captures** opens saved wardrive AIR logs. It does not upload the track/frame capture. See [Find aircraft and mesh uploads](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.9/docs/guide/uploads.md#find-aircraft-and-mesh-uploads).
+- In Quartermaster 1.5.6, **U > Upload logs** from the aircraft list or **Local Captures** opens saved wardrive AIR logs. It does not upload the track/frame capture. See [Find aircraft and mesh uploads](Uploads#find-aircraft-and-mesh-uploads).
 - When a readsb or dump1090 of your own holds the stick, the viewer shows its aircraft. There are no raw frames then, so a capture has only the track file.
 
 ### The viewer and a wardrive
@@ -157,7 +177,7 @@ One stick has one reader. During a wardrive that listens for aircraft, the viewe
 5. Press **R** to record what you hear, and **R** again to save it. **L** lists the recordings, and **D** there deletes one. The one still being recorded is marked and stays until you stop it.
 6. Press **OK** to stop and to start again. **O** lists every command, with **Mode** (AM, FM or FM radio), **Step**, **Gain** and **Volume** among them. **M**, **S**, **G** and **V** are the same commands as keys.
 
-![Listen in Radio: marine channel 16 playing, with the level and the squelch](https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.9/docs/screens/listen.png)
+![Listen in Radio: marine channel 16 playing, with the level and the squelch](https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.11/docs/screens/listen.png)
 
 The bar means something different in each mode, because the stick's sound is all there is to measure. On AM it is how strong the carrier is. On FM it is how clear the signal is: an empty channel is all hiss and reads near zero. On FM radio it is only how loud the programme is. None of them is a calibrated strength.
 
@@ -177,7 +197,7 @@ Aircraft speak AM in channels 25 kHz apart, and in Europe 8.33 kHz apart, where 
 4. Press **M** to measure how far off the stick's clock runs, in ppm. The first reading takes 15 seconds, the number settles after about a minute, and the measurement ends by itself after 2 minutes. **M** again ends it sooner.
 5. Press **S** to keep the measured number as the correction, or to go back to none. The correction is kept for the radio tools that tune the stick to a frequency. Hearing aircraft does not need it.
 
-![Stick in Radio: an RTL-SDR Blog V4 after a check and a clock measurement](https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.9/docs/screens/stick.png)
+![Stick in Radio: an RTL-SDR Blog V4 after a check and a clock measurement](https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.11/docs/screens/stick.png)
 
 One stick has one reader. So a check or a measurement only runs while nothing else has the stick, and never during a wardrive, Recon or a fox hunt: the scan comes first. Leave the screen and the check ends. If you start a wardrive while a check runs, the check is stopped first, the stick rests for half a second, and the wardrive starts by itself. A program that reads the stick is always asked to stop and given time to let go, because a stick whose reader was cut off can stay stuck until it is unplugged.
 
@@ -261,13 +281,13 @@ Without the cap, a USB LoRa stick does the same: the **Elecrow MeshStick**, the 
 4. Press **Tab** for **Chat**: the public messages heard, the newest first, with who sent each one. Press **OK** on a message to read it whole.
 5. Press **Tab** again for the packets, the newest first, with what each one is, such as "Node info", "Position", "Message", "Advert" or "Channel message". Press **Tab** once more for the nodes.
 
-![LoRa in Radio: the mesh nodes heard, latest first](https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.9/docs/screens/lora.png)
+![LoRa in Radio: the mesh nodes heard, latest first](https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.11/docs/screens/lora.png)
 
-![The public chat heard, newest first](https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.9/docs/screens/lora-chat.png)
+![The public chat heard, newest first](https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.11/docs/screens/lora-chat.png)
 
-![The packets heard, newest first](https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.9/docs/screens/lora-packets.png)
+![The packets heard, newest first](https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.11/docs/screens/lora-packets.png)
 
-![One mesh node with its name, ID, kind and signal](https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.9/docs/screens/lora-node.png)
+![One mesh node with its name, ID, kind and signal](https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.11/docs/screens/lora-node.png)
 
 Outside a wardrive, the screen listens by itself for as long as it is open, to Meshtastic and MeshCore in turn. It keeps what it hears in memory only: nothing is written to a file and nothing is uploaded. Leave the screen and it stops.
 
@@ -290,9 +310,9 @@ Fit the antenna before you send. Sending without an antenna can damage the cap.
 3. Pick the network. The list shows the name your message goes out under.
 4. Type the message and press **OK**.
 
-![The networks a message can be sent on](https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.9/docs/screens/lora-send.png)
+![The networks a message can be sent on](https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.11/docs/screens/lora-send.png)
 
-![Typing a message](https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.9/docs/screens/lora-compose.png)
+![Typing a message](https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.11/docs/screens/lora-compose.png)
 
 Your message shows in the chat as **You**, with how it stands:
 
@@ -345,7 +365,7 @@ Limits: it listens on one channel and one data rate only (903.9 MHz in the US, 8
 
 Aircraft work as on the CardputerZero. Plug the RTL-SDR stick into a USB port of the Pi. A Zero has only one USB port for data, so use an OTG hub when the GPS is plugged in too. The `rtl-sdr` package comes with the Pi package and with the ready SD card images.
 
-A ready image already has what the stick needs, so you do not need to restart for it. After a manual install, the restart at the end of the [DIY guide](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.9/docs/diy.md#assemble-and-install-manually) does the same as the restart in step 2 above. On a Pi, two of the Hardware screen's messages about the stick name the Pi instead of the Cardputer: "No permission yet. Restart the Pi once." and "Restart the Pi once to use it". For either one, restart the Pi with `sudo reboot`.
+A ready image already has what the stick needs, so you do not need to restart for it. After a manual install, the restart at the end of the [DIY guide](DIY-Raspberry-Pi#assemble-and-install-manually) does the same as the restart in step 2 above. On a Pi, two of the Hardware screen's messages about the stick name the Pi instead of the Cardputer: "No permission yet. Restart the Pi once." and "Restart the Pi once to use it". For either one, restart the Pi with `sudo reboot`.
 
 ### The aircraft viewer on a Pi
 
@@ -363,9 +383,9 @@ A ready image already has what the stick needs, so you do not need to restart fo
 
 | Waveshare 1.44inch LCD HAT | Waveshare 1.3inch LCD HAT |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.9/docs/screens/diy/128/aircraft.png" width="256" alt="The aircraft viewer on the 1.44inch HAT: callsigns in a list, and the height, speed and distance of the one picked"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.9/docs/screens/diy/240/aircraft.png" width="240" alt="The aircraft viewer on the 1.3inch HAT: callsigns in a list, and the height, speed and distance of the one picked"> |
-| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.9/docs/screens/diy/128/aircraft-detail.png" width="256" alt="One aircraft on the 1.44inch HAT: its ICAO code, callsign, squawk, category and height"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.9/docs/screens/diy/240/aircraft-detail.png" width="240" alt="One aircraft on the 1.3inch HAT: its ICAO code, callsign, squawk, category, height, speed and position"> |
-| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.9/docs/screens/diy/128/aircraft-route.png" width="256" alt="The route of an aircraft on the 1.44inch HAT: its received track, north arrow, scale bar and first/latest-position markers"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.9/docs/screens/diy/240/aircraft-route.png" width="240" alt="The route of an aircraft on the 1.3inch HAT: its received track, north arrow, scale bar and first/latest-position markers"> |
+| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.11/docs/screens/diy/128/aircraft.png" width="256" alt="The aircraft viewer on the 1.44inch HAT: callsigns in a list, and the height, speed and distance of the one picked"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.11/docs/screens/diy/240/aircraft.png" width="240" alt="The aircraft viewer on the 1.3inch HAT: callsigns in a list, and the height, speed and distance of the one picked"> |
+| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.11/docs/screens/diy/128/aircraft-detail.png" width="256" alt="One aircraft on the 1.44inch HAT: its ICAO code, callsign, squawk, category and height"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.11/docs/screens/diy/240/aircraft-detail.png" width="240" alt="One aircraft on the 1.3inch HAT: its ICAO code, callsign, squawk, category, height, speed and position"> |
+| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.11/docs/screens/diy/128/aircraft-route.png" width="256" alt="The route of an aircraft on the 1.44inch HAT: its received track, north arrow, scale bar and first/latest-position markers"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.11/docs/screens/diy/240/aircraft-route.png" width="240" alt="The route of an aircraft on the 1.3inch HAT: its received track, north arrow, scale bar and first/latest-position markers"> |
 
 ### Listen on a Pi
 

@@ -10,7 +10,7 @@ Deep scan is **off** until you turn it on in **Settings > Deep scan**. It runs d
 
 In Quartermaster 1.5.6, the switch is labeled **USB monitor mode** inside this section. Select
 **Off** to use ordinary scans on USB radios, or **On** to enable eligible listeners. **All adapters listen > Off**
-only limits the number of listeners; it does not disable monitor mode. See [the controls and measurements](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.9/docs/guide/performance.md).
+only limits the number of listeners; it does not disable monitor mode. See [the controls and measurements](Performance-and-diagnostics).
 
 **It only listens. It never sends a single frame** (a frame is one Wi-Fi message).
 
@@ -114,7 +114,7 @@ For an explicit full-band hardware check, stop Wardrive or Recon and choose
 It uses the All USB policy and automatic monitor selection for that session without replacing the saved
 **All adapters listen**, **Monitor adapter**, **Listen pattern**, or radio enable/disable preferences.
 
-![The USB monitor selector includes an explicit Debug all USB choice](https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.9/docs/screens/settings-monitor-debug.png)
+![The USB monitor selector includes an explicit Debug all USB choice](https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.11/docs/screens/settings-monitor-debug.png)
 
 Each eligible external USB radio independently visits all its kernel-enabled frequencies. Unlike normal
 All USB, this diagnostic mode does not divide the channel list between adapters. A tri-band radio can test
@@ -123,6 +123,8 @@ the capability. No country, regulatory setting, or disabled channel is changed.
 
 - Keep **Wi-Fi adapters** on **All** or **USB only** so the radios are included. A radio set to **Disabled** in
   Radio assignments remains disabled. **Wi-Fi bands kept** still controls which received networks are recorded.
+- Keep each adapter's Radio assignment on **Auto** to include it in monitor planning. An explicit band choice,
+  including All supported bands, keeps that adapter on normal managed scans and leaves other Auto radios eligible.
 - A connected USB radio or one carrying the default route keeps its ordinary scanning and connection. Internal Wi-Fi
   stays managed for internet access. GPS, Scout, Bluetooth and ESP32 node choices are unchanged.
 - **Hardware** marks listening radios as Debug. **Settings > Diagnostics** shows each monitor's enabled channels,
@@ -177,24 +179,46 @@ What the install adds:
 - the helper itself, `quartermaster-radio` (a system service with a socket at `/run/quartermaster/radio.sock`),
 - a group called **quartermaster-radio**, with every normal user added to it, so your Quartermaster may talk to the helper,
 - a group called **quartermaster-usbreset**, which only the helper is in,
+- a dedicated **quartermaster-radio-helper** system account with no login shell or home directory,
 - a rule that keeps some devices from going to sleep while plugged in: the 7 adapters that can listen (MT7921AU, MT7925U, MT7612U, MT7610U, RTL8812BU, RTL8811CU and AR9271), u-blox GPS receivers, and nodes plugged in by the ESP32's own USB port. Other adapters, other GPS receivers and nodes on a USB-serial chip are not covered. The rule also lets the helper reset those 7 adapters, and no others.
 
 How it is kept safe:
 
-- It starts only when Quartermaster asks for it. Nothing listens until you turn on Deep scan and start a wardrive or Recon, or start Biscuit or JCMK node mode.
+- It starts only when Quartermaster asks for it. Monitor listening requires Deep scan and a wardrive or Recon. Explicit USB band subsets can also use its managed scan reservations with Monitor Off. Biscuit and JCMK node modes use their separate helper sessions.
 - It runs as its own user without special rights, except the two network rights it needs and the quartermaster-usbreset group, which lets it reset the 7 known adapters after a brownout.
 - It answers only members of the quartermaster-radio group, and only a fixed list of commands.
-- It has no way to change the country. The only frames it sends are the messages of [Biscuit node](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.9/docs/guide/biscuit.md) and [JCMK node](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.9/docs/guide/jcmk.md) mode to the Biscuit or the Dual Band Wardriver, on 2.4 GHz channel 6, while one of those modes runs. It never touches the built-in Wi-Fi.
+- It has no way to change the country. The only frames it sends are the messages of [Biscuit node](Biscuit-node) and [JCMK node](JCMK-node) mode to the Biscuit or the Dual Band Wardriver, on 2.4 GHz channel 6, while one of those modes runs. It never touches the built-in Wi-Fi.
 - It puts every adapter back when the wardrive stops, when the app closes or crashes, and when the helper itself stops.
 
 **Restart the Cardputer once after the first install**, so that your user joins the new group. Until then, Settings and the Hardware screen say "Restart the Cardputer once so the new permission applies."
+
+### Helper service identity
+
+Both the CardputerZero and Pi packages create the nonlogin `quartermaster-radio-helper` account
+before enabling the helper socket. The unit retains `DynamicUser=yes` and its existing sandbox;
+systemd uses the already-created account instead of allocating a temporary UID. The account has
+no home directory, no interactive shell and no NetworkManager control permission grant.
+
+This fixed identity lets the system bus authenticate the helper when it reads NetworkManager's
+device ownership for selected-band scan safety checks and ownership recovery. Some `dbus-daemon` configurations
+deliberately exclude dynamic-user lookups to avoid a deadlock. Installing the NSS module alone
+does not resolve that case. A helper that answers its own socket can therefore still fail its
+ownership check. Ordinary scans remain available; a "Radio helper ready" message alone does not
+confirm that a selected-band reservation is ready or that recovery has completed. See [systemd's account-selection rules](https://www.freedesktop.org/software/systemd/man/248/systemd.exec.html#User=)
+and [the system-bus compatibility issue](https://github.com/systemd/systemd/issues/22737).
+
+The installer checks that an existing account with this name is a local nonlogin system account
+with the expected private group. An unexpected account or group stops installation instead of
+being modified or adopted. Updates retain the service account and recovery directory. The helper
+keeps its limited network capabilities, and the app user's existing permissions still control
+temporary NetworkManager changes. Saved Wi-Fi profiles are not edited by this setup.
 
 Other helper messages:
 
 | Message | What to do |
 | --- | --- |
 | Radio helper not installed. Update Quartermaster in the AppStore. | The helper is missing. Install or update Quartermaster. |
-| Radio helper failed: ... | Something went wrong. Restart the Cardputer. If it stays, report it with `errors.log` (see [Files and logs](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.9/docs/guide/files.md)). |
+| Radio helper failed: ... | Something went wrong. Restart the Cardputer. If it stays, report it with `errors.log` (see [Files and logs](Logs-and-uploads)). |
 | Starts with the next wardrive or Recon. | All is fine. |
 | The radio helper stopped. Scanning normally. | The wardrive goes on with normal scans. |
 
@@ -203,6 +227,6 @@ Other helper messages:
 Deep scan works the same way on a Pi. The Pi package and the ready SD card images have the radio helper.
 
 - The built-in Wi-Fi of a Pi never listens either. Deep scan needs a USB adapter from the list above. On a Zero, plug the adapters into an OTG hub.
-- On a ready image, Quartermaster's own account is already in the **quartermaster-radio** group, so you do not need to restart for it. After a manual install, the package adds your user to the group, and the restart at the end of the [DIY guide](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.9/docs/diy.md#assemble-and-install-manually) makes it apply.
+- On a ready image, Quartermaster's own account is already in the **quartermaster-radio** group, so you do not need to restart for it. After a manual install, the package adds your user to the group, and the restart at the end of the [DIY guide](DIY-Raspberry-Pi#assemble-and-install-manually) makes it apply.
 - Until that restart, Settings and the Hardware screen say "Restart the Pi once so the new permission applies." Restart the Pi with `sudo reboot`.
-- When the helper is missing, they say "Radio helper not found. Reinstall the Pi package from GitHub." First switch the helper on with `sudo systemctl enable --now quartermaster-radio.socket`. If the message stays, reinstall the Pi package as [Troubleshooting](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.9/docs/guide/troubleshooting.md#on-a-diy-raspberry-pi) shows.
+- When the helper is missing, they say "Radio helper not found. Reinstall the Pi package from GitHub." First switch the helper on with `sudo systemctl enable --now quartermaster-radio.socket`. If the message stays, reinstall the Pi package as [Troubleshooting](Troubleshooting#on-a-diy-raspberry-pi) shows.

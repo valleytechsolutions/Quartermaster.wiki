@@ -93,8 +93,8 @@ prepared again. Installing Quartermaster or flashing a different C5 image does n
 The following examples show the list and details after a successful check. Their values are rendered sample data.
 
 <p>
-  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.9/docs/screens/nodes-scout-verified.png" width="320" alt="My nodes lists Scout Cap on the top connector with Last verified status">
-  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.9/docs/screens/scout-gpio-verified.png" width="320" alt="Scout Cap details show the last C5 check, Pingequa firmware version and host GPS status">
+  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.11/docs/screens/nodes-scout-verified.png" width="320" alt="My nodes lists Scout Cap on the top connector with Last verified status">
+  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.11/docs/screens/scout-gpio-verified.png" width="320" alt="Scout Cap details show the last C5 check, Pingequa firmware version and host GPS status">
 </p>
 
 The C5 and GPS use separate contacts on the top connector. The independent status rows help distinguish a
@@ -187,7 +187,7 @@ Installing the package does not automatically alter boot configuration or switch
 separate [persistent FLOW setup](Scout-GPIO-Flow#first-installation-on-cardputerzero) writes the reviewed
 boot configuration only after an explicit `--enable`. **Scout GPIO link is not configured.** means the
 separate host setup is absent or does not match the checked profile.
-The optional [GPIO identification trial](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.9/docs/Scout-GPIO-Trial.md) documents setup, the supported host profile and
+The optional [GPIO identification trial](Scout-GPIO-Trial) documents setup, the supported host profile and
 rollback using the trial helper. The helper refuses incompatible or customized boot configurations and
 creates a one-boot trial. Quartermaster 1.5.7 also bundles it as a dependency of the explicit persistent setup
 tool; package installation never runs its trial actions. Different kernels and vendor overlays require their
@@ -270,8 +270,8 @@ flashing or change the requirement to detach Scout before using its USB connecto
 ## Developer reference
 
 For the top-connector implementation, see the [FLOW integration guide](Scout-GPIO-Flow),
-[transport and source reference](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.9/docs/Scout-GPIO-Protocol.md), and
-[factory identification trial](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.9/docs/Scout-GPIO-Trial.md). These document different operations. Firmware developers
+[transport and source reference](Scout-GPIO-Protocol), and
+[factory identification trial](Scout-GPIO-Trial). These document different operations. Firmware developers
 should preserve the profile boundaries, GPS/display pin ownership and unknown-timing behavior when adapting
 the code. Passing software tests or seeing an ESP32-C5 USB ID does not establish compatibility with a
 different physical board.

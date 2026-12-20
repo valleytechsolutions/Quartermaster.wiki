@@ -52,13 +52,13 @@ Technical names including Quartermaster, Scout Cap, GPS, Wi-Fi, receiver models 
 
 These are synthetic review screens from the application, with example observations and accounts. They show the preview layout, not a physical hardware or language-certification result.
 
-![Simplified Chinese Scout Cap status](https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.9/docs/screens/languages/zh-Hans-CN-scout.png)
+![Simplified Chinese Scout Cap status](https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.11/docs/screens/languages/zh-Hans-CN-scout.png)
 
-![Arabic radio menu](https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.9/docs/screens/languages/ar-radio.png)
+![Arabic radio menu](https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.11/docs/screens/languages/ar-radio.png)
 
-![Hindi Recon screen](https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.9/docs/screens/languages/hi-recon.png)
+![Hindi Recon screen](https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.11/docs/screens/languages/hi-recon.png)
 
-![Spanish Stats page on the 240-pixel Waveshare profile](https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.9/docs/screens/languages/es-stats-240.png)
+![Spanish Stats page on the 240-pixel Waveshare profile](https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.11/docs/screens/languages/es-stats-240.png)
 
 ## What a language change affects
 
@@ -72,7 +72,7 @@ Arabic and Persian need shaping and bidirectional layout. Hindi and Bengali need
 
 Interface fields use the selected text direction. Inserted numeric values and identifiers receive display-only bidi boundaries so addresses and mixed values stay together. These boundaries are not written into recordings. Labels are fitted at combining-character boundaries rather than cutting a character away from its marks.
 
-The regular English fonts remain in use for ordinary Latin text. The script fallback fonts load only when needed and use bounded caches. The bundled Chinese subset covers the interface catalogs, including separate regional forms selected by language. It is not a promise to contain every character in an arbitrary network name. An installed full Noto CJK font can cover additional Han characters; the recorded name is preserved regardless of display coverage. Font sources, licenses and reproducible build instructions are in [the font notes](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.9/quartermaster/assets/fonts/LANGUAGE-FONTS.md).
+The regular English fonts remain in use for ordinary Latin text. The script fallback fonts load only when needed and use bounded caches. The bundled Chinese subset covers the interface catalogs, including separate regional forms selected by language. It is not a promise to contain every character in an arbitrary network name. An installed full Noto CJK font can cover additional Han characters; the recorded name is preserved regardless of display coverage. Font sources, licenses and reproducible build instructions are in [the font notes](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.11/quartermaster/assets/fonts/LANGUAGE-FONTS.md).
 
 The standard Debian `python3-pil` package includes a dependency on RAQM. Custom Python environments must have a Pillow build with RAQM support. The application checks support before enabling a complex-script language. See [Pillow's layout documentation](https://pillow.readthedocs.io/en/stable/reference/ImageFont.html) and [Debian's Pillow package dependencies](https://packages.debian.org/bookworm/python3-pil).
 

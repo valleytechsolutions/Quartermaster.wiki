@@ -36,7 +36,7 @@ Aircraft use WDGWars' signed aircraft API and Wardrift's aircraft gzip format. W
 
 ## Getting your keys
 
-Each site gives you a key on its own website. Uploads never need your password. Only [Stats](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.8/docs/guide/stats.md) asks for one, once, to sign in to your Wardrift account. The password is never saved.
+Each site gives you a key on its own website. Uploads never need your password. Only [Stats](Stats) asks for one, once, to sign in to your Wardrift account. The password is never saved.
 
 | Site | Where to find the key |
 | --- | --- |
@@ -49,12 +49,12 @@ Each site gives you a key on its own website. Uploads never need your password. 
 **Keys** is in **Settings**, the line above **About**. From the menu, press **S**, then move up twice with **F**. The list goes round to its end, so the second step lands on **Keys**. Press **OK**. The line shows how many of the 3 sites have a key, such as "2 of 3 set".
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.8/docs/screens/settings-keys.png" width="320" alt="The end of Settings: Check for updates, then Keys with 2 of 3 set, then About">
+  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.11/docs/screens/settings-keys.png" width="320" alt="The end of Settings: Check for updates, then Keys with 2 of 3 set, then About">
 </p>
 
 Two screens have a shortcut. **K** opens Keys from the summary of a wardrive and from the upload sites of Logs.
 
-In versions before 1.4.17, Keys is a tile on the menu, with the key **K**. Its place on the menu now belongs to [Stats](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.8/docs/guide/stats.md).
+In versions before 1.4.17, Keys is a tile on the menu, with the key **K**. Its place on the menu now belongs to [Stats](Stats).
 
 ## Entering keys from your phone or computer (easiest)
 
@@ -70,7 +70,7 @@ The page also lets you:
 
 - download your Wi-Fi and Bluetooth logs (tap a log),
 - paste a list of networks to leave out of your logs (the same list as **Settings > Ignored networks**),
-- add your own MP3 or WAV alert sounds, or delete them (see [Your own sounds](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.8/docs/guide/alerts.md#your-own-sounds)).
+- add your own MP3 or WAV alert sounds, or delete them (see [Your own sounds](Drive-Alerts-and-Recon#your-own-sounds)).
 
 The page uses plain HTTP on your local network, protected by the PIN. Only open it on a network you trust.
 
@@ -172,19 +172,19 @@ A certificate-date failure leaves the log queued. If the date is correct and the
 
 ## On a DIY Raspberry Pi
 
-**Wi-Fi.** The Pi uses the Wi-Fi network you entered in Raspberry Pi Imager. To join another network, open **Settings > Home Wi-Fi** (see [Joining your home Wi-Fi](#joining-your-home-wi-fi)). On a Pi set up by hand without the ready image, [log in to the Pi](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.8/docs/diy.md#log-in) and run `sudo nmtui` instead. A Zero W, Zero 2 W or 3B can only join a 2.4 GHz network.
+**Wi-Fi.** The Pi uses the Wi-Fi network you entered in Raspberry Pi Imager. To join another network, open **Settings > Home Wi-Fi** (see [Joining your home Wi-Fi](#joining-your-home-wi-fi)). On a Pi set up by hand without the ready image, [log in to the Pi](DIY-Raspberry-Pi#log-in) and run `sudo nmtui` instead. A Zero W, Zero 2 W or 3B can only join a 2.4 GHz network.
 
 **Where Keys is.** Open **Settings**, move the joystick up twice to **Keys** and press **OK**. On the **Sites** screen of Logs, **K3** offers **Keys** too.
 
 **Entering keys from your phone or computer.** Open **Settings > Keys** and press **OK** on **Phone / PC setup**. The screen shows the QR code with the PIN under it. To see the address to type into a browser, hold **K3** and choose **Address and PIN**. While the Pi is not on a network, the screen says "Connect the Pi and phone to the same network." **K2** closes the screen, and the page closes with it. While the address and PIN show, the first **K2** goes back to the QR code, so press **K2** twice.
 
-**Entering keys on the Pi.** Move to a key and press **OK**. Then hold **K3** for the keyboard on the screen, or type on a USB keyboard. What you type shows as dots. See [Typing in a text box on a Pi](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.8/docs/guide/wardrive.md#typing-in-a-text-box-on-a-pi). On a key, **K3** offers **Test** and **Remove**. Under the list you see whether that key is saved, and what its last test said.
+**Entering keys on the Pi.** Move to a key and press **OK**. Then hold **K3** for the keyboard on the screen, or type on a USB keyboard. What you type shows as dots. See [Typing in a text box on a Pi](First-drive-and-controls#typing-in-a-text-box-on-a-pi). On a key, **K3** offers **Test** and **Remove**. Under the list you see whether that key is saved, and what its last test said.
 
 **Uploads on the Logs screen.** On Logs, **K3** offers **Upload now** and **Sites**. The Sites screen shows the CardputerZero layout. **OK** uploads now, and **K3** offers **Test keys** and **Keys**.
 
-**Where the keys are kept.** A ready SD card image keeps them in another folder. See [Files and logs](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.8/docs/guide/files.md#on-a-diy-raspberry-pi).
+**Where the keys are kept.** A ready SD card image keeps them in another folder. See [Files and logs](Logs-and-uploads#on-a-diy-raspberry-pi).
 
 | Waveshare 1.44inch LCD HAT | Waveshare 1.3inch LCD HAT |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.8/docs/screens/diy/128/keys.png" width="256" alt="Keys on the 1.44inch HAT: Phone / PC setup, then the WiGLE, WDGWars and Wardrift keys"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.8/docs/screens/diy/240/keys.png" width="240" alt="Keys on the 1.3inch HAT: Phone / PC setup, then the WiGLE, WDGWars and Wardrift keys"> |
-| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.8/docs/screens/diy/128/phone-setup.png" width="256" alt="The phone setup screen on the 1.44inch HAT: a QR code with the PIN under it"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.8/docs/screens/diy/240/phone-setup.png" width="240" alt="The phone setup screen on the 1.3inch HAT: a QR code with the PIN under it"> |
+| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.11/docs/screens/diy/128/keys.png" width="256" alt="Keys on the 1.44inch HAT: Phone / PC setup, then the WiGLE, WDGWars and Wardrift keys"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.11/docs/screens/diy/240/keys.png" width="240" alt="Keys on the 1.3inch HAT: Phone / PC setup, then the WiGLE, WDGWars and Wardrift keys"> |
+| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.11/docs/screens/diy/128/phone-setup.png" width="256" alt="The phone setup screen on the 1.44inch HAT: a QR code with the PIN under it"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.11/docs/screens/diy/240/phone-setup.png" width="240" alt="The phone setup screen on the 1.3inch HAT: a QR code with the PIN under it"> |

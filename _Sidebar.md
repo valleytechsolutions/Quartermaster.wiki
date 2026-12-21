@@ -62,3 +62,4 @@
 
 - [[Scout GPIO protocol|Scout-GPIO-Protocol]]
 - [[Factory GPIO identification trial|Scout-GPIO-Trial]]
+- [[Pingequa Companion candidate|Scout-Companion]]

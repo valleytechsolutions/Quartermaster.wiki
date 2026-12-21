@@ -13,11 +13,19 @@ Scout firmware profile and host boot setup are separate choices.
 
 The following table describes the available paths and their acceptance status.
 
+A separate [Pingequa Companion development candidate](Scout-Companion) adds
+an opt-in SYNC-2W host connector and native direct-node hub integration. It is
+not a store update or an automatic migration from FLOW2. Companion observation
+timing is still unverified, so it is not yet a replacement for geolocated
+Scout wardriving. Keep the working FLOW2 path until the candidate has passed
+its separate migration and hardware checks.
+
 | Connection and firmware | Available in Quartermaster | Hardware acceptance |
 | --- | --- | --- |
 | Seated cap, existing host GPS setup | GPS status and positions through the host GPS reader | GPS lock retained during a factory C5 identification check |
 | Seated cap, Pingequa `1.1.0`, prepared GPIO UART | Explicit C5 identity check and host GPS status | Verified on one CardputerZero with a one-boot host configuration |
-| Seated cap, Pingequa firmware | Factory Wi-Fi records, scanning-node operation and ESP-NOW hub operation over GPIO | Not implemented |
+| Seated cap, legacy Pingequa factory firmware | Factory Wi-Fi records, scanning-node operation and ESP-NOW hub operation over GPIO | Not implemented by the legacy factory-check path |
+| Seated cap, [Companion development candidate](Scout-Companion), separately prepared host | Optional SYNC-2W scanner and direct native Quartermaster hub integration | Software candidate; physical acceptance and verified observation positioning remain open |
 | Seated cap, Quartermaster GPIO FLOW `1.3.2-scout-gpio-exp.3`, prepared host, 38400 baud | Explicit managed C5 connection; Scanner or dedicated Hub role | Cold-start identity/status and a short scanner wardrive with USB adapter replug passed on one setup; hub, Recon and wider loads remain unverified |
 | Detached cap, Pingequa firmware, USB | Explicit firmware and hardware information check | Factory `1.1.0` identified through native USB |
 | Detached cap, Quartermaster Scout node firmware, USB | Experimental scanner and cluster-hub software profile | Earlier Scout image writes and restarts checked; current `1.3.1-scout.1` image and remote-node traffic still need physical acceptance |

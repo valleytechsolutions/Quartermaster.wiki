@@ -114,7 +114,7 @@ For an explicit full-band hardware check, stop Wardrive or Recon and choose
 It uses the All USB policy and automatic monitor selection for that session without replacing the saved
 **All adapters listen**, **Monitor adapter**, **Listen pattern**, or radio enable/disable preferences.
 
-![The USB monitor selector includes an explicit Debug all USB choice](https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.11/docs/screens/settings-monitor-debug.png)
+![The USB monitor selector includes an explicit Debug all USB choice](https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.12/docs/screens/settings-monitor-debug.png)
 
 Each eligible external USB radio independently visits all its kernel-enabled frequencies. Unlike normal
 All USB, this diagnostic mode does not divide the channel list between adapters. A tri-band radio can test
@@ -184,11 +184,11 @@ What the install adds:
 
 How it is kept safe:
 
-- It starts only when Quartermaster asks for it. Monitor listening requires Deep scan and a wardrive or Recon. Explicit USB band subsets can also use its managed scan reservations with Monitor Off. Biscuit and JCMK node modes use their separate helper sessions.
+- It starts only when Quartermaster asks for it. Monitor listening requires Deep scan and a wardrive or Recon. Shared channel assignments and explicit USB band subsets also use its managed scan reservations with Monitor Off. Shared Radio tuning uses that same owner. Biscuit and JCMK node modes use their separate helper sessions.
 - It runs as its own user without special rights, except the two network rights it needs and the quartermaster-usbreset group, which lets it reset the 7 known adapters after a brownout.
 - It answers only members of the quartermaster-radio group, and only a fixed list of commands.
 - It has no way to change the country. The only frames it sends are the messages of [Biscuit node](Biscuit-node) and [JCMK node](JCMK-node) mode to the Biscuit or the Dual Band Wardriver, on 2.4 GHz channel 6, while one of those modes runs. It never touches the built-in Wi-Fi.
-- It puts every adapter back when the wardrive stops, when the app closes or crashes, and when the helper itself stops.
+- It restores the changes it owns when the wardrive stops, when the app closes or crashes, and when the helper itself stops. If restoration cannot be confirmed, its recovery record remains pending; the app does not treat that adapter as safely released. Shared scan and tuning restoration checks the physical adapter's identity before applying saved state.
 
 **Restart the Cardputer once after the first install**, so that your user joins the new group. Until then, Settings and the Hardware screen say "Restart the Cardputer once so the new permission applies."
 

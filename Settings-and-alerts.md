@@ -20,7 +20,7 @@ Defaults are shown in **bold**.
 | Radio assignments | Wi-Fi: **Auto**, **All supported bands**, supported USB band subsets, or **Disabled**. Bluetooth: **Auto**, **Use this radio**, or **Disabled** | Auto keeps automatic allocation. Explicit USB limits require an available adapter; they do not turn on Monitor mode. Bluetooth remains separate. [Automatic Wi-Fi and radio choices](Wi-Fi-adapters#automatic-wi-fi-and-radio-choices). |
 | Wi-Fi bands kept | **All**, 2.4 GHz, 5 GHz, 6 GHz, 5 + 6 GHz | Networks on other bands are left out of the log. |
 | Pause between sweeps | **None**, 1 s, 3 s, 10 s | A rest between scans. None finds the most. A pause saves battery. |
-| Channel priority | **Auto**, Popular + full sweeps | Optional learned-channel revisits on one eligible disconnected USB adapter. Requires Monitor, Direct scans and Radio tuning Off. Locked until Wardrive/Recon and saving have stopped. [Experiment and coverage limits](Channel-priority). |
+| Channel priority | **Auto**, Popular + full sweeps, Full + popular (2 USB) | All modes share enabled channels among eligible radios. Choose full assigned sweeps, USB revisits, or mixed USB cadence. Monitor and Direct scans remain independent; Radio tuning uses the shared scan owner. Locked until activity and saving stop. [Modes and coverage limits](Channel-priority). |
 | Power guard | **On**, Off | Starts USB radios one by one and eases extra adapters when USB power runs short, so the GPS keeps going. See [Power](Power-and-USB-load). |
 | USB hub power | **Auto**, Hub has power | Pick Hub has power if your USB hub has its own power supply plugged in, even if the hub says it does not. |
 | Weakest signal kept | **Everything**, -90 dBm, -85 dBm, -80 dBm, -70 dBm | Ignores sightings weaker than this. (dBm is signal strength: -50 is strong, -90 is weak.) |
@@ -46,7 +46,7 @@ See [Deep scan and the radio helper](USB-monitor-mode) for the full story.
 | All adapters listen | **Auto**, Off, All USB | Auto reserves ordinary coverage per band. Off uses one eligible monitor. All USB schedules every kernel-enabled channel on eligible USB radios when Monitor adapter is Auto. To disable monitoring entirely, set USB monitor mode Off. |
 | Monitor adapter | **Auto**, or one of your USB adapters | Auto picks a spare adapter, and never the only 6 GHz one. |
 | Direct scans | **Off**, On | USB adapters scan through Quartermaster's radio helper instead of NetworkManager, for fresher results. |
-| Radio tuning | **Off**, During a wardrive | Power saving off and full legal transmit power on USB adapters, put back after. The country is never changed. |
+| Radio tuning | **Off**, During a wardrive | Turns power saving off on eligible USB adapters and requests the kernel's permitted transmit-power limit. Shared scans restore the recorded power-save state and return transmit-power policy to automatic. The country is never changed. |
 
 If the radio helper is not ready, the help line says "Helper:" and what to do.
 
@@ -150,7 +150,7 @@ On CardputerZero, the 5% battery alarm and save-and-stop protection remain activ
 | Setting | What it does |
 | --- | --- |
 | Diagnostics | Drive measurements and a support export. No keys, network names or locations. See [Drive performance and diagnostics](Performance-and-diagnostics). |
-| Check for updates | Asks the AppStore and GitHub for a newer version. Nothing is downloaded. See [Install and update](CardputerZero-installation). |
+| Check for updates | Asks the AppStore and GitHub for a newer version. Nothing is downloaded. See [Install and update](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.12/docs/guide/install.md). |
 | Keys | Your WiGLE, WDGWars and Wardrift keys, and the setup page for a phone or PC. The line shows how many of the 3 sites have a key. The keys send your logs. The WiGLE and WDGWars keys also read your [stats](Stats); for Wardrift stats you sign in on the Stats page. See [Uploads](Uploads). Before 1.4.17, Keys was a tile on the menu. |
 | About | The last line of Settings. It shows the version, who made Quartermaster, its license and the thanks. **T** on that screen opens the tips. Before 1.4.0, About was a tile on the menu. |
 
@@ -167,16 +167,16 @@ On CardputerZero, the 5% battery alarm and save-and-stop protection remain activ
 
 <table>
   <tr>
-    <td><img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.11/docs/screens/theme-dark.png" width="320" alt="A wardrive in the Dark theme: black with brass gold"></td>
-    <td><img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.11/docs/screens/theme-light.png" width="320" alt="The same wardrive in the Light theme: a light ground with dark text"></td>
+    <td><img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.12/docs/screens/theme-dark.png" width="320" alt="A wardrive in the Dark theme: black with brass gold"></td>
+    <td><img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.12/docs/screens/theme-light.png" width="320" alt="The same wardrive in the Light theme: a light ground with dark text"></td>
   </tr>
   <tr>
     <td align="center">Dark</td>
     <td align="center">Light</td>
   </tr>
   <tr>
-    <td><img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.11/docs/screens/theme-bwm.png" width="320" alt="The same wardrive in the BWM theme: black and red"></td>
-    <td><img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.11/docs/screens/theme-wdgwars.png" width="320" alt="The same wardrive in the WDGWars theme: black with cyan, purple and pink"></td>
+    <td><img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.12/docs/screens/theme-bwm.png" width="320" alt="The same wardrive in the BWM theme: black and red"></td>
+    <td><img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.12/docs/screens/theme-wdgwars.png" width="320" alt="The same wardrive in the WDGWars theme: black with cyan, purple and pink"></td>
   </tr>
   <tr>
     <td align="center">BWM</td>
@@ -198,7 +198,7 @@ The Settings screen is a list. Each row shows a setting and its value, under sma
 
 | Waveshare 1.44inch LCD HAT | Waveshare 1.3inch LCD HAT |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.11/docs/screens/diy/128/settings.png" width="256" alt="Settings on the 1.44inch HAT: the Wi-Fi adapters setting on All, in the Scanning section"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.11/docs/screens/diy/240/settings.png" width="240" alt="Settings on the 1.3inch HAT: the Wi-Fi adapters setting on All, in the Scanning section"> |
+| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.12/docs/screens/diy/128/settings.png" width="256" alt="Settings on the 1.44inch HAT: the Wi-Fi adapters setting on All, in the Scanning section"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.12/docs/screens/diy/240/settings.png" width="240" alt="Settings on the 1.3inch HAT: the Wi-Fi adapters setting on All, in the Scanning section"> |
 
 What is different on a Pi:
 
@@ -212,7 +212,7 @@ What is different on a Pi:
 - **Country** sets the Wi-Fi channels that nodes use and that [Deep scan](USB-monitor-mode) listens on. There is no LoRa band to set. It does not change the Pi's own Wi-Fi country. See [First start](First-start#on-a-diy-raspberry-pi).
 - **Home Wi-Fi** joins a network with the Pi's own Wi-Fi. A ready SD card image allows it. On a Pi set up by hand, Quartermaster may not be allowed to change Wi-Fi; the screen then says to run `sudo nmtui`.
 - **Send logs** on **Automatic** sends finished logs whenever the Pi is online.
-- **Check for updates** asks GitHub for a newer Pi release. It does not ask the AppStore. See [Install and update](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.11/docs/guide/install.md#checking-for-updates-on-a-pi).
+- **Check for updates** asks GitHub for a newer Pi release. It does not ask the AppStore. See [Install and update](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.12/docs/guide/install.md#checking-for-updates-on-a-pi).
 - **Keys** is the setting before **About**. **OK** opens the Keys screen. See [Uploads](Uploads#on-a-diy-raspberry-pi).
 - **About** is the last setting. **OK** opens it. On that screen, **K3** offers **Tips**.
 - **Theme** changes the colors of the square screens too.

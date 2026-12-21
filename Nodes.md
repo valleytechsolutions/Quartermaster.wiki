@@ -9,8 +9,10 @@ You can use up to **20 nodes** in all, in any mix of chips: up to **8 on USB**, 
 Everything about nodes is in the **Node** menu: press **N** on the menu, or open **Node**, the last tile. **My nodes** lists your nodes and new ones to add, and **Flash a node** puts the firmware on a board. The same menu has the two modes in which Quartermaster is itself a 6 GHz node: [Biscuit node](Biscuit-node) and [JCMK node](JCMK-node). In versions before 1.4.10, **Nodes** and **Flash a node** are in **Settings**.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.11/docs/screens/node-menu.png" width="320" alt="The Node menu: My nodes, Flash a node, Biscuit node and JCMK node">
+  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.12/docs/screens/node-menu.png" width="320" alt="The Node menu: My nodes, Flash a node, Biscuit node and JCMK node">
 </p>
+
+Saved offline nodes remain listed in Hardware as **Saved** and **Disconnected**. They are records of configured identities, not evidence that those receivers are connected. Distinct identities are not merged, and an offline row without board information does not receive a guessed chip label. Interrupted Scout links and wireless recovery states retain their specific explanations.
 
 ## Quick start: flash, add, see
 
@@ -22,8 +24,8 @@ Everything about nodes is in the **Node** menu: press **N** on the menu, or open
 A board that already runs the node firmware needs no flashing: Quartermaster says **New node found** when you plug it in. Open **Node > My nodes** and press **OK** on it. With no nodes yet, **OK** on **My nodes** opens **Flash a node**.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.11/docs/screens/flashed.png" width="320" alt="Flashing done: the board is back as a node, and OK adds it">
-  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.11/docs/screens/nodes.png" width="320" alt="My nodes: a new node to add, and a node that scans">
+  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.12/docs/screens/flashed.png" width="320" alt="Flashing done: the board is back as a node, and OK adds it">
+  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.12/docs/screens/nodes.png" width="320" alt="My nodes: a new node to add, and a node that scans">
 </p>
 
 ## Supported boards
@@ -71,7 +73,7 @@ If you use the ESP32 tools yourself, write the merged image of the board's chip 
 esptool.py --chip esp32c5 write_flash 0x0 quartermaster-node-1.3.1-esp32c5.bin
 ```
 
-For an ESP32-C3, C6 or S3, use `esp32c3`, `esp32c6` or `esp32s3` and that chip's image. The images are in [docs/flasher](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.11/docs/flasher): use the file without `-app` in its name. More details are in [firmware/README.md](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.11/firmware/README.md).
+For an ESP32-C3, C6 or S3, use `esp32c3`, `esp32c6` or `esp32s3` and that chip's image. The images are in [docs/flasher](https://github.com/valleytechsolutions/Quartermaster/tree/v1.5.12/docs/flasher): use the file without `-app` in its name. More details are in [firmware/README.md](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.12/firmware/README.md).
 
 ### If the board does not answer
 
@@ -88,7 +90,7 @@ Messages you may see while flashing:
 | No ESP32 answered. Hold BOOT, plug the board in again, and retry. | Use download mode, above. |
 | This is not an ESP32-C5, C3, C6 or S3. | Use a board with one of these chips. |
 | The board answered but would not get ready for flashing. Plug it in again and retry. | Plug it in again and retry. |
-| A part of Quartermaster is missing (python3-serial). Reinstall Quartermaster. | Reinstall with `apt` (see [Install](CardputerZero-installation)). |
+| A part of Quartermaster is missing (python3-serial). Reinstall Quartermaster. | Reinstall with `apt` (see [Install](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.12/docs/guide/install.md)). |
 | The node firmware does not fit on this board. | Use a board with more flash. |
 | The flash chip of this board did not answer. | Plug it in again and retry. If it stays, the board may be faulty. |
 | The board's port could not be opened. / The board stopped answering. | Plug it in again and retry. |
@@ -126,8 +128,8 @@ Choose **Role > Scanner / Hub**. A ready hub's detail screen also offers **Add a
 The rendered previews below use sample nodes.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.11/docs/screens/node-role.png" width="320" alt="Choose Scanner or Hub as the node's role">
-  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.11/docs/screens/node-hub.png" width="320" alt="Ready hub with Add a wireless node on its own detail screen">
+  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.12/docs/screens/node-role.png" width="320" alt="Choose Scanner or Hub as the node's role">
+  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.12/docs/screens/node-hub.png" width="320" alt="Ready hub with Add a wireless node on its own detail screen">
 </p>
 
 | Row | What it does |
@@ -196,7 +198,7 @@ The original Pingequa `1.1.0` firmware has a separate **Check** operation on a p
 identity while reading the existing GPS status; it does not create a scanning node or pair a hub.
 **Last verified** is a cached explicit identity check, not continuous node traffic. A GPS fix belongs to the
 separate GPS receiver and does not establish a C5 scan. The historical one-boot check is documented in the
-[factory trial guide](Scout-GPIO-Trial).
+[factory trial guide](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.12/docs/Scout-GPIO-Trial.md).
 
 Press **U** for **Scout USB** in **My nodes** to check a detached Scout without reflashing it. Stop scanning,
 power off the CardputerZero and detach the Scout, then connect the Scout's USB socket to a CardputerZero USB host
@@ -247,7 +249,7 @@ Nodes do not have to be plugged in. One node stays on the Cardputer as the **hub
 2. Open that ready hub's detail screen and choose **Add a wireless node**. The same action remains available in **Node > My nodes**. Pairing stays open for 60 seconds. Press **OK** to open it again.
 3. Power the new node from a battery or a USB charger, **not from the Cardputer**, and hold its **BOOT** button for 2 seconds (on a Stamp-C5, hold G28 to GND). It shows up as **New wireless node**. Press **OK** to add it.
 
-   On a Stamp-C5 whose **Light** is set to G28, this button no longer works, so holding it cannot add the node. Quartermaster warns you before you pick G28. To add such a node, plug it in and set its **Light** to something other than G28 first. (People with a serial terminal can instead send it `#UNPAIR` while it is plugged in. See the [node firmware notes](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.11/firmware/README.md).)
+   On a Stamp-C5 whose **Light** is set to G28, this button no longer works, so holding it cannot add the node. Quartermaster warns you before you pick G28. To add such a node, plug it in and set its **Light** to something other than G28 first. (People with a serial terminal can instead send it `#UNPAIR` while it is plugged in. See the [node firmware notes](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.12/firmware/README.md).)
 
 Good to know:
 
@@ -321,9 +323,9 @@ On a Zero, plug USB nodes, and the node that is the hub for wireless nodes, into
 
 | Waveshare 1.44inch LCD HAT | Waveshare 1.3inch LCD HAT |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.11/docs/screens/diy/128/node-menu.png" width="256" alt="The Node menu on the 1.44inch HAT: My nodes, Flash a node, Biscuit node and JCMK node, and how many nodes there are"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.11/docs/screens/diy/240/node-menu.png" width="240" alt="The Node menu on the 1.3inch HAT: My nodes, Flash a node, Biscuit node and JCMK node, and how many nodes there are"> |
-| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.11/docs/screens/diy/128/nodes.png" width="256" alt="My nodes on the 1.44inch HAT: a new node to add, and a node that scans"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.11/docs/screens/diy/240/nodes.png" width="240" alt="My nodes on the 1.3inch HAT: a new node to add, and a node that scans"> |
-| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.11/docs/screens/diy/128/node-detail.png" width="256" alt="A node's screen on the 1.44inch HAT: its state, channels and settings"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.11/docs/screens/diy/240/node-detail.png" width="240" alt="A node's screen on the 1.3inch HAT: its state, channels, networks heard and settings"> |
-| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.11/docs/screens/diy/128/flashing.png" width="256" alt="Flashing a board on the 1.44inch HAT, with its progress bar"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.11/docs/screens/diy/240/flashing.png" width="240" alt="Flashing a board on the 1.3inch HAT, with its progress bar"> |
-| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.11/docs/screens/diy/128/flashed.png" width="256" alt="Flashing done on the 1.44inch HAT: OK adds the node"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.11/docs/screens/diy/240/flashed.png" width="240" alt="Flashing done on the 1.3inch HAT: OK adds the node"> |
-| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.11/docs/screens/diy/128/pairing.png" width="256" alt="Adding a wireless node on the 1.44inch HAT, with the time left to pair"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.11/docs/screens/diy/240/pairing.png" width="240" alt="Adding a wireless node on the 1.3inch HAT, with the time left to pair"> |
+| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.12/docs/screens/diy/128/node-menu.png" width="256" alt="The Node menu on the 1.44inch HAT: My nodes, Flash a node, Biscuit node and JCMK node, and how many nodes there are"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.12/docs/screens/diy/240/node-menu.png" width="240" alt="The Node menu on the 1.3inch HAT: My nodes, Flash a node, Biscuit node and JCMK node, and how many nodes there are"> |
+| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.12/docs/screens/diy/128/nodes.png" width="256" alt="My nodes on the 1.44inch HAT: a new node to add, and a node that scans"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.12/docs/screens/diy/240/nodes.png" width="240" alt="My nodes on the 1.3inch HAT: a new node to add, and a node that scans"> |
+| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.12/docs/screens/diy/128/node-detail.png" width="256" alt="A node's screen on the 1.44inch HAT: its state, channels and settings"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.12/docs/screens/diy/240/node-detail.png" width="240" alt="A node's screen on the 1.3inch HAT: its state, channels, networks heard and settings"> |
+| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.12/docs/screens/diy/128/flashing.png" width="256" alt="Flashing a board on the 1.44inch HAT, with its progress bar"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.12/docs/screens/diy/240/flashing.png" width="240" alt="Flashing a board on the 1.3inch HAT, with its progress bar"> |
+| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.12/docs/screens/diy/128/flashed.png" width="256" alt="Flashing done on the 1.44inch HAT: OK adds the node"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.12/docs/screens/diy/240/flashed.png" width="240" alt="Flashing done on the 1.3inch HAT: OK adds the node"> |
+| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.12/docs/screens/diy/128/pairing.png" width="256" alt="Adding a wireless node on the 1.44inch HAT, with the time left to pair"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.12/docs/screens/diy/240/pairing.png" width="240" alt="Adding a wireless node on the 1.3inch HAT, with the time left to pair"> |

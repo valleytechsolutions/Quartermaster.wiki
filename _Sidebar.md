@@ -1,6 +1,7 @@
-**Quartermaster 1.5.11**
+**Quartermaster 1.5.12**
 
 - [[Home]]
+- [[What changed in 1.5.12|Release-1.5.12]]
 - [[What changed in 1.5.11|Release-1.5.11]]
 - [[What changed in 1.5.9|Release-1.5.9]]
 - [[Interface languages|Interface-languages]]
@@ -21,7 +22,7 @@
 - [[First drive and controls|First-drive-and-controls]]
 - [[Radios and nodes|Radios-and-nodes]]
 - [[Wi-Fi adapters and band choices|Wi-Fi-adapters]]
-- [[Popular channels and full sweeps|Channel-priority]]
+- [[Channel sharing and priority|Channel-priority]]
 - [[Getting the most networks|Getting-the-most-networks]]
 - [[Nodes: flashing, roles and pairing|Nodes]]
 - [[PINGEQUA Scout Cap|Scout-Cap]]
@@ -63,3 +64,5 @@
 - [[Scout GPIO protocol|Scout-GPIO-Protocol]]
 - [[Factory GPIO identification trial|Scout-GPIO-Trial]]
 - [[Pingequa Companion candidate|Scout-Companion]]
+
+- [[Companion migration limits|Scout-Companion-Migration]]

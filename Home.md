@@ -2,6 +2,8 @@ Quartermaster is a wardriving app for the M5Stack CardputerZero and for DIY Rasp
 
 This wiki describes **Quartermaster 1.5.13**. The CardputerZero and DIY versions have separate releases and packages. The **About** screen shows which version you have. It is the last line of **Settings**. See [release availability and validation](Release-1.5.13) before choosing a download.
 
+The 1.5.13 CardputerZero and Pi app packages are available. The latest published Waveshare SD-image pair remains 1.5.12; after flashing one of those images, update its app with the 1.5.13 Pi package. New 1.5.13 images are not available yet. See [Downloads](#downloads) below for the separate choices.
+
 The update reduces long-drive memory retention and display stalls, keeps final summary counts with their original visits, and corrects aircraft upload requests and receipts. [Controlled channel assignments](Channel-priority) cover every eligible band while internal Wi-Fi continues scanning independently, with its overlap reported separately. Popular choices add a learned 5 GHz revisit focus and bounded optional monitor dwell. [Wi-Fi availability](6-GHz-availability) explains the OS country and Linux band limits without changing them.
 
 Saved preferences, including Monitor On/Off, are preserved; Auto and Monitor Off remain the defaults for a new installation. Long-drive hardware acceptance is still required. Interface translations and the native HackRF receiver retain their separate acceptance limits. The [HackRF host-tools guide](HackRF-host-tools) covers One and Pro setup. The [Scout GPIO guide](Scout-GPIO-Flow) covers the existing FLOW2 path. The separate [Pingequa Companion path](Scout-Companion) includes Python SYNC-2W v4 support and source for an explicitly built, verified native worker; migration remains experimental and explicit.
@@ -38,7 +40,7 @@ For a tri-band adapter with missing 6 GHz results, start with [Wi-Fi availabilit
 | --- | --- |
 | A CardputerZero that opens to its home screen | [Install the CardputerZero app](/valleytechsolutions/Quartermaster/wiki/CardputerZero-installation) from the AppStore with share code **WARD**, or with one command. |
 | A new CardputerZero-Lite, a blank microSD card, or a system that needs recovery | [Write the CardputerZero system image](/valleytechsolutions/Quartermaster/wiki/CardputerZero-installation#write-or-restore-the-system-image), then install the app. |
-| A Raspberry Pi and a Waveshare 1.44inch or 1.3inch LCD HAT | [Build a DIY Quartermaster](/valleytechsolutions/Quartermaster/wiki/DIY-Raspberry-Pi). The easiest way is the ready SD card image for your HAT, written with Raspberry Pi Imager. |
+| A Raspberry Pi and a Waveshare 1.44inch or 1.3inch LCD HAT | [Build a DIY Quartermaster](/valleytechsolutions/Quartermaster/wiki/DIY-Raspberry-Pi). Start with the published 1.5.12 SD image for your HAT, then update the app to 1.5.13. |
 | A RaspyJack handheld | [Use your Pi and HAT for Quartermaster too](/valleytechsolutions/Quartermaster/wiki/DIY-Raspberry-Pi#troubleshooting), on a second card or on your RaspyJack card. Only one app can use the HAT at a time. |
 | A PINGEQUA Scout Cap for CardputerZero | [Installation, GPS, firmware choices and current limits](Scout-Cap). |
 | An ESP32-C5, C3, C6 or S3 board | [Flash it and add it as a Quartermaster Node](/valleytechsolutions/Quartermaster/wiki/Radios-and-nodes), an extra Wi-Fi scanner on USB or wireless. |
@@ -152,10 +154,13 @@ The project's [user guide](https://github.com/valleytechsolutions/Quartermaster/
 
 RaspyJack's Quartermaster menu entry opens the installed app on CardputerZero or either Waveshare HAT. Select **Payload > Reconnaissance > Quartermaster**. Choose **Quit** on Quartermaster's menu to return to RaspyJack. Use a RaspyJack build that includes the complete Quartermaster display handoff. On Waveshare it reuses RaspyJack's display configuration and returns control on exit. See [DIY troubleshooting](DIY-Raspberry-Pi#troubleshooting) for a missing display bridge or black screen, and the [upstream integration](https://github.com/7h30th3r0n3/Raspyjack/pull/124) for its history. CardputerZero uses its separate launcher path.
 
+The 1.5.13 bundled payload update is ready for review in [RaspyJack PR 132](https://github.com/7h30th3r0n3/Raspyjack/pull/132) and is not merged as of December 26, 2026. Updating standalone Quartermaster does not replace RaspyJack's vendored payload source.
+
 ## Downloads
 
 - **CardputerZero:** the AppStore, share code **WARD**, or the [CardputerZero package](https://github.com/valleytechsolutions/Quartermaster/releases/latest), the GitHub release with the **Latest** badge. This package is only for the CardputerZero.
-- **DIY Raspberry Pi:** the release [Quartermaster 1.5.12 DIY for Raspberry Pi](https://github.com/valleytechsolutions/Quartermaster/releases/tag/pi-v1.5.12), with a ready SD card image for each HAT and the Pi package. Both DIY images retain their **Pre-release** label pending physical acceptance.
+- **DIY app update:** the [Quartermaster Pi 1.5.13 package and checksum](https://github.com/valleytechsolutions/Quartermaster/releases/tag/pi-v1.5.13). Install this package on an existing compatible DIY system; it does not replace the OS or kernel.
+- **DIY SD images:** the [1.5.12 paired Waveshare images and Imager manifest](https://github.com/valleytechsolutions/Quartermaster/releases/tag/pi-v1.5.12) remain the latest published pair. Flash the correct HAT image, then update its app to 1.5.13. The DIY releases retain their **Pre-release** label pending physical acceptance.
 - **Nodes:** the [Quartermaster Node web flasher](https://valleytechsolutions.github.io/Quartermaster/flasher/), for ESP32-C5, C3, C6 and S3 boards, in Chrome or Edge on a computer or Chrome on Android.
 
 [Project README](https://github.com/valleytechsolutions/Quartermaster#readme) · [[Credits and license|Credits]]

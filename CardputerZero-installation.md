@@ -56,7 +56,7 @@ Next, [[record your first drive|First-drive-and-controls]].
 
 ## Install on Gh0st OS
 
-**[Gh0st OS 0.6.0 and newer](https://github.com/therezor/CardPuterZeroOS/releases/tag/v0.6.0)** read the stock M5 catalog directly. Refresh Store and check the version offered before updating. The catalog follows the deployed stock M5 listing, which can update after GitHub. **Older Gh0st versions using the separate signed catalog** may need the [maintainer's refresh](https://github.com/therezor/CardPuterZeroOS/issues/24) if a download is stale. The direct package below remains available.
+**[Gh0st OS 0.6.0 and newer](https://github.com/therezor/CardPuterZeroOS/releases/tag/v0.6.0)** read the stock M5 catalog directly. Refresh Store and check the version offered before updating. On December 26, 2026, the stock and direct M5 registries both listed 1.5.13. **Older Gh0st versions using the separate signed catalog** still showed 1.5.12 at that check; their catalog refresh is external to this release. The direct package below remains available.
 
 [Download Quartermaster for Gh0st OS (.deb)](https://github.com/valleytechsolutions/Quartermaster/releases/latest/download/quartermaster.deb). This is the CardputerZero app. You can install it directly on Gh0st Stable while its Store is showing an older version.
 

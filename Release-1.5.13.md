@@ -2,7 +2,17 @@
 
 [CardputerZero release](https://github.com/valleytechsolutions/Quartermaster/releases/tag/v1.5.13) · [Waveshare DIY release](https://github.com/valleytechsolutions/Quartermaster/releases/tag/pi-v1.5.13)
 
-Use the CardputerZero package for CardputerZero and the separate Raspberry Pi package or HAT-specific image for DIY. The stock listing remains **WARD**. GitHub, the stock registry and the legacy Gh0st catalog can update at different times; check the installed About version and the package checksum. DIY images remain prereleases while physical acceptance continues. R36MAX retains its separate 1.5.12 download.
+Use the CardputerZero package for CardputerZero and the separate Raspberry Pi package for DIY. The stock listing remains **WARD**. Check the installed About version and the package checksum. DIY releases remain prereleases while physical acceptance continues. R36MAX retains its separate 1.5.12 download.
+
+## Download and integration availability
+
+Checked December 26, 2026:
+
+- **CardputerZero app:** 1.5.13 is published on GitHub and in the stock WARD registry. The direct M5 registry used by Gh0st OS 0.6.0+ also lists 1.5.13. The official package download was checked against the published size and SHA-256.
+- **DIY Pi app:** the [1.5.13 Pi package and checksum](https://github.com/valleytechsolutions/Quartermaster/releases/tag/pi-v1.5.13) are published. They update the app on an existing compatible DIY installation.
+- **DIY ready SD images:** the last published pair is [1.5.12 for the two Waveshare HATs](https://github.com/valleytechsolutions/Quartermaster/releases/tag/pi-v1.5.12), with its matching Imager manifest. The 1.5.13 image build has not produced a validated pair, so there are no 1.5.13 SD-image downloads. Use the published 1.5.12 image and then install the 1.5.13 Pi app package, following the [DIY guide](DIY-Raspberry-Pi).
+- **Legacy Gh0st catalog:** the separate catalog for versions before 0.6.0 still lists 1.5.12. Its refresh is external to this release. The direct CardputerZero package remains available while that catalog lags.
+- **RaspyJack:** [PR 132](https://github.com/7h30th3r0n3/Raspyjack/pull/132) contains the 1.5.13 payload update and is ready for review, but is not merged. The standalone app release does not update RaspyJack's vendored payload automatically.
 
 ## What changed
 
@@ -27,4 +37,4 @@ The [PINGEQUA Companion integration](Scout-Companion) and [migration procedure](
 
 ## Verification limits
 
-Automated tests and emulated package/image checks do not prove physical RF reception or eliminate every possible long-drive freeze. [Performance and diagnostics](Performance-and-diagnostics) explains the measurements, recording safeguards and remaining physical acceptance checks. Screenshots use rendered sample data. Publication status, physical acceptance and upstream RaspyJack merge status must be checked separately.
+Automated tests and package checks do not prove physical RF reception or eliminate every possible long-drive freeze. The affected DIY ALFA/Panda 6 GHz reports have not been reproduced on the reporters' hardware and OS images; availability diagnostics help establish the missing driver, firmware and regulatory evidence. [Performance and diagnostics](Performance-and-diagnostics) explains the measurements, recording safeguards and remaining physical acceptance checks. Screenshots use rendered sample data. Publication status, physical acceptance and upstream RaspyJack merge status must be checked separately.

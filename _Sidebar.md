@@ -1,6 +1,7 @@
-**Quartermaster 1.5.12**
+**Quartermaster 1.5.13**
 
 - [[Home]]
+- [[What changed in 1.5.13|Release-1.5.13]]
 - [[What changed in 1.5.12|Release-1.5.12]]
 - [[What changed in 1.5.11|Release-1.5.11]]
 - [[What changed in 1.5.9|Release-1.5.9]]
@@ -22,6 +23,7 @@
 - [[First drive and controls|First-drive-and-controls]]
 - [[Radios and nodes|Radios-and-nodes]]
 - [[Wi-Fi adapters and band choices|Wi-Fi-adapters]]
+- [[6 GHz availability on Linux|6-GHz-availability]]
 - [[Channel sharing and priority|Channel-priority]]
 - [[Getting the most networks|Getting-the-most-networks]]
 - [[Nodes: flashing, roles and pairing|Nodes]]
@@ -63,6 +65,6 @@
 
 - [[Scout GPIO protocol|Scout-GPIO-Protocol]]
 - [[Factory GPIO identification trial|Scout-GPIO-Trial]]
-- [[Pingequa Companion candidate|Scout-Companion]]
+- [[Pingequa Companion integration|Scout-Companion]]
 
 - [[Companion migration limits|Scout-Companion-Migration]]

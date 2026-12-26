@@ -114,7 +114,7 @@ For an explicit full-band hardware check, stop Wardrive or Recon and choose
 It uses the All USB policy and automatic monitor selection for that session without replacing the saved
 **All adapters listen**, **Monitor adapter**, **Listen pattern**, or radio enable/disable preferences.
 
-![The USB monitor selector includes an explicit Debug all USB choice](https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.12/docs/screens/settings-monitor-debug.png)
+![The USB monitor selector includes an explicit Debug all USB choice](https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.13/docs/screens/settings-monitor-debug.png)
 
 Each eligible external USB radio independently visits all its kernel-enabled frequencies. Unlike normal
 All USB, this diagnostic mode does not divide the channel list between adapters. A tri-band radio can test

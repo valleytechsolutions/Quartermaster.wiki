@@ -2,7 +2,7 @@ This page is for the M5Stack CardputerZero. If your CardputerZero opens to its h
 
 Building a Raspberry Pi handheld instead? The DIY version is installed another way. See [[DIY Raspberry Pi|DIY-Raspberry-Pi]].
 
-This wiki covers Quartermaster 1.5.12. [Check your version](#check-your-version-and-updates) after installing. The official stock listing is **WARD**; the [GitHub release](https://github.com/valleytechsolutions/Quartermaster/releases/tag/v1.5.12) provides the CardputerZero 1.5.12 package and checksums. See [release availability and validation](Release-1.5.12) for stock and Gh0st OS catalog status.
+This wiki covers Quartermaster 1.5.13. [Check your version](#check-your-version-and-updates) after installing. The official stock listing is **WARD**; the [GitHub release](https://github.com/valleytechsolutions/Quartermaster/releases/tag/v1.5.13) provides the CardputerZero 1.5.13 package and checksums. See [release availability and validation](Release-1.5.13) for stock and Gh0st OS catalog status.
 
 ## Install from the AppStore (easiest)
 
@@ -25,12 +25,12 @@ New versions reach GitHub first, and the AppStore after a review. To get the new
 3. Paste this command and press **Enter**. Type your password if it asks for it.
 
 ```sh
-(cd "$(mktemp -d)" && chmod 755 . && wget -q https://github.com/valleytechsolutions/Quartermaster/releases/download/v1.5.12/quartermaster.deb https://github.com/valleytechsolutions/Quartermaster/releases/download/v1.5.12/SHA256SUMS && sha256sum --check --ignore-missing SHA256SUMS && sudo apt install -y --no-remove "$PWD/quartermaster.deb")
+(cd "$(mktemp -d)" && chmod 755 . && wget -q https://github.com/valleytechsolutions/Quartermaster/releases/download/v1.5.13/quartermaster.deb https://github.com/valleytechsolutions/Quartermaster/releases/download/v1.5.13/SHA256SUMS && sha256sum --check --ignore-missing SHA256SUMS && sudo apt install -y --no-remove "$PWD/quartermaster.deb")
 ```
 
 The same command also updates Quartermaster.
 
-This command is only for the CardputerZero. It downloads the CardputerZero 1.5.12 package into a new temporary folder and checks the published SHA-256 before installation. Never run it on a Raspberry Pi.
+This command is only for the CardputerZero. It downloads the CardputerZero 1.5.13 package into a new temporary folder and checks the published SHA-256 before installation. Never run it on a Raspberry Pi.
 
 **Earlier release:** [CardputerZero 1.5.9 and its checksums](https://github.com/valleytechsolutions/Quartermaster/releases/tag/v1.5.9) remain available on GitHub. Before any reinstall or rollback, save a copy of your logs and settings. Accessory profiles remain optional. Returning ordinary accessory settings to **Standard** does not remove the separate Scout boot setup; use its [guarded disable procedure](Scout-GPIO-Flow#updates-and-disabling-the-host-setup) if it was enabled.
 
@@ -64,7 +64,7 @@ Next, [[record your first drive|First-drive-and-controls]].
 
 ```sh
 sudo apt update
-(cd "$(mktemp -d)" && chmod 755 . && curl -fLO https://github.com/valleytechsolutions/Quartermaster/releases/download/v1.5.12/quartermaster.deb && curl -fLO https://github.com/valleytechsolutions/Quartermaster/releases/download/v1.5.12/SHA256SUMS && sha256sum --check --ignore-missing SHA256SUMS && sudo apt install --no-remove "$PWD/quartermaster.deb")
+(cd "$(mktemp -d)" && chmod 755 . && curl -fLO https://github.com/valleytechsolutions/Quartermaster/releases/download/v1.5.13/quartermaster.deb && curl -fLO https://github.com/valleytechsolutions/Quartermaster/releases/download/v1.5.13/SHA256SUMS && sha256sum --check --ignore-missing SHA256SUMS && sudo apt install --no-remove "$PWD/quartermaster.deb")
 ```
 
 If you downloaded the file on a computer, copy `quartermaster.deb` to your home folder on the CardputerZero and run `sudo apt install "$HOME/quartermaster.deb"` there. After a first install, restart once so your device permissions take effect. Open **Quartermaster** from Home. You can check the installed version in Terminal with `dpkg-query -W quartermaster`.
@@ -142,3 +142,10 @@ The CardputerZero can flash the detached Scout itself using a USB data cable. A 
 ## Kali startup troubleshooting
 
 If the launcher spins or a terminal reports a framebuffer ioctl buffer error, read [Kali framebuffer startup](Kali-framebuffer-startup). The correction is in the application display initialization. It does not require reflashing the OS, renaming framebuffer devices, or changing Scout/GPS settings. Physical Kali acceptance remains separate from software tests.
+
+
+## What the 1.5.13 update preserves
+
+Use the package for your platform. An ordinary package upgrade retains saved settings, recordings and upload credentials, including your Channel priority and Monitor selection. It does not flash nodes, migrate Scout firmware or change the host's Wi-Fi country. Scout's experimental Companion migration remains a separate CardputerZero-only procedure.
+
+If a tri-band adapter is detected but 6 GHz is unavailable, open Hardware or Performance and follow the [6 GHz availability guide](6-GHz-availability). Linux driver and country restrictions are separate from Quartermaster's Country setting. Updating the application does not itself make disabled channels usable.

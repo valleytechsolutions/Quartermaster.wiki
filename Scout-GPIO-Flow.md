@@ -71,7 +71,7 @@ not Windows PowerShell commands.
    close Quartermaster. Power the host fully off before detaching Scout. Leave the cap detached for setup
    and USB flashing, then boot the CardputerZero normally with Quartermaster closed.
 2. If a previous one-boot trial is staged, use its owning helper's
-   [cleanup procedure](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.12/docs/Scout-GPIO-Trial.md#end-the-trial-and-remove-its-files) and boot normally first.
+   [cleanup procedure](Scout-GPIO-Trial#end-the-trial-and-remove-its-files) and boot normally first.
    Persistent setup refuses an existing `tryboot.txt`, `autoboot.txt`, active trial UART or unowned Scout files.
    Do not delete these files by hand to bypass that refusal.
 3. Run the read-only preflight on the CardputerZero:
@@ -168,10 +168,10 @@ and a generic ESP32-C5 is not renamed or treated as a Scout merely because it us
 These screens are rendered examples with sample identities and counters, not photographs from a wardrive:
 
 <p>
-  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.12/docs/screens/scout-connect.png" width="320" alt="Scout top-connector page with an explicit Connect C5 action and separate GPS state">
-  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.12/docs/screens/scout-managed-nodes.png" width="320" alt="My nodes includes the identified Scout without a duplicate connector entry">
-  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.12/docs/screens/scout-scanner.png" width="320" alt="Scout node details show Scanner role and saved band preference">
-  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.12/docs/screens/scout-link.png" width="320" alt="Scout GPIO link shows cached queue counters and observation timing status">
+  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.13/docs/screens/scout-connect.png" width="320" alt="Scout top-connector page with an explicit Connect C5 action and separate GPS state">
+  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.13/docs/screens/scout-managed-nodes.png" width="320" alt="My nodes includes the identified Scout without a duplicate connector entry">
+  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.13/docs/screens/scout-scanner.png" width="320" alt="Scout node details show Scanner role and saved band preference">
+  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.13/docs/screens/scout-link.png" width="320" alt="Scout GPIO link shows cached queue counters and observation timing status">
 </p>
 
 - **Disconnected** means the saved node has no live connection. It does not prove that the cap is absent.
@@ -299,8 +299,8 @@ requires recovery before another attempt in the same app session.
 These rendered examples show the interrupted link and the explicit recovery action:
 
 <p>
-  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.12/docs/screens/scout-interrupted.png" width="320" alt="Scout GPIO link retains its last verified counters and shows a serial write timeout">
-  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.12/docs/screens/scout-recover.png" width="320" alt="Recover C5 is available after saving, with GPS shown independently">
+  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.13/docs/screens/scout-interrupted.png" width="320" alt="Scout GPIO link retains its last verified counters and shows a serial write timeout">
+  <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.13/docs/screens/scout-recover.png" width="320" alt="Recover C5 is available after saving, with GPS shown independently">
 </p>
 
 **Last fault** distinguishes serial write/reply failures, rejected replies, host checks and the session limit.
@@ -348,12 +348,12 @@ Use the prepared host's recovery/rollback procedure. A full host power-off must 
 a software shutdown alone is not a cap power-cycle. Keep Scout USB disconnected while seated. Use
 [the persistent setup's disable procedure](#updates-and-disabling-the-host-setup) to restore its saved boot
 configuration. The original factory trial has its own
-[one-boot rollback](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.12/docs/Scout-GPIO-Trial.md#end-the-trial-and-remove-its-files). Do not remove kernel drivers or
+[one-boot rollback](Scout-GPIO-Trial#end-the-trial-and-remove-its-files). Do not remove kernel drivers or
 change the display/GPS pin routing live.
 
 ## Developer implementation and builds
 
-The [GPIO transport reference](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.12/docs/Scout-GPIO-Protocol.md) documents frame sizes, sequence and lease behavior,
+The [GPIO transport reference](Scout-GPIO-Protocol) documents frame sizes, sequence and lease behavior,
 native-record timing, source ownership and offline tests for other firmware developers. It is an experimental
 protocol contract, not a promise of compatibility with the factory firmware or another project's ESP-NOW frames.
 
@@ -381,7 +381,7 @@ unchanged additions on exit. Existing SDK files must match the reviewed inputs; 
 are preserved and make the build fail. These inputs affect this GPIO build only.
 
 The GPIO CI check retains the exact hardware-tested binary and verifies rebuilt executable/data content
-against its [build-only ELF reference](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.12/firmware/quartermaster-node/reference/README.md). It validates image
+against its [build-only ELF reference](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.13/firmware/quartermaster-node/reference/README.md). It validates image
 integrity, effective SDK settings and program-load bytes. Host-dependent diagnostic ELF identity can differ
 only through the four reviewed, non-loaded debug sections; the result reports `exact_match: false` explicitly.
 That identity is visible in diagnostic output. An accepted runtime-equivalent rebuild does not replace the

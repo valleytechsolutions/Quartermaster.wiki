@@ -1,10 +1,12 @@
 # Build a DIY Quartermaster
 
-Quartermaster 1.5.12 coordinates eligible USB radios and supported native nodes across all three [Channel priority choices](Channel-priority). Auto scans full assigned shares; popular choices revisit learned channels within those shares. Radio tuning and shared scans use one owner per USB radio. Temporary handoff failures can retry after confirmed cleanup and a stable inventory, with bounded progress shown in Diagnostics. Saved upload batches continue after one Upload press.
+This guide covers Quartermaster 1.5.13 for Waveshare DIY Raspberry Pi handhelds. The update reduces long-drive memory retention and display stalls, preserves final per-visit summary counts, and corrects aircraft upload requests and receipt handling. Controlled USB radios and supported nodes share all eligible bands across the three [Channel priority choices](Channel-priority), while internal Wi-Fi scans independently with its overlap reported separately. Auto scans full assigned shares; popular choices revisit learned channels within those shares, with a learned 5 GHz focus and bounded optional All USB monitor dwell. Radio tuning and shared scans use one owner per USB radio.
+
+New [Wi-Fi availability diagnostics](6-GHz-availability) show whether Linux has enabled or disabled 6 GHz, the OS Wi-Fi country and the source of those rules. The OS country is separate from Quartermaster's Country setting. These checks do not change the country, driver, scan plan or NetworkManager state. Enabled channels are not proof of reception.
 
 Both Waveshare displays keep their compact list menus, live Wi-Fi and Bluetooth totals, detailed views and alerts. Saved settings are preserved, Auto remains the default selection, and USB Monitor remains Off by default. Native wireless coordination requires matching candidate hub and leaf firmware and fresh receipts; older wireless nodes remain independent. CardputerZero Scout GPIO support is not included in DIY. The DIY images remain prereleases while physical display and hardware acceptance continues. Interface language packs and native HackRF reception retain their acceptance limits.
 
-This guide is for the DIY version of Quartermaster, which runs on a Raspberry Pi with a Waveshare LCD HAT. If you have an M5Stack CardputerZero, you need the other version: install it from the CardputerZero AppStore (share code **WARD**), and follow the [README](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.12/README.md) and the [user guide](Home). To tell the two versions apart, see [How the DIY version differs from the CardputerZero](#how-the-diy-version-differs-from-the-cardputerzero).
+This guide is for the DIY version of Quartermaster, which runs on a Raspberry Pi with a Waveshare LCD HAT. If you have an M5Stack CardputerZero, you need the other version: install it from the CardputerZero AppStore (share code **WARD**), and follow the [README](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.13/README.md) and the [user guide](Home). To tell the two versions apart, see [How the DIY version differs from the CardputerZero](#how-the-diy-version-differs-from-the-cardputerzero).
 
 To build one, you need a Raspberry Pi, one of the two Waveshare joystick HATs that Raspyjack uses, and a GPS. Quartermaster installs on Raspberry Pi OS. If you already use Raspyjack, you can keep its SD card as it is and put Quartermaster on a second card. Then you switch between the two by changing the card.
 
@@ -61,20 +63,20 @@ The optional HG board profile is experimental; physical hardware acceptance is p
 Each Raspberry Pi release has two ready SD card images, one for each HAT. They boot straight into Quartermaster. You do not need to type any commands.
 
 1. Install [Raspberry Pi Imager](https://www.raspberrypi.com/software/) on your computer. Use the newest version.
-2. Download [quartermaster.rpi-imager-manifest](https://github.com/valleytechsolutions/Quartermaster/releases/download/pi-v1.5.12/quartermaster.rpi-imager-manifest) and open it. It is a small file that tells Imager where the two images are. Imager starts with the Quartermaster images in its list.
+2. Download [quartermaster.rpi-imager-manifest](https://github.com/valleytechsolutions/Quartermaster/releases/download/pi-v1.5.13/quartermaster.rpi-imager-manifest) and open it. It is a small file that tells Imager where the two images are. Imager starts with the Quartermaster images in its list.
 
    If opening the file does not start Imager, open Imager yourself. Click **App Options**, then **Edit** beside **Content Repository**. Choose **Use custom file**, pick the file you downloaded and click **Apply & Restart**.
 3. Choose your Pi model and click **Next**.
-4. Click **Quartermaster 1.5.12**, choose the image for your HAT and click **Next**. Imager downloads the image for you.
+4. Click **Quartermaster 1.5.13**, choose the image for your HAT and click **Next**. Imager downloads the image for you.
 
 | Your HAT | Image to choose |
 | --- | --- |
-| 1.44inch HAT (128×128) | Quartermaster 1.5.12 for the Waveshare 1.44inch LCD HAT (128×128) |
-| 1.3inch HAT (240×240) | Quartermaster 1.5.12 for the Waveshare 1.3inch LCD HAT (240×240) |
+| 1.44inch HAT (128×128) | Quartermaster 1.5.13 for the Waveshare 1.44inch LCD HAT (128×128) |
+| 1.3inch HAT (240×240) | Quartermaster 1.5.13 for the Waveshare 1.3inch LCD HAT (240×240) |
 
 5. Choose your microSD card and click **Next**. Use one of 8 GB or more.
 6. Imager shows its set-up pages one after another. Go through them with **Next**. You can leave a page empty, except **Localisation**: there **Next** works only after you choose a city. We recommend filling in two pages.
-   - **Localisation**: choose your capital city. This sets your Wi-Fi country, so the Pi scans every Wi-Fi channel your country allows.
+   - **Localisation**: choose a city in the country where the Pi will operate. This sets its Wi-Fi country. Available channels still depend on the adapter, driver and firmware.
    - **Wi-Fi**: enter your network if you want to log in to the Pi over your network. Imager may fill in the network your computer uses, and it fills in both password boxes too. A Zero W, Zero 2 W or 3B can only join a 2.4 GHz network, so if your router has a separate 5 GHz name, type the 2.4 GHz name instead. If the network for the Pi has a different password, clear both password boxes and type its password in each.
 
    A username and password set on the **User** page replace the default login below. On the last page, **Remote access**, you can click **Next** without changing anything, because SSH is already on. If you choose public-key authentication there, fill in the **User** page too. Otherwise the login is named after your computer account, has no password and cannot use `sudo`.
@@ -112,9 +114,9 @@ The real folders are in `/var/lib/quartermaster/quartermaster/`. Any user in the
 ### Good to know
 
 - **Wrong HAT?** Put the card in your computer. Windows may then show another drive from the card and offer to format it. Click **Cancel**, because formatting it erases Quartermaster. Then open the drive called **bootfs**, and open `quartermaster.txt` in a text editor. Change the last line to `display=st7735-128` for the 1.44inch HAT or `display=st7789-240` for the 1.3inch HAT. Save it, then put the card back in the Pi.
-- **Wi-Fi country.** Wi-Fi and Bluetooth are switched on from the first start, so scanning works right away. The image does not choose a country for you. Until you set yours, Wi-Fi keeps to the channels that are allowed everywhere, which leaves out 6 GHz and a few other channels. Set it on Imager's **Localisation** page in step 6, or log in and run `sudo raspi-config nonint do_wifi_country US` with your own two-letter country code in place of `US`. The Pi reminds you at each login until a country is set.
+- **Wi-Fi country.** Wi-Fi and Bluetooth are enabled from the first start. The image does not choose a country for you. An unset country can leave some channels unavailable; a self-managed radio may apply its own regulatory domain. Set the actual country on Imager's **Localisation** page in step 6, or log in and run `sudo raspi-config nonint do_wifi_country US` with your own two-letter country code in place of `US`. The Pi reminds you at each login until a country is set. Then check **Settings > Diagnostics > Wi-Fi availability** to see which channels Linux enables for each radio. Setting the country does not guarantee reception.
 - Quartermaster runs under its own built-in `_quartermaster` account, which has no password and cannot log in. It starts the same way whichever login user you have.
-- **Flashing an image file yourself.** Each [Pi release](https://github.com/valleytechsolutions/Quartermaster/releases/tag/pi-v1.5.12) also has the two image files under **Assets**, each named after its HAT: `quartermaster-pi-1.5.12-waveshare-1.44inch-lcd-hat.img.xz` and `quartermaster-pi-1.5.12-waveshare-1.3inch-lcd-hat.img.xz`. Write one with **Use custom** in Imager or with balenaEtcher. Neither needs the file unpacked. Some other tools, such as Win32 Disk Imager, need it unpacked first. Raspberry Pi Imager 2 shows no set-up pages for a file chosen this way, so the card starts with the default login and without your Wi-Fi network or country. Set the country as shown above, and join a network from the Pi with `sudo nmtui`, as **The Pi never shows up on the network** under [Troubleshooting](#troubleshooting) shows.
+- **Flashing an image file yourself.** Each [Pi release](https://github.com/valleytechsolutions/Quartermaster/releases/tag/pi-v1.5.13) also has the two image files under **Assets**, each named after its HAT: `quartermaster-pi-1.5.13-waveshare-1.44inch-lcd-hat.img.xz` and `quartermaster-pi-1.5.13-waveshare-1.3inch-lcd-hat.img.xz`. Write one with **Use custom** in Imager or with balenaEtcher. Neither needs the file unpacked. Some other tools, such as Win32 Disk Imager, need it unpacked first. Raspberry Pi Imager 2 shows no set-up pages for a file chosen this way, so the card starts with the default login and without your Wi-Fi network or country. Set the country as shown above, and join a network from the Pi with `sudo nmtui`, as **The Pi never shows up on the network** under [Troubleshooting](#troubleshooting) shows.
 - The images work on the Zero W, Zero 2 W, 3B, 3B+ and 4B. The images of the newest Pi release are rebuilt every month with the latest Raspberry Pi OS updates.
 - **Updating.** To update only Quartermaster, log in and run the commands of step 3 under [Assemble and install manually](#assemble-and-install-manually) on the Pi, then restart the Pi with `sudo reboot`. Skip steps 4 and 5 there, because the image has already done them. Step 3 fetches the version this guide is for, and the guide of each Pi release has the commands for its own version. The package does not change what the image set up. So on a card that was flashed with an image older than 1.2.9, your login can still read only `~/quartermaster/logs` after the update. To read `~/quartermaster/recon` and `~/quartermaster/aircraft` too, flash the newest image. On a card flashed with an image older than 1.5.0, your login cannot read `~/quartermaster/listen`, and the newest image opens it too.
 - **Flashing the newest image.** Flashing erases the card. Before you flash, copy all four folders, `logs`, `recon`, `aircraft` and `listen`, to your computer, as [Log in](#log-in) shows. On a card that was flashed with an image older than 1.2.9, your login cannot read `recon` and `aircraft` yet, and on one older than 1.5.0 it cannot read `listen`. So log in first and type `sudo chmod -R g+rX ~/quartermaster/recon ~/quartermaster/aircraft ~/quartermaster/listen` on the Pi. If the Pi says that one of them does not exist, there is nothing in it to copy. Your settings and upload keys are erased too, so set them again after flashing. After flashing, the Pi has new SSH keys and your computer may refuse to connect. Type `ssh-keygen -R quartermaster.local` on your computer once, then connect again. If you connect with another name or with the Pi's address, type that in place of `quartermaster.local`, for example `ssh-keygen -R 192.168.1.23`.
@@ -128,18 +130,18 @@ Use the steps below instead if you want to install Quartermaster on a card you a
 
 1. With the Pi powered off, align pin 1 and seat the HAT on the GPIO header. Plug in the GPS. On a Zero use the micro-USB port marked **USB** for data and **PWR IN** for power.
 2. For a new build, write Raspberry Pi OS Lite (Trixie) to the microSD. Zero 2 W, 3B, 3B+ and 4B can use 32-bit or 64-bit. The original Zero W needs 32-bit. RaspyJack's DIY guide uses the 32-bit edition. In Raspberry Pi Imager, set a username, a network and SSH. If your existing build runs Raspberry Pi OS Bookworm with the standard Raspberry Pi repositories, you can install on that card starting at step 3.
-3. Boot the Pi and log in over SSH with the user you set in Imager, as [Log in](#log-in) shows. Then run these commands on the Pi. The first one makes a folder for this version and moves into it. The others download the installer and its checksum from the release [Quartermaster 1.5.12 DIY for Raspberry Pi](https://github.com/valleytechsolutions/Quartermaster/releases/tag/pi-v1.5.12) into that folder and install it. Each version gets its own folder, so the files of an older version are never checked or installed by mistake.
+3. Boot the Pi and log in over SSH with the user you set in Imager, as [Log in](#log-in) shows. Then run these commands on the Pi. The first one makes a folder for this version and moves into it. The others download the installer and its checksum from the release [Quartermaster 1.5.13 DIY for Raspberry Pi](https://github.com/valleytechsolutions/Quartermaster/releases/tag/pi-v1.5.13) into that folder and install it. Each version gets its own folder, so the files of an older version are never checked or installed by mistake.
 
 ```sh
-mkdir -p ~/quartermaster-pi-1.5.12 && cd ~/quartermaster-pi-1.5.12
-release=https://github.com/valleytechsolutions/Quartermaster/releases/download/pi-v1.5.12
-wget "$release/quartermaster-pi_1.5.12_all.deb" "$release/SHA256SUMS"
+mkdir -p ~/quartermaster-pi-1.5.13 && cd ~/quartermaster-pi-1.5.13
+release=https://github.com/valleytechsolutions/Quartermaster/releases/download/pi-v1.5.13
+wget "$release/quartermaster-pi_1.5.13_all.deb" "$release/SHA256SUMS"
 sudo apt update
 sudo raspi-config nonint do_spi 0
-sha256sum --check SHA256SUMS && sudo apt install ./quartermaster-pi_1.5.12_all.deb
+sha256sum --check SHA256SUMS && sudo apt install ./quartermaster-pi_1.5.13_all.deb
 ```
 
-Check that the checksum command reports `OK` before installing. To build the same version from source, check out `pi-v1.5.12` and run `python3 tools/build_deb.py --target pi` on Raspberry Pi OS or Debian Trixie. The Pi package is written to `build/`. Use that path for the install command.
+Check that the checksum command reports `OK` before installing. To build the same version from source, check out `pi-v1.5.13` and run `python3 tools/build_deb.py --target pi` on Raspberry Pi OS or Debian Trixie. The Pi package is written to `build/`. Use that path for the install command.
 
 4. The installed display setting is for the 1.44inch HAT. For the **1.3inch HAT**, choose its setting before you restart.
 
@@ -227,115 +229,115 @@ These pictures show the main DIY screens on both HATs. The 1.44inch HAT is on th
 
 | Waveshare 1.44inch LCD HAT | Waveshare 1.3inch LCD HAT |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.12/docs/screens/diy/128/menu.png" width="256" alt="The 1.44inch HAT shows a compact menu list with Wardrive selected and 3 radios below"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.12/docs/screens/diy/240/menu.png" width="240" alt="The 1.3inch HAT shows a compact menu list with Wardrive selected and 3 radios below"> |
+| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.13/docs/screens/diy/128/menu.png" width="256" alt="The 1.44inch HAT shows a compact menu list with Wardrive selected and 3 radios below"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.13/docs/screens/diy/240/menu.png" width="240" alt="The 1.3inch HAT shows a compact menu list with Wardrive selected and 3 radios below"> |
 
 **A wardrive.** This wardrive is 26 minutes in and has a GPS fix. It has found 412 Wi-Fi networks and 187 Bluetooth devices, so **Total found** is 599. These are the same tracked unique counters used by the shared wardrive engine; repeated observations and extra log rows do not increase the combined total. Aircraft and mesh counts stay separate. The DIY main view omits the network-name ticker and per-band count row so the totals remain readable. **OK** asks whether to stop it, holding **K3** opens its actions, and **K2** goes back to the menu while it keeps running. **Pan details** retains the detailed network list, band counts and recording-row count. LoRa-only wardrives show mesh-node and packet totals instead.
 
 | Waveshare 1.44inch LCD HAT | Waveshare 1.3inch LCD HAT |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.12/docs/screens/diy/128/wardrive.png" width="256" alt="A wardrive on the 1.44inch HAT: GPS fix, 412 Wi-Fi networks, 187 Bluetooth devices and 599 total found"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.12/docs/screens/diy/240/wardrive.png" width="240" alt="A wardrive on the 1.3inch HAT: GPS fix, 412 Wi-Fi networks, 187 Bluetooth devices and 599 total found"> |
+| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.13/docs/screens/diy/128/wardrive.png" width="256" alt="A wardrive on the 1.44inch HAT: GPS fix, 412 Wi-Fi networks, 187 Bluetooth devices and 599 total found"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.13/docs/screens/diy/240/wardrive.png" width="240" alt="A wardrive on the 1.3inch HAT: GPS fix, 412 Wi-Fi networks, 187 Bluetooth devices and 599 total found"> |
 
 **The actions of a wardrive.** Hold **K3** to open this list. **Filter: All** changes which devices the detailed list shows, without changing the main totals. **Alerts** lists the alerts of this wardrive. **Pan details** shows the shared detailed screen, including the network list. Move to one and press **OK**, or press **K2** to close the list.
 
 | Waveshare 1.44inch LCD HAT | Waveshare 1.3inch LCD HAT |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.12/docs/screens/diy/128/actions.png" width="256" alt="The K3 list during a wardrive on the 1.44inch HAT: Filter: All, Alerts and Pan details"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.12/docs/screens/diy/240/actions.png" width="240" alt="The K3 list during a wardrive on the 1.3inch HAT: Filter: All, Alerts and Pan details"> |
+| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.13/docs/screens/diy/128/actions.png" width="256" alt="The K3 list during a wardrive on the 1.44inch HAT: Filter: All, Alerts and Pan details"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.13/docs/screens/diy/240/actions.png" width="240" alt="The K3 list during a wardrive on the 1.3inch HAT: Filter: All, Alerts and Pan details"> |
 
 **Stopping, with Stop + save.** **OK** on a wardrive asks this question, with **Stop + save** chosen. It says what that choice does: the log is saved and sent to your upload sites. Press **OK** to do it, or **K2** to keep driving.
 
 | Waveshare 1.44inch LCD HAT | Waveshare 1.3inch LCD HAT |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.12/docs/screens/diy/128/stop.png" width="256" alt="The stop question on the 1.44inch HAT with Stop + save chosen: the log is saved and sent to your upload sites"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.12/docs/screens/diy/240/stop.png" width="240" alt="The stop question on the 1.3inch HAT with Stop + save chosen: the log is saved and sent to your upload sites"> |
+| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.13/docs/screens/diy/128/stop.png" width="256" alt="The stop question on the 1.44inch HAT with Stop + save chosen: the log is saved and sent to your upload sites"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.13/docs/screens/diy/240/stop.png" width="240" alt="The stop question on the 1.3inch HAT with Stop + save chosen: the log is saved and sent to your upload sites"> |
 
 **Stopping, with Stop, don't save.** Move the joystick right on the stop question to get this red choice. The wardrive stops and is thrown away, but Quartermaster asks once more first.
 
 | Waveshare 1.44inch LCD HAT | Waveshare 1.3inch LCD HAT |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.12/docs/screens/diy/128/stop-no-save.png" width="256" alt="The stop question on the 1.44inch HAT with Stop, don't save chosen in red: the wardrive stops and is thrown away, after one more question"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.12/docs/screens/diy/240/stop-no-save.png" width="240" alt="The stop question on the 1.3inch HAT with Stop, don't save chosen in red: the wardrive stops and is thrown away, after one more question"> |
+| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.13/docs/screens/diy/128/stop-no-save.png" width="256" alt="The stop question on the 1.44inch HAT with Stop, don't save chosen in red: the wardrive stops and is thrown away, after one more question"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.13/docs/screens/diy/240/stop-no-save.png" width="240" alt="The stop question on the 1.3inch HAT with Stop, don't save chosen in red: the wardrive stops and is thrown away, after one more question"> |
 
 **A drive alert.** A box at the bottom says what the wardrive found, here a Flock camera. Hold **K3** and choose **Dismiss alert** to hide it, or **Quiet 10 min** to stop alert boxes and tones for 10 minutes.
 
 | Waveshare 1.44inch LCD HAT | Waveshare 1.3inch LCD HAT |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.12/docs/screens/diy/128/alert.png" width="256" alt="A wardrive on the 1.44inch HAT with an alert box at the bottom that says Flock camera"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.12/docs/screens/diy/240/alert.png" width="240" alt="A wardrive on the 1.3inch HAT with an alert box at the bottom that says Flock camera"> |
+| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.13/docs/screens/diy/128/alert.png" width="256" alt="A wardrive on the 1.44inch HAT with an alert box at the bottom that says Flock camera"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.13/docs/screens/diy/240/alert.png" width="240" alt="A wardrive on the 1.3inch HAT with an alert box at the bottom that says Flock camera"> |
 
 **Hardware.** This screen shows one device at a time. Here it shows the GPS, which is card 4 of 5. It is a CP210x USB GPS on `/dev/ttyUSB0` with a fix. **HDOP 0.8** says how exact the fix is, and a lower number is better. Under it are the position and the number of satellites, 14. Move the joystick up or down for the other devices.
 
 | Waveshare 1.44inch LCD HAT | Waveshare 1.3inch LCD HAT |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.12/docs/screens/diy/128/hardware.png" width="256" alt="The Hardware screen on the 1.44inch HAT on its GPS card, 4 of 5: a CP210x USB GPS on /dev/ttyUSB0 with a fix, HDOP 0.8 and 14 satellites"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.12/docs/screens/diy/240/hardware.png" width="240" alt="The Hardware screen on the 1.3inch HAT on its GPS card, 4 of 5: a CP210x USB GPS on /dev/ttyUSB0 with a fix, HDOP 0.8 and 14 satellites"> |
+| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.13/docs/screens/diy/128/hardware.png" width="256" alt="The Hardware screen on the 1.44inch HAT on its GPS card, 4 of 5: a CP210x USB GPS on /dev/ttyUSB0 with a fix, HDOP 0.8 and 14 satellites"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.13/docs/screens/diy/240/hardware.png" width="240" alt="The Hardware screen on the 1.3inch HAT on its GPS card, 4 of 5: a CP210x USB GPS on /dev/ttyUSB0 with a fix, HDOP 0.8 and 14 satellites"> |
 
 **Settings.** This screen shows one setting at a time. This is the first one, **Wi-Fi adapters**, set to **All**, in the section **SCANNING**. The line under it says what it does. Move up or down for the other settings. Move left or right, or press **OK**, to change it.
 
 | Waveshare 1.44inch LCD HAT | Waveshare 1.3inch LCD HAT |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.12/docs/screens/diy/128/settings.png" width="256" alt="Settings on the 1.44inch HAT: Wi-Fi adapters set to All, in the Scanning section, with a line on what it does"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.12/docs/screens/diy/240/settings.png" width="240" alt="Settings on the 1.3inch HAT: Wi-Fi adapters set to All, in the Scanning section, with a line on what it does"> |
+| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.13/docs/screens/diy/128/settings.png" width="256" alt="Settings on the 1.44inch HAT: Wi-Fi adapters set to All, in the Scanning section, with a line on what it does"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.13/docs/screens/diy/240/settings.png" width="240" alt="Settings on the 1.3inch HAT: Wi-Fi adapters set to All, in the Scanning section, with a line on what it does"> |
 
 **Logs.** This screen lists your saved wardrives by date and time, newest first. The line under the list is the size of the one you are on, here 48 KB. **OK** opens it, and **K3** offers **Upload now**.
 
 | Waveshare 1.44inch LCD HAT | Waveshare 1.3inch LCD HAT |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.12/docs/screens/diy/128/logs.png" width="256" alt="The Logs screen on the 1.44inch HAT: saved wardrives by date and time, newest first, and 48 KB for the one chosen"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.12/docs/screens/diy/240/logs.png" width="240" alt="The Logs screen on the 1.3inch HAT: saved wardrives by date and time, newest first, and 48 KB for the one chosen"> |
+| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.13/docs/screens/diy/128/logs.png" width="256" alt="The Logs screen on the 1.44inch HAT: saved wardrives by date and time, newest first, and 48 KB for the one chosen"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.13/docs/screens/diy/240/logs.png" width="240" alt="The Logs screen on the 1.3inch HAT: saved wardrives by date and time, newest first, and 48 KB for the one chosen"> |
 
 **Keys.** **Phone / PC setup** comes first. Under it are the keys of the three upload sites: **WiGLE API name**, **WiGLE API token**, **WDGWars API key** and **Wardrift API key**. Press **OK** on one to open it.
 
 | Waveshare 1.44inch LCD HAT | Waveshare 1.3inch LCD HAT |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.12/docs/screens/diy/128/keys.png" width="256" alt="Keys on the 1.44inch HAT: Phone / PC setup, WiGLE API name, WiGLE API token, WDGWars API key and Wardrift API key"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.12/docs/screens/diy/240/keys.png" width="240" alt="Keys on the 1.3inch HAT: Phone / PC setup, WiGLE API name, WiGLE API token, WDGWars API key and Wardrift API key"> |
+| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.13/docs/screens/diy/128/keys.png" width="256" alt="Keys on the 1.44inch HAT: Phone / PC setup, WiGLE API name, WiGLE API token, WDGWars API key and Wardrift API key"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.13/docs/screens/diy/240/keys.png" width="240" alt="Keys on the 1.3inch HAT: Phone / PC setup, WiGLE API name, WiGLE API token, WDGWars API key and Wardrift API key"> |
 
 **Phone setup.** Scan the QR code with your phone, on the same network as the Pi, and paste your keys into the page that opens. The PIN under the code, here 482913, is new each time. **K3** offers **Address and PIN**, to open the page on a computer. **K2** closes the screen and the page. While the address and PIN show, the first **K2** goes back to the QR code, so press **K2** twice.
 
 | Waveshare 1.44inch LCD HAT | Waveshare 1.3inch LCD HAT |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.12/docs/screens/diy/128/phone-setup.png" width="256" alt="Phone setup on the 1.44inch HAT: a QR code with PIN 482913 under it"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.12/docs/screens/diy/240/phone-setup.png" width="240" alt="Phone setup on the 1.3inch HAT: a QR code with PIN 482913 under it"> |
+| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.13/docs/screens/diy/128/phone-setup.png" width="256" alt="Phone setup on the 1.44inch HAT: a QR code with PIN 482913 under it"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.13/docs/screens/diy/240/phone-setup.png" width="240" alt="Phone setup on the 1.3inch HAT: a QR code with PIN 482913 under it"> |
 
 **Typing on the screen.** This is the text box of **WiGLE API name**, with the keyboard that opens when you hold **K3**. The key typed so far shows as dots. Move to a character, here **a**, and press **OK** to type it. **⌫** deletes a character, **✓** saves, and **K3** closes the keyboard.
 
 | Waveshare 1.44inch LCD HAT | Waveshare 1.3inch LCD HAT |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.12/docs/screens/diy/128/keyboard.png" width="256" alt="The keyboard on the screen of the 1.44inch HAT in the WiGLE API name box: the key typed so far as dots, and the letter a chosen"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.12/docs/screens/diy/240/keyboard.png" width="240" alt="The keyboard on the screen of the 1.3inch HAT in the WiGLE API name box: the key typed so far as dots, and the letter a chosen"> |
+| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.13/docs/screens/diy/128/keyboard.png" width="256" alt="The keyboard on the screen of the 1.44inch HAT in the WiGLE API name box: the key typed so far as dots, and the letter a chosen"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.13/docs/screens/diy/240/keyboard.png" width="240" alt="The keyboard on the screen of the 1.3inch HAT in the WiGLE API name box: the key typed so far as dots, and the letter a chosen"> |
 
 **Stats.** The first page shows WiGLE, WDGWars and Wardrift, each with its main number. The 1.3inch HAT also has room for how much each one grew this week. Move the joystick left or right for the page of each site, or choose a site and press **OK**.
 
 | Waveshare 1.44inch LCD HAT | Waveshare 1.3inch LCD HAT |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.12/docs/screens/diy/128/stats.png" width="256" alt="Stats on the 1.44inch HAT, the first page: WiGLE with 48,211 Wi-Fi, WDGWars with 39,174 found and Wardrift with 41,077 networks"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.12/docs/screens/diy/240/stats.png" width="240" alt="Stats on the 1.3inch HAT, the first page: the three sites with their main numbers and how much each grew this week"> |
+| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.13/docs/screens/diy/128/stats.png" width="256" alt="Stats on the 1.44inch HAT, the first page: WiGLE with 48,211 Wi-Fi, WDGWars with 39,174 found and Wardrift with 41,077 networks"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.13/docs/screens/diy/240/stats.png" width="240" alt="Stats on the 1.3inch HAT, the first page: the three sites with their main numbers and how much each grew this week"> |
 
 **The page of a site.** This is the WiGLE page. At the top are the logo and the main number, 48,211 Wi-Fi networks. Under them is a list with who you are on the site, how much the number grew, your ranks and more numbers. Move the joystick up or down to scroll. **K3** offers **Refresh**.
 
 | Waveshare 1.44inch LCD HAT | Waveshare 1.3inch LCD HAT |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.12/docs/screens/diy/128/stats-wigle.png" width="256" alt="The WiGLE page of Stats on the 1.44inch HAT: 48,211 Wi-Fi networks, then the world rank, the month rank and this month against last month"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.12/docs/screens/diy/240/stats-wigle.png" width="240" alt="The WiGLE page of Stats on the 1.3inch HAT: 48,211 Wi-Fi networks, the ranks, this month against last month and the first three of the six numbers"> |
+| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.13/docs/screens/diy/128/stats-wigle.png" width="256" alt="The WiGLE page of Stats on the 1.44inch HAT: 48,211 Wi-Fi networks, then the world rank, the month rank and this month against last month"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.13/docs/screens/diy/240/stats-wigle.png" width="240" alt="The WiGLE page of Stats on the 1.3inch HAT: 48,211 Wi-Fi networks, the ranks, this month against last month and the first three of the six numbers"> |
 
 **Aircraft.** The list shows the aircraft heard, by callsign, and **QTM412** is chosen. The lines under the list say that it is 7,100 feet high at 262 knots, 8.0 km east of you, and was last heard 2 seconds ago. **OK** shows its details. **K3** offers **Save capture**, **Sort** and **Captures**.
 
 | Waveshare 1.44inch LCD HAT | Waveshare 1.3inch LCD HAT |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.12/docs/screens/diy/128/aircraft.png" width="256" alt="The aircraft viewer on the 1.44inch HAT: callsigns in a list with QTM412 chosen, and its height, speed, distance and direction under the list"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.12/docs/screens/diy/240/aircraft.png" width="240" alt="The aircraft viewer on the 1.3inch HAT: callsigns in a list with QTM412 chosen, and its height, speed, distance and direction under the list"> |
+| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.13/docs/screens/diy/128/aircraft.png" width="256" alt="The aircraft viewer on the 1.44inch HAT: callsigns in a list with QTM412 chosen, and its height, speed, distance and direction under the list"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.13/docs/screens/diy/240/aircraft.png" width="240" alt="The aircraft viewer on the 1.3inch HAT: callsigns in a list with QTM412 chosen, and its height, speed, distance and direction under the list"> |
 
 **One aircraft.** This screen shows the details of QTM412, one item per line: its ICAO code, callsign, squawk, category, heights and more. Move up or down to read it all, and press **OK** for its route.
 
 | Waveshare 1.44inch LCD HAT | Waveshare 1.3inch LCD HAT |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.12/docs/screens/diy/128/aircraft-detail.png" width="256" alt="Aircraft QTM412 on the 1.44inch HAT: its ICAO code, callsign, squawk, category and heights, one per line"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.12/docs/screens/diy/240/aircraft-detail.png" width="240" alt="Aircraft QTM412 on the 1.3inch HAT: its ICAO code, callsign, squawk, category, heights, speed, heading, position and more, one per line"> |
+| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.13/docs/screens/diy/128/aircraft-detail.png" width="256" alt="Aircraft QTM412 on the 1.44inch HAT: its ICAO code, callsign, squawk, category and heights, one per line"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.13/docs/screens/diy/240/aircraft-detail.png" width="240" alt="Aircraft QTM412 on the 1.3inch HAT: its ICAO code, callsign, squawk, category, heights, speed, heading, position and more, one per line"> |
 
 **The track of an aircraft.** These screenshots show a north-up diagram fitted to QTM412's received positions, with a scale bar and first/latest markers. Your GPS position is shown when inside the view. Move the joystick down for the positions heard, and press **K2** to go back.
 
 | Waveshare 1.44inch LCD HAT | Waveshare 1.3inch LCD HAT |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.12/docs/screens/diy/128/aircraft-route.png" width="256" alt="The route of QTM412 on the 1.44inch HAT: its received ground track with a north arrow, scale bar and first/latest markers"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.12/docs/screens/diy/240/aircraft-route.png" width="240" alt="The route of QTM412 on the 1.3inch HAT: its received ground track with a north arrow, scale bar and first/latest markers"> |
+| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.13/docs/screens/diy/128/aircraft-route.png" width="256" alt="The route of QTM412 on the 1.44inch HAT: its received ground track with a north arrow, scale bar and first/latest markers"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.13/docs/screens/diy/240/aircraft-route.png" width="240" alt="The route of QTM412 on the 1.3inch HAT: its received ground track with a north arrow, scale bar and first/latest markers"> |
 
 **Recon.** Recon is running and has flagged four devices: a Flock camera, an Axon body camera, a Ring camera and an AirTag. Recon has no small layout, so you see the left part of the CardputerZero screen. Hold **K3** and choose **Pan details** to look across it.
 
 | Waveshare 1.44inch LCD HAT | Waveshare 1.3inch LCD HAT |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.12/docs/screens/diy/128/recon.png" width="256" alt="Recon on the 1.44inch HAT in the CardputerZero layout: four flagged devices, a Flock camera, an Axon body camera, a Ring camera and an AirTag"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.12/docs/screens/diy/240/recon.png" width="240" alt="Recon on the 1.3inch HAT in the CardputerZero layout: four flagged devices, a Flock camera, an Axon body camera, a Ring camera and an AirTag"> |
+| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.13/docs/screens/diy/128/recon.png" width="256" alt="Recon on the 1.44inch HAT in the CardputerZero layout: four flagged devices, a Flock camera, an Axon body camera, a Ring camera and an AirTag"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.13/docs/screens/diy/240/recon.png" width="240" alt="Recon on the 1.3inch HAT in the CardputerZero layout: four flagged devices, a Flock camera, an Axon body camera, a Ring camera and an AirTag"> |
 
-**About.** This screen shows version 1.5.12 and **Raspberry Pi DIY**, which tells you that this is the DIY version. On a CardputerZero, this screen says "for the CardputerZero" instead. The screenshots below are rendered examples; physical acceptance of the 1.5.12 DIY images remains open. **K3** offers **Tips**, with a few tips on the controls, wardrives, uploads, Stats and Recon. About is the last setting: open **Settings**, move the joystick up once to go round to it, and press **OK**.
+**About.** This screen shows version 1.5.13 and **Raspberry Pi DIY**, which tells you that this is the DIY version. On a CardputerZero, this screen says "for the CardputerZero" instead. The screenshots below are rendered examples; physical display and long-drive hardware acceptance remain separate from the package and image checks. **K3** offers **Tips**, with a few tips on the controls, wardrives, uploads, Stats and Recon. About is the last setting: open **Settings**, move the joystick up once to go round to it, and press **OK**.
 
 | Waveshare 1.44inch LCD HAT | Waveshare 1.3inch LCD HAT |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.12/docs/screens/diy/128/about.png" width="256" alt="The About screen on the 1.44inch HAT: Quartermaster 1.5.12, Raspberry Pi DIY, Valleytech Solutions and GPL-3.0"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.12/docs/screens/diy/240/about.png" width="240" alt="The About screen on the 1.3inch HAT: Quartermaster 1.5.12, Raspberry Pi DIY, Valleytech Solutions and GPL-3.0"> |
+| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.13/docs/screens/diy/128/about.png" width="256" alt="The About screen on the 1.44inch HAT: Quartermaster 1.5.13, Raspberry Pi DIY, Valleytech Solutions and GPL-3.0"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.13/docs/screens/diy/240/about.png" width="240" alt="The About screen on the 1.3inch HAT: Quartermaster 1.5.13, Raspberry Pi DIY, Valleytech Solutions and GPL-3.0"> |
 
 ## Using Quartermaster on the HAT
 
@@ -475,9 +477,9 @@ During a wardrive that listens for aircraft, the viewer shows what the wardrive 
 
 | Waveshare 1.44inch LCD HAT | Waveshare 1.3inch LCD HAT |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.12/docs/screens/diy/128/node-menu.png" width="256" alt="The Node menu on the 1.44inch HAT: My nodes, Flash a node, Biscuit node and JCMK node, and how many nodes there are"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.12/docs/screens/diy/240/node-menu.png" width="240" alt="The Node menu on the 1.3inch HAT: My nodes, Flash a node, Biscuit node and JCMK node, and how many nodes there are"> |
-| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.12/docs/screens/diy/128/nodes.png" width="256" alt="My nodes on the 1.44inch HAT: a new node to add, and a node that scans"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.12/docs/screens/diy/240/nodes.png" width="240" alt="My nodes on the 1.3inch HAT: a new node to add, and a node that scans"> |
-| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.12/docs/screens/diy/128/flashed.png" width="256" alt="Flashing done on the 1.44inch HAT: OK adds the node"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.12/docs/screens/diy/240/flashed.png" width="240" alt="Flashing done on the 1.3inch HAT: OK adds the node"> |
+| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.13/docs/screens/diy/128/node-menu.png" width="256" alt="The Node menu on the 1.44inch HAT: My nodes, Flash a node, Biscuit node and JCMK node, and how many nodes there are"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.13/docs/screens/diy/240/node-menu.png" width="240" alt="The Node menu on the 1.3inch HAT: My nodes, Flash a node, Biscuit node and JCMK node, and how many nodes there are"> |
+| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.13/docs/screens/diy/128/nodes.png" width="256" alt="My nodes on the 1.44inch HAT: a new node to add, and a node that scans"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.13/docs/screens/diy/240/nodes.png" width="240" alt="My nodes on the 1.3inch HAT: a new node to add, and a node that scans"> |
+| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.13/docs/screens/diy/128/flashed.png" width="256" alt="Flashing done on the 1.44inch HAT: OK adds the node"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.13/docs/screens/diy/240/flashed.png" width="240" alt="Flashing done on the 1.3inch HAT: OK adds the node"> |
 
 ### Biscuit node
 
@@ -492,7 +494,7 @@ With a 6 GHz USB Wi-Fi adapter, the Pi can be the 6 GHz node of a Biscuit, Biscu
 
 | Waveshare 1.44inch LCD HAT | Waveshare 1.3inch LCD HAT |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.12/docs/screens/diy/128/biscuit.png" width="256" alt="Biscuit Node on the 1.44inch HAT before the node is started: what to do, with the Biscuit Shop logo"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.12/docs/screens/diy/240/biscuit.png" width="240" alt="Biscuit Node on the 1.3inch HAT before the node is started: what to do, and what the node reports as"> |
+| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.13/docs/screens/diy/128/biscuit.png" width="256" alt="Biscuit Node on the 1.44inch HAT before the node is started: what to do, with the Biscuit Shop logo"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.13/docs/screens/diy/240/biscuit.png" width="240" alt="Biscuit Node on the 1.3inch HAT before the node is started: what to do, and what the node reports as"> |
 
 ### JCMK node
 
@@ -507,8 +509,8 @@ With a 6 GHz USB Wi-Fi adapter, the Pi can be the 6 GHz node of JustCallMeKoko's
 
 | Waveshare 1.44inch LCD HAT | Waveshare 1.3inch LCD HAT |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.12/docs/screens/diy/128/jcmk-pairing.png" width="256" alt="JCMK Node on the 1.44inch HAT listing two cores to pick from"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.12/docs/screens/diy/240/jcmk-pairing.png" width="240" alt="JCMK Node on the 1.3inch HAT listing two cores to pick from"> |
-| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.12/docs/screens/diy/128/jcmk-node.png" width="256" alt="JCMK Node on the 1.44inch HAT while it scans: 96 networks heard on 6 GHz, 88 sent and 4 waiting"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.12/docs/screens/diy/240/jcmk-node.png" width="240" alt="JCMK Node on the 1.3inch HAT while it scans: 96 networks heard on 6 GHz, 88 sent and 4 waiting"> |
+| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.13/docs/screens/diy/128/jcmk-pairing.png" width="256" alt="JCMK Node on the 1.44inch HAT listing two cores to pick from"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.13/docs/screens/diy/240/jcmk-pairing.png" width="240" alt="JCMK Node on the 1.3inch HAT listing two cores to pick from"> |
+| <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.13/docs/screens/diy/128/jcmk-node.png" width="256" alt="JCMK Node on the 1.44inch HAT while it scans: 96 networks heard on 6 GHz, 88 sent and 4 waiting"> | <img src="https://raw.githubusercontent.com/valleytechsolutions/Quartermaster/v1.5.13/docs/screens/diy/240/jcmk-node.png" width="240" alt="JCMK Node on the 1.3inch HAT while it scans: 96 networks heard on 6 GHz, 88 sent and 4 waiting"> |
 
 ### Recon
 
@@ -533,9 +535,9 @@ Both versions are Quartermaster, made from the same code, with the same screens 
 | --- | --- | --- |
 | Device | The M5Stack CardputerZero, with its 320×170 screen and its keyboard | A Raspberry Pi Zero W or WH, Zero 2 W or WH, 3B, 3B+ or 4B, with a Waveshare 1.44inch LCD HAT (128×128) or a Waveshare 1.3inch LCD HAT (240×240) |
 | Controls | The keys of the Cardputer | The joystick, **K1**, **K2** and **K3**, or a USB keyboard |
-| How to install | From the CardputerZero AppStore (share code **WARD**), or with the one command in the [README](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.12/README.md) | With a ready SD card image for your HAT, or with the Pi package on Raspberry Pi OS |
-| Package | `quartermaster`, downloaded as `quartermaster.deb` | `quartermaster-pi`, downloaded as `quartermaster-pi_1.5.12_all.deb` |
-| Releases on GitHub | Their tags start with `v`. The newest one has GitHub's **Latest** badge. | Their tags start with `pi-v`, such as [pi-v1.5.12](https://github.com/valleytechsolutions/Quartermaster/releases/tag/pi-v1.5.12), and their names end in "for Raspberry Pi". They never have the **Latest** badge. A new Pi release is marked **Pre-release** until it has been tested. |
+| How to install | From the CardputerZero AppStore (share code **WARD**), or with the one command in the [README](https://github.com/valleytechsolutions/Quartermaster/blob/v1.5.13/README.md) | With a ready SD card image for your HAT, or with the Pi package on Raspberry Pi OS |
+| Package | `quartermaster`, downloaded as `quartermaster.deb` | `quartermaster-pi`, downloaded as `quartermaster-pi_1.5.13_all.deb` |
+| Releases on GitHub | Their tags start with `v`. The newest one has GitHub's **Latest** badge. | Their tags start with `pi-v`, such as [pi-v1.5.13](https://github.com/valleytechsolutions/Quartermaster/releases/tag/pi-v1.5.13), and their names end in "for Raspberry Pi". They never have the **Latest** badge. A new Pi release is marked **Pre-release** until it has been tested. |
 | Updates | From the AppStore | From the newest Pi release: its package or its image |
 | GPS | A USB GPS, the Cap LoRa-1262, a Grove GPS or gpsd | A USB GPS or gpsd |
 | LoRa mesh and LoRaWAN | With the Cap LoRa-1262 | None |
@@ -607,7 +609,7 @@ Your login has a link called `quartermaster` in its home folder, so `~/quarterma
 - "No fix yet. It needs a view of the sky.": take it outside, with a clear view of the sky, and wait.
 - With **Record without GPS** set to **Off** (the default), a wardrive logs nothing without a usable fix. It says **Waiting for GPS fix** until the first one, and logging pauses when the fix is lost. The optional **Summary only** and **Summary + local rows** modes retain local observations without coordinates; WiGLE-format rows still require a usable GPS fix. When it says "GPS fix is too weak", **Settings > GPS accuracy needed** sets how exact the fix must be.
 
-**Wi-Fi misses networks, channels or 6 GHz.** Set the Pi's own Wi-Fi country. Until you do, Wi-Fi keeps to the channels that are allowed everywhere, and each login reminds you. Log in and run `sudo raspi-config nonint do_wifi_country US`, with your own two-letter country code in place of `US`. **Settings > Country** in Quartermaster is a different setting: it does not change the Pi's Wi-Fi country.
+**Wi-Fi misses networks, channels or 6 GHz.** Check the Pi's own Wi-Fi country. An unset country can leave some channels unavailable, and each login reminds you until it is set. Log in and run `sudo raspi-config nonint do_wifi_country US`, with the two-letter code for your actual country in place of `US`. **Settings > Country** in Quartermaster is a different setting: it does not change the Pi's Wi-Fi country. Check **Settings > Diagnostics > Wi-Fi availability** for each radio's enabled channels and regulatory source. The adapter, driver and firmware still determine which bands can be used.
 
 **Quartermaster closed.** After **Quit** on the menu, Quartermaster stays closed until the Pi starts again. Restart the Pi with `sudo reboot`, or on a ready image start it with `sudo systemctl start quartermaster@_quartermaster.service`. When Quartermaster stops because of an error, it starts again by itself after a few seconds.
 
@@ -625,7 +627,3 @@ Your login has a link called `quartermaster` in its home folder, so `~/quarterma
 - `quartermaster --probe` lists the display setting, the Wi-Fi adapters and the GPS ports that Quartermaster can see. It shows the setting, not the HAT on the Pi. To check the screen itself, look for readable text, the right colors, and all four edges of the menu.
 - If the screen stays blank, check the setting in `/etc/quartermaster/display`, check that `/dev/spidev0.0` exists, and read `journalctl -b -u "quartermaster@$USER.service"`. On a ready image, the service is `quartermaster@_quartermaster.service`, and `quartermaster.txt` on the boot partition sets the display at every start. Both HATs use SPI0 CE0. The backlight, the display and the joystick need access to the Pi's GPIO.
 - A full check of a new build tries every joystick direction, the joystick press, **K1**, **K2** and **K3**, a GPS fix, a saved drive, and a restart back to the menu. Quartermaster's tests draw the screens and press the buttons in software for both HATs. How the screen is turned, how well the radios hear and how long a battery lasts can only be checked on a real build.
-
-## If you already use RaspyJack
-
-Use the complete compatible RaspyJack Quartermaster integration together with the Pi package. Its Waveshare handoff reuses RaspyJack's configured display, pin mapping and screen flip. Quit Quartermaster normally to return to RaspyJack. A package-only update cannot supply a missing launcher display bridge. Follow [Troubleshooting](#troubleshooting) if launching the payload leaves a black screen. These display-handoff instructions apply to the two Waveshare profiles; CardputerZero keeps its separate launcher path. Physical acceptance of both DIY displays remains required.
